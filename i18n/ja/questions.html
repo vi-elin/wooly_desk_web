@@ -1,0 +1,123 @@
+<!-- en-sha256: 9287c05cf6b889b1b56bc7d893dc4d823a6cdd921307b7eb77989427b856dcca -->
+
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">牧草地からの質問</span>
+        <h1>よくある質問</h1>
+        <p class="lede">よく聞かれることに、短くお答えします。くわしくは<a href="guide" style="font-weight:700">ガイド</a>をご覧ください。</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <img src="assets/sheep_brown_happy.png" alt="" data-walk="brown" data-min="0" data-max="50" style="left:6%; width:110px">
+        <img src="assets/sheep_lamb_idle.png" alt="" data-walk="lamb" data-min="10" data-max="60" style="left:46%; width:70px">
+        <img src="assets/decor_bush_summer.png" alt="" style="left:66%; width:90px">
+      </div>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap prose" style="max-width:860px">
+      <label class="faq-search" data-reveal>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#3A2F2A" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="#3A2F2A" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <input id="faqSearch" type="search" placeholder="質問を検索… 例：羊毛、バッテリー、夜" aria-label="質問を検索">
+      </label>
+      <p class="faq-empty" id="faqEmpty" hidden style="margin-top:30px">その答えを知っている羊は、まだいないようです。<a href="support">お問い合わせください！</a></p>
+      <div style="height:40px"></div>
+
+      <div class="faq-group" data-reveal>
+        <h2><img src="assets/sheep_white_happy.png" alt="">アプリについて</h2>
+        <details class="qa" id="mac"><summary>どの Mac で使えますか？</summary><div class="a">
+          <p>macOS 14 Sonoma 以降の Mac なら、Apple silicon でも Intel でも使えます。</p></div></details>
+        <details class="qa" id="windows"><summary>Windows 版はありますか？</summary><div class="a">
+          <p>まだありません。WoollyDesk は macOS 向けにつくられています。Windows で遊びたい方は、ボタンを押してください。リクエストはすべて数えていて、次に何をつくるかを決める参考にしています。</p>
+          <p><button class="win-ask" type="button" data-win-ask data-win-src="faq" data-done="ありがとうございます！ リクエストを受け付けました。"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>Windows 版をリクエスト</span></button></p></div></details>
+        <details class="qa" id="where"><summary>アプリを開きました。どこにありますか？</summary><div class="a">
+          <p>WoollyDesk には Dock のアイコンもメインウインドウもありません。画面上部のメニューバーで、雲と太陽の小さなアイコンを探してください。農場そのものはデスクトップの上、アプリのウインドウの後ろにあります。ウインドウを動かすか隠すと見えます。</p></div></details>
+        <details class="qa" id="clicks"><summary>農場がファイルやアイコンのじゃまになりませんか？</summary><div class="a">
+          <p>なりません。農場はウインドウの後ろにあります。羊、ゲート、建物、ふたつの丸ボタン以外のクリックは、そのまま Finder に届きます。農場を壁紙としてだけ使いたいときは、メニューの「<b>羊をデスクトップアイコンの上に表示</b>」をオフにします。</p></div></details>
+        <details class="qa" id="reveal"><summary>農場をクリックするとウインドウがよけてしまいます。なぜですか？</summary><div class="a">
+          <p>これは macOS の機能です（Sonoma から）。壁紙をクリックすると、すべてのウインドウがよけてデスクトップが表示されます。農場は壁紙の上にあるので、何もない草や小道をクリックするとこの機能が動きます。羊、建物、丸ボタンのクリックには影響しません。</p>
+          <p>オフにするには、「<b>システム設定</b>」 → 「<b>デスクトップとDock</b>」を開き、「<b>壁紙をクリックしてデスクトップを表示</b>」を「<b>ステージマネージャ使用時のみ</b>」にします。WoollyDesk の「<b>設定</b>」 → 「<b>デスクトップ</b>」にも、この案内と、その場所を開くボタンがあります。</p>
+          <p>「ターミナル」で次のコマンドを実行することもできます：<code>defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false</code></p></div></details>
+        <details class="qa" id="battery"><summary>バッテリーや CPU をたくさん使いますか？</summary><div class="a">
+          <p>それほど使いません。羊8匹と建物12軒で、CPU コア1つの約6〜10%です。農場の一時停止中、Mac のスリープ中、画面のロック中は何も使いません。</p></div></details>
+        <details class="qa" id="monitors"><summary>複数のディスプレイで使えますか？</summary><div class="a">
+          <p>はい。動く農場はメインディスプレイにあります。ほかのディスプレイには、おそろいの牧草地が表示されます。</p></div></details>
+        <details class="qa" id="offline"><summary>オフラインでも動きますか？</summary><div class="a">
+          <p>はい。インターネットが必要なのは、オプションの実際の天気だけです。接続がないときは、最後に保存した天気を使います。</p></div></details>
+        <details class="qa" id="sound"><summary>音は出ますか？</summary><div class="a">
+          <p>環境音（雨、風、やさしい羊の鳴き声）は最初オフになっています。「設定」 → 「サウンド」でオンにできます。ほうきとスコップは短い音を出しますが、「<b>道具の音</b>」でオフにできます。</p></div></details>
+        <details class="qa" id="hide"><summary>農場を少しのあいだ隠すには？</summary><div class="a">
+          <p>メニューを開いて、上の一時停止ボタンをクリックします。アプリを完全に閉じるときは「<b>WoollyDesk を終了</b>」をクリックします。農場は保存されて、あなたを待っています。</p></div></details>
+      </div>
+
+      <div class="faq-group" data-reveal>
+        <h2><img src="assets/sheep_cream_graze0.png" alt="">羊とお世話</h2>
+        <details class="qa" id="away"><summary>Mac を閉じているあいだ、羊はどうなりますか？</summary><div class="a">
+          <p>悪いことは何も起きません。留守のあいだ（最大12時間まで数えます）、草と毛は伸び、羊は年をとりますが、空腹とのどのかわきは70%で止まり、健康は下がらず、羊が亡くなることもありません。水飲み桶と餌箱にも少し残ります。</p></div></details>
+        <details class="qa" id="sick"><summary>羊は病気になったり、亡くなったりしますか？</summary><div class="a">
+          <p>健康が下がるのは、羊がとてもおなかをすかせたり、のどがかわいたり、疲れたりした状態が15分より長く続いたときだけで、それもゆっくりです。羊が亡くなるのは、老衰（羊の年齢で13〜15歳ごろ）か、とても長くお世話をしなかったときだけです。そのときは、ふんわりした雲になって空へのぼり、名前は「思い出」に残ります。</p>
+          <p>羊とずっといっしょにいたいときは、「設定」 → 「農場の暮らし」で「<b>動物が亡くなることがある</b>」をオフにします。</p></div></details>
+        <details class="qa" id="alert"><summary>羊の上のオレンジ色の「!」は何ですか？</summary><div class="a">
+          <p>その羊は助けを求めています。とてもおなかがすいているか、のどがかわいているか、弱っています。クリックしてカードを見てください。餌箱に干し草を入れるか、水飲み桶に水を足すか、「ハーブのおやつ」をあげましょう。</p></div></details>
+        <details class="qa" id="fast"><summary>羊が大きくなるのが速すぎます（遅すぎます）。変えられますか？</summary><div class="a">
+          <p>はい。「設定」 → 「農場の暮らし」で「<b>時間の流れ</b>」を選びます：ゆったり（羊の1年 = 48時間）、ふつう（24時間）、はやい（8時間）。</p></div></details>
+        <details class="qa" id="many"><summary>子羊が多すぎます！</summary><div class="a">
+          <p>「設定」 → 「農場の暮らし」で「<b>群れの上限</b>」（3〜60）を下げるか、「<b>子羊が生まれる</b>」をオフにします。また、農場にいられる羊の数は、草で養える数までです。</p></div></details>
+        <details class="qa" id="names"><summary>羊に名前をつけられますか？</summary><div class="a">
+          <p>はい。羊をクリックして、カードの「<b>名前</b>」を押します。</p></div></details>
+      </div>
+
+      <div class="faq-group" data-reveal>
+        <h2><img src="assets/house_tradingPost_summer.png" alt="">羊毛とショップ</h2>
+        <details class="qa" id="coins"><summary>ショップの新しいアイテムはどうやって手に入れますか？</summary><div class="a">
+          <p>毛がほどほど、またはふさふさに伸びたら毛を刈り、「<b>取引</b>」で羊毛を売ります。濃色の羊毛は高く売れ、「<b>交易所</b>」があるとさらに高く売れます。</p></div></details>
+        <details class="qa" id="unlock"><summary>ショップのアイテムにカギがかかっているのはなぜですか？</summary><div class="a">
+          <p>アイテムは、これまでに集めた羊毛の合計で解放されます。次の目標は「<b>農場</b>」で見られます。くわしい「<b>農場ガイド</b>」には、解放されるものがすべてのっています。メニューバーのアイコンから開いてください。</p></div></details>
+        <details class="qa" id="sell"><summary>羊毛を売ると、進み具合がもどってしまいますか？</summary><div class="a">
+          <p>いいえ。解放はこれまでに集めた羊毛をすべて数えるので、売っても進み具合は減りません。</p></div></details>
+        <details class="qa" id="real-money"><summary>アプリ内課金はありますか？</summary><div class="a">
+          <p>ありません。ショップのものはすべて、羊たちのお世話をしてゲームの中で手に入れます。</p></div></details>
+        <details class="qa" id="holidays"><summary>ホリデーの飾りはありますか？</summary><div class="a">
+          <p>はい。ショップの「ホリデー」には、クリスマスツリー、ライトのガーランド、靴下のガーランド、3種類のドアのリース、羊のための6色のセーター、そしてメニューバーの下でデスクトップ全体を飾るつり下げスターがあります。どの季節でも買えて、夜は光ります。使いかたは「<b>農場ガイド</b>」にあります。</p></div></details>
+        <details class="qa" id="folders"><summary>デスクトップのフォルダを農場風にできますか？</summary><div class="a">
+          <p>はい。「設定」 → 「デスクトップのフォルダ」で「<b>フォルダを農場カラーに</b>」をオンにします。フォルダの色は季節に合わせて変えたり、農場カラーのミックスにしたり、11色から1色を選んでそろえたりできます。独自のアイコンがあるフォルダは変わりません。</p></div></details>
+        <details class="qa" id="colour"><summary>どの色の羊がいちばんいいですか？</summary><div class="a">
+          <p>グレー、茶色、黒の羊からは濃色の羊毛がとれ、高く売れます。白とクリーム色の羊からは淡色の羊毛がとれます。好きな色を選んでください。</p></div></details>
+      </div>
+
+      <div class="faq-group" data-reveal>
+        <h2><img src="assets/decor_tree_winter.png" alt="">天気、季節、夜</h2>
+        <details class="qa" id="weather"><summary>実際の天気はどのようなしくみですか？</summary><div class="a">
+          <p>実際の天気はオプションです。アプリをはじめて開くと、macOS が位置情報を使ってよいかたずねます。許可すると、実際の天気がオンになります。許可しないときは、季節に合わせた天気になります。実際の天気は「設定」でいつでもオン・オフできます。オンのときは、おおよその位置（約10 km に丸めます）か、入力した都市を使い、Apple WeatherKit から今の天気を受け取ります。くわしくは<a href="privacy">プライバシーポリシー</a>をご覧ください。</p></div></details>
+        <details class="qa" id="night"><summary>農場が暗いのはなぜですか？</summary><div class="a">
+          <p>あなたのところが夜だからです。農場はあなたの時計と実際の日の入りに合わせています。昼のほうがよければ、メニューで「<b>時間帯</b>」を「<b>いつも昼</b>」にします。</p></div></details>
+        <details class="qa" id="leaves"><summary>デスクトップのアイコンに落ち葉がのっています。止めるには？</summary><div class="a">
+          <p>落ち葉の上にポインタを動かすと、吹き飛ばせます。止めるには、「設定」 → 「デスクトップ」で「<b>アイコンに落ち葉</b>」をオフにします。</p></div></details>
+        <details class="qa" id="finder"><summary>macOS が Finder の操作の許可を求めるのはなぜですか？</summary><div class="a">
+          <p>アプリが Finder にたずねるのは、デスクトップのアイコンがどこにあるかだけです。それで落ち葉がアイコンの上にのります。ファイルを読んだり変えたりはしません。許可しなくても、ほかはすべていつもどおり動きます。</p></div></details>
+      </div>
+
+      <div class="faq-group" data-reveal>
+        <h2><img src="assets/house_woolStorage_summer.png" alt="">農場とデータ</h2>
+        <details class="qa" id="save"><summary>農場はどこに保存されますか？</summary><div class="a">
+          <p>あなたの Mac の中だけ、<code>~/Library/Application Support/SheepFarm/</code> に保存されます。アカウントもクラウドもありません。</p></div></details>
+        <details class="qa" id="restart"><summary>最初からやり直すには？</summary><div class="a">
+          <p>「設定」 → 「農場」で「<b>最初からやり直す…</b>」をクリックします。羊、名前、柵が新しいものに置きかわるので、アプリは先に確認をします。</p></div></details>
+        <details class="qa" id="move"><summary>農場を別の Mac に移せますか？</summary><div class="a">
+          <p>両方の Mac で WoollyDesk を終了します。<code>~/Library/Application Support/SheepFarm/</code> フォルダを、新しい Mac の同じ場所にコピーします。それから、新しい Mac でアプリを開きます。</p></div></details>
+      </div>
+
+      <div class="win-card" data-reveal style="margin-top:60px">
+        <div class="bar"><i></i><i></i><i></i>まだ気になることがありますか？</div>
+        <div class="body" style="display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between">
+          <p style="margin:0">答えが見つからなかったら、お気軽にご連絡ください。メッセージはすべて、人が読んでいます。</p>
+          <a class="btn" href="support">サポートに連絡</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+

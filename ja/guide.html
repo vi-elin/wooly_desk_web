@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WoollyDesk — ガイド</title>
+<meta name="description" content="WoollyDesk のかんたんな案内：農場のある場所、メニューバー、デスクトップのボタン、設定、ショートカット。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700&family=Klee+One:wght@600&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="../site.css?v=d3ffc7aed9">
+<!--BOOT-->
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="canonical" href="https://woollydesk.com/ja/guide">
+<link rel="alternate" hreflang="en" href="https://woollydesk.com/guide">
+<link rel="alternate" hreflang="uk" href="https://woollydesk.com/uk/guide">
+<link rel="alternate" hreflang="ja" href="https://woollydesk.com/ja/guide">
+<link rel="alternate" hreflang="x-default" href="https://woollydesk.com/guide">
+<script>try{var q=new URLSearchParams(location.search);if(q.has("notrack"))localStorage.setItem("umami.disabled","1");else if(q.has("track"))localStorage.removeItem("umami.disabled")}catch(e){}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c4cd17dc-7bdd-45ed-8f7d-eefc8e028185" data-domains="woollydesk.com"></script>
+<script>try{if(sessionStorage.getItem("wd-curtain")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("wd-enter")}catch(e){}</script>
+<!--/BOOT-->
+<!--OG-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WoollyDesk">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:url" content="https://woollydesk.com/ja/guide">
+<meta property="og:title" content="WoollyDesk — ガイド">
+<meta property="og:description" content="WoollyDesk のかんたんな案内：農場のある場所、メニューバー、デスクトップのボタン、設定、ショートカット。">
+<meta property="og:image" content="https://woollydesk.com/assets/farm_day.jpg">
+<meta property="og:image:width" content="2800">
+<meta property="og:image:height" content="1280">
+<meta name="twitter:card" content="summary_large_image">
+<!--/OG-->
+</head>
+<body>
+<!--HEADER-->
+<header class="topbar" id="topbar">
+  <div class="bar-inner">
+    <a class="brand" href="./" aria-label="WoollyDesk ホーム"><img src="/brand/logo.svg" alt="" width="40" height="40"><span>Woolly<b>Desk</b></span></a>
+    <nav class="nav-links" aria-label="メインメニュー">
+      <span class="nav-blob" aria-hidden="true"></span>
+      <a href="./">ホーム</a><span class="sep" aria-hidden="true"></span><a href="guide" aria-current="page">ガイド</a><a href="questions">よくある質問</a><a href="support">サポート</a>
+    </nav>
+    <div class="lang-menu"><button class="lang-switch" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langList" title="言語: 日本語"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lang-word">言語</span><svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lang-list" id="langList" role="menu" aria-label="言語"><a class="lang-item" role="menuitemradio" aria-checked="false" href="../guide" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>English</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="../uk/guide" hreflang="uk" lang="uk"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Українська</a><span class="lang-item on" role="menuitemradio" aria-checked="true" lang="ja"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>日本語</span></div></div>
+    <a class="btn bar-cta" href="./#get" data-mac-wait data-wait-src="header" data-umami-event="mac-waitlist-open-header">ウェイティングリスト</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menuSheet" aria-label="メニュー"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="9" cy="8" r="4.6" fill="#F6CF6A" stroke="#3A2F2A" stroke-width="1.8"/><path d="M8 20.5h15a4.3 4.3 0 0 0 .4-8.6 6 6 0 0 0-11.5 1.2A3.7 3.7 0 0 0 8 20.5Z" fill="#FBF8F1" stroke="#3A2F2A" stroke-width="1.8"/></svg></button>
+    <div class="trail" aria-hidden="true"><span class="trail-sheep"><img src="../assets/sheep_white_graze0.png" alt=""></span></div>
+  </div>
+  <nav class="menu-sheet" id="menuSheet" aria-label="メニュー">
+    <span class="sheet-label">ページ</span><a href="./"><img src="../assets/sheep_white_happy.png" alt="">ホーム</a><a href="guide" aria-current="page"><img src="../assets/house_barn_summer.png" alt="">ガイド</a><a href="questions"><img src="../assets/sheep_lamb_happy.png" alt="">よくある質問</a><a href="support"><img src="../assets/house_whiteCottage_summer.png" alt="">サポート</a>
+    <a class="btn sheet-cta" href="./#get" data-mac-wait data-wait-src="menu" data-umami-event="mac-waitlist-open-menu">ウェイティングリスト</a>
+    <button class="win-ask sheet-win" type="button" data-win-ask data-win-src="menu" data-done="ありがとうございます！ リクエストを受け付けました。"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>Windows をお使いですか？ 対応版をリクエスト</span></button>
+  </nav>
+</header>
+<!--/HEADER-->
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">かんたん案内</span>
+        <h1>WoollyDesk のしくみ</h1>
+        <p class="lede">農場のある場所、メニューと設定の開きかた、ゲームの操作をご紹介します。くわしい農場ガイドは、アプリの中で読めます。</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <img src="../assets/house_barn_summer.png" alt="" style="left:0; width:150px">
+        <img src="../assets/sheep_white_graze0.png" alt="" data-walk="white" data-min="40" data-max="68" style="left:44%; width:100px">
+        <img src="../assets/sheep_lamb_happy.png" alt="" data-walk="lamb" data-min="42" data-max="80" style="left:72%; width:66px">
+      </div>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap doc-layout">
+      <nav class="toc" aria-label="ガイドの目次">
+        <p>このページ</p>
+        <ol>
+          <span class="toc-sheep" aria-hidden="true"><img src="../assets/sheep_white_idle.png" alt=""></span>
+          <li><a href="#start">はじめに</a></li>
+          <li><a href="#menu">メニューバー</a></li>
+          <li><a href="#desktop">デスクトップで</a></li>
+          <li><a href="#settings">設定</a></li>
+          <li><a href="#keys">ショートカット</a></li>
+          <li><a href="#full">農場ガイド</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <div class="toc-jump">
+          <select aria-label="セクションへ移動">
+            <option value="#start">はじめに</option>
+            <option value="#menu">メニューバー</option>
+            <option value="#desktop">デスクトップで</option>
+            <option value="#settings">設定</option>
+            <option value="#keys">ショートカット</option>
+            <option value="#full">農場ガイド</option>
+          </select>
+        </div>
+
+        <section class="doc-sec" id="start" data-reveal>
+          <h2><img src="../assets/sheep_white_happy.png" alt="">はじめに</h2>
+          <p>WoollyDesk は macOS 14 Sonoma 以降で動くメニューバーアプリです。Dock のアイコンも、大きなウインドウもありません。農場は<b>デスクトップの壁紙の上</b>、すべてのアプリのウインドウの後ろにあります。ウインドウを閉じるか動かすと、羊たちが見えます。</p>
+          <ol>
+            <li>WoollyDesk を開きます。画面上部のメニューバーに、雲と太陽の小さなアイコンが表示されます。</li>
+            <li>デスクトップに農場があらわれ、何匹かの羊がいます。</li>
+            <li>羊をクリックすると、その羊のことがわかります。もう一度クリックすると、なでてあげられます。</li>
+          </ol>
+          <div class="tip"><b>忙しい一週間でも心配いりません。</b> Mac を閉じていても、スリープしていても、悪いことは何も起きません。</div>
+        </section>
+
+        <section class="doc-sec" id="menu" data-reveal>
+          <h2><img src="../assets/cloud_0.png" alt="">メニューバー</h2>
+          <p>メニューバーの雲と太陽のアイコンをクリックします。このメニューが、農場のメインのコントロールパネルです。ここでできること：</p>
+          <ul>
+            <li>「<b>農場</b>」「<b>ショップ</b>」「<b>取引</b>」を開く、または「<b>建設</b>」をはじめる</li>
+            <li>群れの様子と、お世話が必要な羊を見る</li>
+            <li><b>天気</b>、<b>季節</b>、<b>時間帯</b>を選ぶ、または実際の天気や時間に合わせる</li>
+            <li>羊を<b>デスクトップアイコンの上か下</b>に置く</li>
+            <li>農場を<b>一時停止</b>する（そのあいだ CPU を使いません）</li>
+            <li>「<b>農場ガイド</b>」を開く</li>
+            <li>「<b>設定</b>」を開く、またはアプリを終了する</li>
+          </ul>
+        </section>
+
+        <section class="doc-sec" id="desktop" data-reveal>
+          <h2><img src="../assets/house_lantern_summer.png" alt="">デスクトップで</h2>
+          <h3>ふたつの丸ボタン</h3>
+          <p>画面の端に、「<b>ホーム</b>」と「<b>道具</b>」のふたつの丸ボタンがあります。丸をクリックするとボタンがすべり出て、ほかの場所をクリックすると元に戻ります。丸は画面のどの端にもドラッグでき、その場所にとどまります。ボタンは設定で隠せます。</p>
+          <h3>クリックについて</h3>
+          <ul>
+            <li>羊、建物、ゲートをクリックすると、できることが表示されます。</li>
+            <li>それ以外のクリックはすべて Finder に届くので、ファイルやアイコンはいつもどおり使えます。</li>
+            <li>静かな壁紙だけにしたいときは、メニューの「<b>羊をデスクトップアイコンの上に表示</b>」をオフにします。</li>
+          </ul>
+          <div class="tip"><b>草をクリックすると、ウインドウがよけてしまう？</b> これは macOS の機能で、壁紙をクリックするとデスクトップが表示されます。オフにするには、「<b>システム設定</b>」 → 「<b>デスクトップとDock</b>」を開き、「<b>壁紙をクリックしてデスクトップを表示</b>」を「<b>ステージマネージャ使用時のみ</b>」にします。羊、建物、丸ボタンのクリックはいつでも使えます。この案内は WoollyDesk の「<b>設定</b>」 → 「<b>デスクトップ</b>」にもあります。</div>
+        </section>
+
+        <section class="doc-sec" id="settings" data-reveal>
+          <h2><img src="../assets/house_gardenShed_summer.png" alt="">設定</h2>
+          <p>メニューを開いて「<b>設定…</b>」を選ぶか、デスクトップの「ホーム」の丸を使います。</p>
+          <figure class="app-win settings" data-app-win aria-label="アプリの設定ウインドウ">
+            <div class="scroller" tabindex="0" aria-label="設定ウインドウの画像">
+              <div class="head"><svg class="lights" viewBox="0 0 52 12" aria-hidden="true"><circle cx="6" cy="6" r="5.5" fill="#EE6A5F"/><circle cx="26" cy="6" r="5.5" fill="#F5BD4F"/><circle cx="46" cy="6" r="5.5" fill="#61C454"/></svg></div>
+              <img class="shot" src="../assets/ui_settings.webp" width="960" height="3141" alt="WoollyDesk の設定ウインドウ" loading="lazy" decoding="async">
+            </div>
+            <figcaption>設定ウインドウ。中をスクロールすると、すべての設定が見られます。</figcaption>
+          </figure>
+          <div class="grid-2">
+            <div class="mini"><h4>言語</h4><p>英語、ウクライナ語、日本語、または Mac の言語。</p></div>
+            <div class="mini"><h4>天気と時間</h4><p>住んでいる地域の実際の天気、または好きな天気・季節・時間帯。</p></div>
+            <div class="mini"><h4>デスクトップ</h4><p>丸ボタン、羊の名前と気分の吹き出し、アイコンに落ち葉、農場風のフォルダアイコン。</p></div>
+            <div class="mini"><h4>農場の暮らし</h4><p>羊が大人になる速さ、子羊、群れの大きさ。</p></div>
+            <div class="mini"><h4>サウンド</h4><p>やさしい雨や風、羊の鳴き声、道具の音、音量。最初はサウンドがオフになっています。</p></div>
+            <div class="mini"><h4>農場</h4><p>一からやり直したいときは、新しい農場をはじめられます。</p></div>
+          </div>
+          <div class="tip"><b>実際の天気は Apple から届きます。</b> WoollyDesk は、Mac の「天気」アプリと同じ Apple WeatherKit から天気を受け取ります。住んでいる場所の天気を表示するにはおおよその位置情報が必要なので、macOS が一度だけ許可を求めます。アプリは位置を約10 km に丸め、保存はしません。位置情報を共有したくないときは、「<b>住んでいる地域の実際の天気</b>」をオンにして「<b>都市（任意）</b>」に好きな都市名を入力し、「<b>適用</b>」をクリックします。農場にはその都市の天気が表示されます。</div>
+        </section>
+
+        <section class="doc-sec" id="keys" data-reveal>
+          <h2><img src="../assets/sparkle.png" alt="">ショートカット</h2>
+          <div class="win-card"><div class="bar"><i></i><i></i><i></i>ショートカット</div><div class="body table-scroll"><table>
+            <tr><td><kbd>⌘F</kbd></td><td>農場</td></tr>
+            <tr><td><kbd>⌘B</kbd></td><td>建設</td></tr>
+            <tr><td>羊をクリック</td><td>その羊のことがわかります。もう一度クリックすると、なでてあげられます。</td></tr>
+          </table></div></div>
+        </section>
+
+        <section class="doc-sec" id="full" data-reveal>
+          <h2><img src="../assets/heart.png" alt="">農場ガイド</h2>
+          <p>くわしい農場ガイドには、羊のお世話、羊毛、ショップ、建物、季節、ホリデーのことがすべて書いてあります。ゲームといっしょに届きます。</p>
+          <div class="tip"><b>もう WoollyDesk をお持ちですか？</b> メニューバーの雲と太陽のアイコンをクリックして、「<b>農場ガイド</b>」を選んでください。</div>
+          <p>ほかにも質問がありますか？ <a href="questions">よくある質問</a>を見るか、<a href="support">お問い合わせ</a>ください。</p>
+        </section>
+      </article>
+    </div>
+  </section>
+</main>
+
+<!--FOOTER-->
+<footer class="site-foot hill">
+  <div class="foot-stars" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="name" href="./"><img src="/brand/logo.svg" alt="" width="48" height="48"><span>Woolly<b>Desk</b></span></a>
+        <p>Mac のデスクトップ、すべてのウインドウの後ろで暮らす、のんびりした羊の農場。</p>
+      </div>
+      <div>
+        <h4>使いかた</h4>
+        <ul><li><a href="guide">ガイド</a></li><li><a href="guide#settings">設定</a></li><li><a href="questions">よくある質問</a></li></ul>
+      </div>
+      <div>
+        <h4>ヘルプ</h4>
+        <ul><li><a href="support">サポート</a></li><li><a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a></li></ul>
+      </div>
+      <div>
+        <h4>法的情報</h4>
+        <ul><li><a href="privacy">プライバシーポリシー</a></li><li><a class="foot-lang" href="../guide" hreflang="en" lang="en">English</a></li><li><a class="foot-lang" href="../uk/guide" hreflang="uk" lang="uk">Українською</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-base"><span>© 2026 WoollyDesk. 無断転載・複製を禁じます。</span></div>
+  </div>
+</footer>
+<!--/FOOTER-->
+<script src="../site.js?v=976328090d"></script>
+</body>
+</html>
