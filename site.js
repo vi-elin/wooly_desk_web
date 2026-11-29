@@ -1,21 +1,33 @@
 // WoollyDesk — shared behaviour for every page.
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const UK = document.documentElement.lang === "uk";
-  // pictures live next to this script, also for the pages in uk/
+  const LANG = document.documentElement.lang;   // "en", "uk" or "ja"
+  const UK = LANG === "uk", JA = LANG === "ja";
+  // the text for the page's language: pick({ en: …, uk: …, ja: … })
+  const pick = t => t[LANG] ?? t.en;
+  // pictures live next to this script, also for the pages in uk/ and ja/
   const AS = new URL("assets/", (document.currentScript || {}).src || location.href).href;
   // texts the script writes into the page, in the page's language
-  const L = UK ? {
-    top: "Нагору",
-    names: { "index": "головна", "": "головна", "guide": "посібник", "questions": "питання", "faq": "питання", "support": "підтримка", "privacy": "конфіденційність" },
-    langName: { uk: "українська", en: "English" },
-    off: n => `вирушаємо: ${n}…`, hello: n => `вітаємо: ${n}!`,
-  } : {
-    top: "Back to the top",
-    names: { "index": "home", "": "home", "guide": "the guide", "questions": "the FAQ", "faq": "the FAQ", "support": "support", "privacy": "privacy" },
-    langName: { uk: "українська", en: "English" },
-    off: n => `off to ${n}…`, hello: n => `welcome to ${n}!`,
-  };
+  const L = pick({
+    uk: {
+      top: "Нагору",
+      names: { "index": "головна", "": "головна", "guide": "посібник", "questions": "питання", "faq": "питання", "support": "підтримка", "privacy": "конфіденційність" },
+      langName: { uk: "українська", en: "English", ja: "日本語" },
+      off: n => `вирушаємо: ${n}…`, hello: n => `вітаємо: ${n}!`,
+    },
+    ja: {
+      top: "ページの先頭へ",
+      names: { "index": "ホーム", "": "ホーム", "guide": "ガイド", "questions": "よくある質問", "faq": "よくある質問", "support": "サポート", "privacy": "プライバシー" },
+      langName: { uk: "Українська", en: "English", ja: "日本語" },
+      off: n => `${n}へ移動中…`, hello: n => `${n}へようこそ！`,
+    },
+    en: {
+      top: "Back to the top",
+      names: { "index": "home", "": "home", "guide": "the guide", "questions": "the FAQ", "faq": "the FAQ", "support": "support", "privacy": "privacy" },
+      langName: { uk: "українська", en: "English", ja: "日本語" },
+      off: n => `off to ${n}…`, hello: n => `welcome to ${n}!`,
+    },
+  });
   const bar = document.querySelector(".topbar");
 
   /* ── header: turns into a floating menu bar after a little scroll ── */
@@ -557,13 +569,12 @@
     if (flag) {
       q.delete("notrack"); q.delete("track");
       history.replaceState(null, "", location.pathname + (q.size ? "?" + q : "") + location.hash);
-      const uk = document.documentElement.lang === "uk";
       const note = document.createElement("div");
       note.className = "track-note";
       note.setAttribute("role", "status");
       note.textContent = flag === "off"
-        ? (uk ? "Аналітику вимкнено в цьому браузері." : "Analytics is off in this browser.")
-        : (uk ? "Аналітику знову ввімкнено." : "Analytics is on again.");
+        ? pick({ uk: "Аналітику вимкнено в цьому браузері.", ja: "このブラウザではアクセス解析をオフにしました。", en: "Analytics is off in this browser." })
+        : pick({ uk: "Аналітику знову ввімкнено.", ja: "アクセス解析をまたオンにしました。", en: "Analytics is on again." });
       document.body.append(note);
       setTimeout(() => note.remove(), 3500);
     }
@@ -597,7 +608,7 @@
         box.parentNode.insertBefore(wrap, box); wrap.append(box);
         hint = document.createElement("div");
         hint.className = "swipe-hint gone"; hint.setAttribute("aria-hidden", "true");
-        hint.innerHTML = `${UK ? "гортайте" : "swipe"} ${ARROW}`;
+        hint.innerHTML = `${pick({ uk: "гортайте", ja: "スワイプ", en: "swipe" })} ${ARROW}`;
         wrap.append(hint);
       } else box.classList.add("swipe-fade");
       let used = false, peeked = false, peeking = false;
@@ -634,44 +645,70 @@
                    then the dialog explains the plan and can take an email for the Windows waitlist ── */
   {
     const WAITLIST_URL = "https://woolly-waitlist.woollydesk.workers.dev/";   // the Worker address; without it the email form is hidden
-    const COMMON = UK ? {
-      button: "Повідомити мене", sending: "Надсилаємо…", privacy: "Політика конфіденційності",
-      bad: "Перевірте адресу пошти.", fail: "Не вдалося надіслати. Спробуйте ще раз або напишіть на vielindevelopment@gmail.com.", close: "Закрити",
-    } : {
-      button: "Notify me", sending: "Sending…", privacy: "Privacy policy",
-      bad: "Please check the email address.", fail: "Something went wrong. Please try again, or write to vielindevelopment@gmail.com.", close: "Close",
-    };
+    const COMMON = pick({
+      uk: {
+        button: "Повідомити мене", sending: "Надсилаємо…", privacy: "Політика конфіденційності",
+        bad: "Перевірте адресу пошти.", fail: "Не вдалося надіслати. Спробуйте ще раз або напишіть на vielindevelopment@gmail.com.", close: "Закрити",
+      },
+      ja: {
+        button: "お知らせを受け取る", sending: "送信中…", privacy: "プライバシーポリシー",
+        bad: "メールアドレスを確認してください。", fail: "送信できませんでした。もう一度お試しいただくか、vielindevelopment@gmail.com までご連絡ください。", close: "閉じる",
+      },
+      en: {
+        button: "Notify me", sending: "Sending…", privacy: "Privacy policy",
+        bad: "Please check the email address.", fail: "Something went wrong. Please try again, or write to vielindevelopment@gmail.com.", close: "Close",
+      },
+    });
     const LISTS = {
       mac: {
         joined: "wd-mac-joined", event: "mac-waitlist",
         icon: `<img src="${AS}sheep_white_happy.png" alt="">`,
-        ...(UK ? {
-          title: "WoollyDesk майже готовий",
-          body: "Перша версія для Mac скоро вийде. Залиште свою пошту, і в день релізу ми надішлемо вам лист.",
-          label: "Ваша пошта", fine: "Лише один лист, у день релізу. Без спаму. Ви можете будь-коли попросити видалити адресу.",
-          thanks: "Дякуємо! Ми напишемо вам, щойно WoollyDesk вийде.",
-        } : {
-          title: "WoollyDesk is almost ready",
-          body: "The first version for Mac comes out soon. Leave your email, and we will write to you on release day.",
-          label: "Your email", fine: "Only one email, on release day. No spam. You can ask us to delete your address at any time.",
-          thanks: "Thank you! We will write to you when WoollyDesk is out.",
+        ...pick({
+          uk: {
+            title: "WoollyDesk майже готовий",
+            body: "Перша версія для Mac скоро вийде. Залиште свою пошту, і в день релізу ми надішлемо вам лист.",
+            label: "Ваша пошта", fine: "Лише один лист, у день релізу. Без спаму. Ви можете будь-коли попросити видалити адресу.",
+            thanks: "Дякуємо! Ми напишемо вам, щойно WoollyDesk вийде.",
+          },
+          ja: {
+            title: "WoollyDesk はもうすぐ完成",
+            body: "Mac 版の最初のバージョンがまもなく登場します。メールアドレスを登録していただければ、リリース日にお知らせします。",
+            label: "メールアドレス", fine: "お送りするのはリリース日の1通だけ。迷惑メールは送りません。アドレスの削除はいつでもご依頼いただけます。",
+            thanks: "ありがとうございます！ WoollyDesk が登場したらお知らせします。",
+          },
+          en: {
+            title: "WoollyDesk is almost ready",
+            body: "The first version for Mac comes out soon. Leave your email, and we will write to you on release day.",
+            label: "Your email", fine: "Only one email, on release day. No spam. You can ask us to delete your address at any time.",
+            thanks: "Thank you! We will write to you when WoollyDesk is out.",
+          },
         }),
       },
       windows: {
         joined: "wd-windows-joined", event: "windows-waitlist",
         icon: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg>',
-        ...(UK ? {
-          title: "WoollyDesk для Windows", counted: "Ваш запит враховано.",
-          body: "Поки що WoollyDesk є лише для Mac. Якщо запитів буде достатньо, ми зробимо версію для Windows і повідомимо про це.",
-          label: "Хочете дізнатися, коли вона вийде? Залиште свою пошту.",
-          fine: "Лише один лист, коли вийде версія для Windows. Без спаму. Ви можете будь-коли попросити видалити адресу.",
-          thanks: "Дякуємо! Ми напишемо вам, коли WoollyDesk для Windows буде готовий.",
-        } : {
-          title: "WoollyDesk for Windows", counted: "Your request is counted.",
-          body: "WoollyDesk is only for Mac for now. If enough people ask, we will make a Windows version and announce it.",
-          label: "Want to know when it is ready? Leave your email.",
-          fine: "Only one email, when the Windows version is out. No spam. You can ask us to delete your address at any time.",
-          thanks: "Thank you! We will write to you when WoollyDesk for Windows is ready.",
+        ...pick({
+          uk: {
+            title: "WoollyDesk для Windows", counted: "Ваш запит враховано.",
+            body: "Поки що WoollyDesk є лише для Mac. Якщо запитів буде достатньо, ми зробимо версію для Windows і повідомимо про це.",
+            label: "Хочете дізнатися, коли вона вийде? Залиште свою пошту.",
+            fine: "Лише один лист, коли вийде версія для Windows. Без спаму. Ви можете будь-коли попросити видалити адресу.",
+            thanks: "Дякуємо! Ми напишемо вам, коли WoollyDesk для Windows буде готовий.",
+          },
+          ja: {
+            title: "WoollyDesk の Windows 版", counted: "リクエストを受け付けました。",
+            body: "WoollyDesk は今のところ Mac 版だけです。リクエストが十分に集まったら、Windows 版をつくってお知らせします。",
+            label: "完成したら知りたいですか？ メールアドレスを登録してください。",
+            fine: "お送りするのは Windows 版が登場したときの1通だけ。迷惑メールは送りません。アドレスの削除はいつでもご依頼いただけます。",
+            thanks: "ありがとうございます！ WoollyDesk の Windows 版が完成したらお知らせします。",
+          },
+          en: {
+            title: "WoollyDesk for Windows", counted: "Your request is counted.",
+            body: "WoollyDesk is only for Mac for now. If enough people ask, we will make a Windows version and announce it.",
+            label: "Want to know when it is ready? Leave your email.",
+            fine: "Only one email, when the Windows version is out. No spam. You can ask us to delete your address at any time.",
+            thanks: "Thank you! We will write to you when WoollyDesk for Windows is ready.",
+          },
         }),
       },
     };
@@ -718,7 +755,7 @@
         try {
           const r = await fetch(WAITLIST_URL, {
             method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, list, lang: UK ? "uk" : "en", source, website: form.website.value }),
+            body: JSON.stringify({ email, list, lang: UK || JA ? LANG : "en", source, website: form.website.value }),
           });
           const data = await r.json().catch(() => ({}));
           if (r.ok && data.ok) {

@@ -590,6 +590,16 @@ a.lang-item:hover, a.lang-item:focus-visible { background: var(--lamp-soft); out
 
 /* Ukrainian pages: Grandstander has no Cyrillic, Balsamiq Sans is just as playful and has it */
 :root:lang(uk) { --display: "Balsamiq Sans", "Grandstander", "Trebuchet MS", system-ui, sans-serif; }
+/* Japanese pages: the Latin fonts have no Japanese letters. Latin words keep their font, Japanese letters come from
+   Zen Maru Gothic (round and soft, like the game) and Klee One for the handwritten notes. Hiragino Maru Gothic is the
+   Mac's own round font, if the web fonts do not load. Headings break between phrases, not inside a word. */
+:root:lang(ja) {
+  --display: "Grandstander", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  --body: "Nunito", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  --hand: "Caveat", "Klee One", "Hiragino Maru Gothic ProN", cursive;
+}
+:root:lang(ja) body { line-break: strict; }
+:root:lang(ja) :is(h1, h2, h3, h4, .lede, .eyebrow, summary) { word-break: auto-phrase; }
 /* Ukrainian menu names are longer: switch to the cloud menu earlier */
 @media (max-width: 1300px) {
   html[lang="uk"] .nav-links { display: none; }

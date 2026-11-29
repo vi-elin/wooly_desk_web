@@ -3,7 +3,7 @@
 // Only the site's own pages may call it; the Notion key stays in the Worker (env.NOTION_TOKEN).
 
 const ORIGINS = ["https://woollydesk.com", "https://www.woollydesk.com", "https://vi-elin.github.io", "http://localhost:8791"];
-const LANGS = ["en", "uk"];
+const LANGS = ["en", "uk", "ja"];
 const SOURCES = ["hero", "final", "menu", "faq", "header"];
 const EMAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;
 

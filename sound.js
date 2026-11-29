@@ -11,7 +11,7 @@
   const KEY = "wd-sound";
   const SR = 44100;
   const base = document.currentScript ? new URL(".", document.currentScript.src) : new URL("./", location.href);
-  const uk = document.documentElement.lang === "uk";
+  const pageLang = document.documentElement.lang;
   let on = true;
   try { on = localStorage.getItem(KEY) !== "off"; } catch (e) {}
 
@@ -195,8 +195,10 @@
   /* ── the switch in the header ── */
   const ICON_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   const ICON_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m15.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-  const T = uk ? { label: "Звуки ферми", on: "Звук увімкнено. Натисніть, щоб вимкнути", off: "Звук вимкнено. Натисніть, щоб увімкнути" }
-               : { label: "Farm sounds", on: "Sound is on. Click to turn it off", off: "Sound is off. Click to turn it on" };
+  const T = ({
+    uk: { label: "Звуки ферми", on: "Звук увімкнено. Натисніть, щоб вимкнути", off: "Звук вимкнено. Натисніть, щоб увімкнути" },
+    ja: { label: "農場の音", on: "サウンドはオンです。クリックでオフにします", off: "サウンドはオフです。クリックでオンにします" },
+  })[pageLang] || { label: "Farm sounds", on: "Sound is on. Click to turn it off", off: "Sound is off. Click to turn it on" };
   const btn = document.createElement("button");
   btn.type = "button"; btn.className = "sound-switch"; btn.setAttribute("aria-label", T.label);
   function show() {

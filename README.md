@@ -29,25 +29,33 @@ Then open http://localhost:8791.
 Before the release, the Mac buttons (`data-mac-wait`) open the Mac waitlist dialog (`site.js`, `worker/`).
 On release day, change them back to store links: remove `data-mac-wait`, change the button text in `index.html`, `scripts/layout.py` and `i18n/uk.py`, and set `STORE_URL` near the top of the script in `index.html`.
 
-## Ukrainian version
+## Ukrainian and Japanese versions
 
-The Ukrainian site is in `uk/` (https://woollydesk.com/uk/). Do not edit `uk/*.html` by hand: it is built.
+The Ukrainian site is in `uk/` (https://woollydesk.com/uk/), the Japanese site in `ja/` (https://woollydesk.com/ja/).
+Do not edit `uk/*.html` or `ja/*.html` by hand: they are built.
 
-- `i18n/uk.py` — phrase pairs (English → Ukrainian) for the home page and the page titles.
-- `i18n/uk/*.html` — whole Ukrainian bodies of the guide, FAQ, support and privacy pages.
-- `scripts/i18n.py` — builds `uk/` from the English pages and the translations.
+- `i18n/uk.py`, `i18n/ja.py` — phrase pairs (English → translation) for the home page and the page titles.
+- `i18n/uk/*.html`, `i18n/ja/*.html` — whole translated bodies of the guide, FAQ, support and privacy pages.
+- `scripts/i18n.py` — builds `uk/` and `ja/` from the English pages and the translations.
+- `scripts/layout.py` — `LANGS` lists the languages; the header menu and the footer link to every one of them.
 
 After you change an English page:
 
 ```bash
 python3 scripts/layout.py   # if the header or footer changed
-python3 scripts/i18n.py     # rebuilds uk/ and lists what needs a new translation
+python3 scripts/i18n.py     # rebuilds uk/ and ja/ and lists what needs a new translation
 ```
 
-If the script says that the English body of a page changed, update `i18n/uk/<page>`, then save the new fingerprint:
+If the script says that the English body of a page changed, update `i18n/<lang>/<page>`, then save the new fingerprint:
 
 ```bash
-python3 scripts/i18n.py --stamp guide.html
+python3 scripts/i18n.py --stamp guide.html      # Ukrainian
+python3 scripts/i18n.py --stamp ja guide.html   # Japanese
 ```
 
-The app's own menu, button and setting names stay in English on the Ukrainian pages, because the app is in English.
+The app is translated too, so the pages use the app's own names of menus, buttons and settings in each language
+(`Resources/<lang>.lproj/Localizable.strings` in the game repo). The Japanese words and style rules are in the game repo,
+`docs/localization/ja-style.md`. The Japanese pages load Zen Maru Gothic and Klee One (see `site.css`).
+
+The private farmer's guide has a Ukrainian version only (`landing/guide/uk-body.html` in the game repo). A Japanese one
+needs `landing/guide/ja-body.html`; the build and the deploy pick it up when it exists.

@@ -5,7 +5,7 @@ Each page has the markers <!--BOOT--> … <!--/BOOT-->, <!--HEADER--> … <!--/H
 <!--FOOTER--> … <!--/FOOTER-->. Edit them here, then run:
 
     python3 scripts/layout.py      # English pages
-    python3 scripts/i18n.py        # Ukrainian pages in uk/ (uses the same functions with lang="uk")
+    python3 scripts/i18n.py        # the other languages in uk/ and ja/ (the same functions with lang="uk" or "ja")
 """
 import hashlib, pathlib, re
 
@@ -26,7 +26,14 @@ def private_pages() -> list[str]:
 
 def is_private(page: str) -> bool:
     return page.startswith("farmer-guide-")
-LANGS = ["en", "uk"]
+
+
+def langs_for(page: str) -> list[str]:
+    """The languages a page has. The private guide has only the languages with a body in the game repo."""
+    if not is_private(page):
+        return LANGS
+    return [code for code in LANGS if code == "en" or (PRIVATE / f"{code}-body.html").exists()]
+LANGS = ["en", "uk", "ja"]
 
 T = {
     "en": {
@@ -49,6 +56,16 @@ T = {
         "learn": "Дізнатися", "help": "Допомога", "legal": "Правове", "shop": "Магазин", "settings": "Налаштування",
         "privacy": "Політика конфіденційності", "copy": "© 2026 WoollyDesk. Усі права захищено.",
     },
+    "ja": {
+        "sections": {"#watch": "ライブ", "#flock": "羊たち", "#seasons": "季節", "#tidy": "おそうじ",
+                     "#village": "建物", "#holidays": "ホリデー"},
+        "pages": {"index.html": "ホーム", "guide.html": "ガイド", "questions.html": "よくある質問", "support.html": "サポート"},
+        "get": "ウェイティングリスト", "on_page": "このページ", "pages_label": "ページ", "menu": "メニュー", "main": "メインメニュー",
+        "home_label": "WoollyDesk ホーム", "switch": "JA", "switch_label": "日本語", "lang": "言語", "win": "Windows をお使いですか？ 対応版をリクエスト", "win_done": "ありがとうございます！ リクエストを受け付けました。",
+        "about": "Mac のデスクトップ、すべてのウインドウの後ろで暮らす、のんびりした羊の農場。",
+        "learn": "使いかた", "help": "ヘルプ", "legal": "法的情報", "shop": "ショップ", "settings": "設定",
+        "privacy": "プライバシーポリシー", "copy": "© 2026 WoollyDesk. 無断転載・複製を禁じます。",
+    },
 }
 
 SECTION_ICONS = {"#watch": "cloud_0", "#flock": "sheep_cream_idle", "#seasons": "decor_tree_autumn",
@@ -57,7 +74,9 @@ PAGES_NAV = ["guide.html", "questions.html", "support.html"]
 SHEET_ICONS = {"index.html": "sheep_white_happy", "guide.html": "house_barn_summer",
                "questions.html": "sheep_lamb_happy", "support.html": "house_whiteCottage_summer"}
 
-LANG_NAMES = {"en": "English", "uk": "Українська"}
+LANG_NAMES = {"en": "English", "uk": "Українська", "ja": "日本語"}
+# the footer link to a language, in that language
+FOOT_NAMES = {"en": "English", "uk": "Українською", "ja": "日本語"}
 GLOBE = ('<svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>'
          '<path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>')
 CARET = '<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -65,14 +84,14 @@ CHECK = '<svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5
 
 
 def lang_items(page: str, lang: str, cls: str) -> str:
-    """The two languages: the current one is marked, the other one links to the same page."""
+    """All languages: the current one is marked, the others link to the same page."""
     out = []
-    for code in ("en", "uk"):
+    for code in langs_for(page):
         name = LANG_NAMES[code]
         if code == lang:
             out.append(f'<span class="{cls} on" role="menuitemradio" aria-checked="true" lang="{code}">{CHECK}{name}</span>')
         else:
-            out.append(f'<a class="{cls}" role="menuitemradio" aria-checked="false" href="{other(page, lang)}" hreflang="{code}" lang="{code}">{CHECK}{name}</a>')
+            out.append(f'<a class="{cls}" role="menuitemradio" aria-checked="false" href="{other(page, lang, code)}" hreflang="{code}" lang="{code}">{CHECK}{name}</a>')
     return "".join(out)
 
 
@@ -85,12 +104,14 @@ CLOUD = ('<svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="9" cy="8" r="4
 def url(page: str, lang: str) -> str:
     """Public address of a page in a language. Addresses have no ".html": GitHub Pages finds the file by itself."""
     path = "" if page == "index.html" else page.removesuffix(".html")
-    return f"{SITE}/{path}" if lang == "en" else f"{SITE}/uk/{path}"
+    return f"{SITE}/{path}" if lang == "en" else f"{SITE}/{lang}/{path}"
 
 
-def other(page: str, lang: str) -> str:
-    """Relative link from a page to the same page in the other language."""
-    return f"uk/{page}" if lang == "en" else f"../{page}"
+def other(page: str, lang: str, to: str) -> str:
+    """Relative link from a page in one language to the same page in another language.
+    English pages are at the top, the other languages one folder deeper (uk/, ja/)."""
+    up = "" if lang == "en" else "../"
+    return f"{up}{page}" if to == "en" else f"{up}{to}/{page}"
 
 
 def header(page: str, lang: str = "en") -> str:
@@ -119,7 +140,6 @@ def header(page: str, lang: str = "en") -> str:
     for h in nav:
         cur = ' aria-current="page"' if h == page else ""
         sheet.append(f'<a href="{h}"{cur}><img src="assets/{SHEET_ICONS[h]}.png" alt="">{t["pages"][h]}</a>')
-    to = "uk" if lang == "en" else "en"
     switch = (f'<div class="lang-menu"><button class="lang-switch" type="button" aria-haspopup="true" aria-expanded="false" '
               f'aria-controls="langList" title="{t["lang"]}: {LANG_NAMES[lang]}">{GLOBE}<span class="lang-word">{t["lang"]}</span>{CARET}</button>'
               f'<div class="lang-list" id="langList" role="menu" aria-label="{t["lang"]}">{lang_items(page, lang, "lang-item")}</div></div>')
@@ -155,6 +175,8 @@ def footer(page: str, lang: str = "en") -> str:
         learn = f'<li><a href="guide.html">{t_["pages"]["guide.html"]}</a></li><li><a href="guide.html#settings">{t_["settings"]}</a></li>'
     t = T[lang]
     hill = "" if page == "index.html" else " hill"
+    foot_langs = "".join(f'<li><a class="foot-lang" href="{other(page, lang, code)}" hreflang="{code}" lang="{code}">{FOOT_NAMES[code]}</a></li>'
+                         for code in langs_for(page) if code != lang)
     return f"""<!--FOOTER-->
 <footer class="site-foot{hill}">
   <div class="foot-stars" aria-hidden="true"></div>
@@ -174,7 +196,7 @@ def footer(page: str, lang: str = "en") -> str:
       </div>
       <div>
         <h4>{t["legal"]}</h4>
-        <ul><li><a href="privacy.html">{t["privacy"]}</a></li><li><a class="foot-lang" href="{other(page, lang)}" hreflang="{"uk" if lang == "en" else "en"}">{t["switch_label"]}</a></li></ul>
+        <ul><li><a href="privacy.html">{t["privacy"]}</a></li>{foot_langs}</ul>
       </div>
     </div>
     <div class="foot-base"><span>{t["copy"]}</span></div>
@@ -185,13 +207,13 @@ def footer(page: str, lang: str = "en") -> str:
 
 def boot(page: str, lang: str = "en") -> str:
     robots = '<meta name="robots" content="noindex, nofollow">\n' if is_private(page) else ""
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{code}" href="{url(page, code)}">' for code in langs_for(page))
     return f"""<!--BOOT-->
 {robots}<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="canonical" href="{url(page, lang)}">
-<link rel="alternate" hreflang="en" href="{url(page, "en")}">
-<link rel="alternate" hreflang="uk" href="{url(page, "uk")}">
+{alternates}
 <link rel="alternate" hreflang="x-default" href="{url(page, "en")}">
 <script>try{{var q=new URLSearchParams(location.search);if(q.has("notrack"))localStorage.setItem("umami.disabled","1");else if(q.has("track"))localStorage.removeItem("umami.disabled")}}catch(e){{}}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c4cd17dc-7bdd-45ed-8f7d-eefc8e028185" data-domains="woollydesk.com"></script>
@@ -220,7 +242,7 @@ def stamp(text: str) -> str:
 
 
 # Links to our own pages, written as "guide.html", "../index.html#get", "uk/questions.html", "https://woollydesk.com/faq.html"…
-OWN_LINK = re.compile(r'(href|content)="((?:https://woollydesk\.com/)?(?:\.\./|uk/)?)([a-z0-9-]+)\.html(#[^"]*)?"')
+OWN_LINK = re.compile(r'(href|content)="((?:https://woollydesk\.com/)?(?:\.\./)?(?:(?:uk|ja)/)?)([a-z0-9-]+)\.html(#[^"]*)?"')
 
 
 def clean_links(text: str) -> str:
@@ -235,7 +257,7 @@ def clean_links(text: str) -> str:
     return OWN_LINK.sub(fix, text)
 
 
-OG_LOCALE = {"en": "en_US", "uk": "uk_UA"}
+OG_LOCALE = {"en": "en_US", "uk": "uk_UA", "ja": "ja_JP"}
 OG_IMAGE = f"{SITE}/assets/farm_day.jpg"
 
 
@@ -246,12 +268,12 @@ def social(text: str, page: str, lang: str = "en") -> str:
     title = re.search(r"<title>(.*?)</title>", text, re.S).group(1).strip()
     m = re.search(r'<meta name="description" content="([^"]*)"', text)
     desc = m.group(1) if m else ""
-    other_lang = "uk" if lang == "en" else "en"
+    alt_locales = "\n".join(f'<meta property="og:locale:alternate" content="{OG_LOCALE[code]}">' for code in langs_for(page) if code != lang)
     block = f"""<!--OG-->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WoollyDesk">
 <meta property="og:locale" content="{OG_LOCALE[lang]}">
-<meta property="og:locale:alternate" content="{OG_LOCALE[other_lang]}">
+{alt_locales}
 <meta property="og:url" content="{url(page, lang)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{desc}">
