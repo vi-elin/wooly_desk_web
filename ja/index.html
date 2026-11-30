@@ -906,7 +906,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       </div>
       <div class="life-note">
         <img src="../assets/heart.png" alt="">
-        <p><b>やさしいゲームです。</b> Mac を閉じているあいだに羊が病気になることはありません。健康が下がるのは長くお世話をしなかったときだけなので、忙しい一週間でも大丈夫。「設定」では「子羊が生まれる」「群れの上限」「動物が亡くなることがある」を選べます。</p>
+        <p><b>やさしいゲームです。</b>Mac を閉じているあいだに羊が病気になることはありません。健康が下がるのは長くお世話をしなかったときだけなので、忙しい一週間でも大丈夫。「設定」では「子羊が生まれる」「群れの上限」「動物が亡くなることがある」を選べます。</p>
       </div>
     </div>
   </section>
@@ -965,7 +965,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
           <button class="chip" id="tidyWinter" aria-pressed="false">冬の雪</button>
           <button class="chip" id="tidyReset">もう一度散らかす</button>
         </div>
-        <p class="tidy-count" aria-live="polite">残り <b id="tidyLeft">0</b> か所</p>
+        <p class="tidy-count" aria-live="polite">残り<b id="tidyLeft">0</b>か所</p>
       </div>
       <div class="tidy-wrap">
       <div class="tidy" id="tidyScene">
@@ -1046,7 +1046,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
           </div>
           <div class="deco-card">
             <h4><img src="../assets/folder_c4.png" alt="">農場のフォルダ</h4>
-            <p>「設定」 → 「デスクトップのフォルダ」でオンにします。</p>
+            <p>「設定」 → 「デスクトップのフォルダ」で「フォルダを農場カラーに」をオンにします。</p>
             <div class="toggles" role="group" aria-label="フォルダの色">
               <button class="chip" id="folderSeason" aria-pressed="true">季節に合わせる</button>
               <button class="chip" id="folderMixed" aria-pressed="false">ミックス</button>
@@ -1366,7 +1366,7 @@ names.forEach(([look, name, say], i) => {
   b.className = "sheep-btn"; b.type = "button";
   const pose = i === 6 ? "graze0" : "idle";
   b.innerHTML = `<span class="say">${say}</span><img src="${A(`sheep_${look}_${pose}`)}" alt="">${name}`;
-  b.setAttribute("aria-label", `${name}（${look === "lamb" ? "子羊" : "羊"}）。なでる`);
+  b.setAttribute("aria-label", `${name}（${look === "lamb" ? "子羊" : "羊"}）をなでる`);
   const img = b.querySelector("img");
   b.addEventListener("mouseenter", () => img.src = A(`sheep_${look}_happy`));
   b.addEventListener("mouseleave", () => img.src = A(`sheep_${look}_${pose}`));

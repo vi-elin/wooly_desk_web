@@ -148,7 +148,7 @@ PAGES = {
         ('["lamb", "Button", "mama?"]', '["lamb", "ボタン", "ママ？"]'),
         ('["white", "Cloud", "zzz…"]', '["white", "くも", "すやすや…"]'),
         ('`${name}, a ${look === "lamb" ? "lamb" : look + " sheep"}. Pet ${name}.`',
-         '`${name}（${look === "lamb" ? "子羊" : "羊"}）。なでる`'),
+         '`${name}（${look === "lamb" ? "子羊" : "羊"}）をなでる`'),
 
         # seasons
         ('<span class="eyebrow">four seasons</span>', '<span class="eyebrow">四季</span>'),
@@ -171,7 +171,7 @@ PAGES = {
         ('aria-pressed="true">Autumn leaves</button>', 'aria-pressed="true">秋の落ち葉</button>'),
         ('aria-pressed="false">Winter snow</button>', 'aria-pressed="false">冬の雪</button>'),
         ('id="tidyReset">Make a mess again</button>', 'id="tidyReset">もう一度散らかす</button>'),
-        ('<b id="tidyLeft">0</b> piles left', '残り <b id="tidyLeft">0</b> か所'),
+        ('<b id="tidyLeft">0</b> piles left', '残り<b id="tidyLeft">0</b>か所'),
         ('aria-label="A farm covered with leaf piles. Hold and drag to sweep them away."',
          'aria-label="落ち葉の山におおわれた農場。押したままドラッグして掃きましょう。"'),
         ("All clean! Clover is happy.", "ピカピカ！ クローバーもうれしそう。"),
@@ -245,7 +245,7 @@ PAGES = {
         ('id="starsOver" aria-pressed="true">Over all windows</button>', 'id="starsOver" aria-pressed="true">ウインドウの前</button>'),
         ('alt="">Farm folders</h4>', 'alt="">農場のフォルダ</h4>'),
         ("<p>Turn them on in Settings → Desktop folders.</p>",
-         "<p>「設定」 → 「デスクトップのフォルダ」でオンにします。</p>"),
+         "<p>「設定」 → 「デスクトップのフォルダ」で「フォルダを農場カラーに」をオンにします。</p>"),
         ('aria-label="Folder colours"', 'aria-label="フォルダの色"'),
         ('id="folderSeason" aria-pressed="true">With the season</button>', 'id="folderSeason" aria-pressed="true">季節に合わせる</button>'),
         ('id="folderMixed" aria-pressed="false">Mixed colours</button>', 'id="folderMixed" aria-pressed="false">ミックス</button>'),
@@ -277,7 +277,7 @@ PAGES = {
         ("<p>Old sheep rest more. When a very old sheep's time comes, it becomes a soft little cloud that floats up over the farm. Its name stays in your Memories.</p>",
          "<p>年をとった羊は、休む時間が長くなります。とても年をとった羊にその時が来ると、ふんわりした小さな雲になって、農場の空へのぼっていきます。名前は「思い出」に残ります。</p>"),
         ("<p><b>Gentle by design.</b> Sheep never fall ill while your Mac is closed, and health drops only after long neglect, so a busy week is fine. In Settings you choose: lambs on or off, the size of the flock, and whether sheep can pass away at all.</p>",
-         "<p><b>やさしいゲームです。</b> Mac を閉じているあいだに羊が病気になることはありません。健康が下がるのは長くお世話をしなかったときだけなので、忙しい一週間でも大丈夫。「設定」では「子羊が生まれる」「群れの上限」「動物が亡くなることがある」を選べます。</p>"),
+         "<p><b>やさしいゲームです。</b>Mac を閉じているあいだに羊が病気になることはありません。健康が下がるのは長くお世話をしなかったときだけなので、忙しい一週間でも大丈夫。「設定」では「子羊が生まれる」「群れの上限」「動物が亡くなることがある」を選べます。</p>"),
 
         # final
         ('aria-label="The farm at night with glowing windows"', 'aria-label="窓に明かりが灯る夜の農場"'),
