@@ -11,6 +11,7 @@ import hashlib, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://woollydesk.com"
+STORE_URL = "https://apps.apple.com/us/app/woollydesk/id6835623511"
 PAGES = ["index.html", "guide.html", "questions.html", "support.html", "privacy.html"]
 
 # The full farmer's guide is for players only. Its source lives in the private game repo (landing/guide/),
@@ -40,7 +41,7 @@ T = {
         "sections": {"#watch": "Watch", "#flock": "The flock", "#seasons": "Seasons", "#tidy": "Tidy up",
                      "#village": "Build", "#holidays": "Holidays"},
         "pages": {"index.html": "Home", "guide.html": "Guide", "questions.html": "FAQ", "support.html": "Support"},
-        "get": "Join the waitlist", "on_page": "On this page", "pages_label": "Pages", "menu": "Menu", "main": "Main",
+        "get": "Get for Mac", "on_page": "On this page", "pages_label": "Pages", "menu": "Menu", "main": "Main",
         "home_label": "WoollyDesk home", "switch": "УКР", "switch_label": "Українською", "lang": "Language", "win": "On Windows? Ask for a version", "win_done": "Thanks! Your request is counted.",
         "about": "A cozy sheep farm that lives on your Mac desktop, behind every window.",
         "learn": "Learn", "help": "Help", "legal": "Legal", "shop": "The shop", "settings": "Settings",
@@ -50,7 +51,7 @@ T = {
         "sections": {"#watch": "Наживо", "#flock": "Отара", "#seasons": "Сезони", "#tidy": "Прибирання",
                      "#village": "Будівлі", "#holidays": "Свята"},
         "pages": {"index.html": "Головна", "guide.html": "Посібник", "questions.html": "Питання", "support.html": "Підтримка"},
-        "get": "Список очікування", "on_page": "На цій сторінці", "pages_label": "Сторінки", "menu": "Меню", "main": "Головне меню",
+        "get": "Завантажити для Mac", "on_page": "На цій сторінці", "pages_label": "Сторінки", "menu": "Меню", "main": "Головне меню",
         "home_label": "WoollyDesk, головна", "switch": "EN", "switch_label": "English", "lang": "Мова", "win": "Маєте Windows? Попросіть версію", "win_done": "Дякуємо! Запит враховано.",
         "about": "Затишна ферма з вівцями, яка живе на робочому столі вашого Mac, за всіма вікнами.",
         "learn": "Дізнатися", "help": "Допомога", "legal": "Правове", "shop": "Магазин", "settings": "Налаштування",
@@ -60,7 +61,7 @@ T = {
         "sections": {"#watch": "ライブ", "#flock": "羊たち", "#seasons": "季節", "#tidy": "おそうじ",
                      "#village": "建物", "#holidays": "ホリデー"},
         "pages": {"index.html": "ホーム", "guide.html": "ガイド", "questions.html": "よくある質問", "support.html": "サポート"},
-        "get": "ウェイティングリスト", "on_page": "このページ", "pages_label": "ページ", "menu": "メニュー", "main": "メインメニュー",
+        "get": "Mac 版を入手", "on_page": "このページ", "pages_label": "ページ", "menu": "メニュー", "main": "メインメニュー",
         "home_label": "WoollyDesk ホーム", "switch": "JA", "switch_label": "日本語", "lang": "言語", "win": "Windows をお使いですか？ 対応版をリクエスト", "win_done": "ありがとうございます！ リクエストを受け付けました。",
         "about": "Mac のデスクトップ、すべてのウインドウの後ろで暮らす、のんびりした羊の農場。",
         "learn": "使いかた", "help": "ヘルプ", "legal": "法的情報", "shop": "ショップ", "settings": "設定",
@@ -143,7 +144,6 @@ def header(page: str, lang: str = "en") -> str:
     switch = (f'<div class="lang-menu"><button class="lang-switch" type="button" aria-haspopup="true" aria-expanded="false" '
               f'aria-controls="langList" title="{t["lang"]}: {LANG_NAMES[lang]}">{GLOBE}<span class="lang-word">{t["lang"]}</span>{CARET}</button>'
               f'<div class="lang-list" id="langList" role="menu" aria-label="{t["lang"]}">{lang_items(page, lang, "lang-item")}</div></div>')
-    get = "#get" if home else "index.html#get"
     brand = "#top" if home else "index.html"
     return f"""<!--HEADER-->
 <header class="topbar" id="topbar">
@@ -154,13 +154,13 @@ def header(page: str, lang: str = "en") -> str:
       {"".join(links)}
     </nav>
     {switch}
-    <a class="btn bar-cta" href="{get}" data-mac-wait data-wait-src="header" data-umami-event="mac-waitlist-open-header">{t["get"]}</a>
+    <a class="btn bar-cta" href="{STORE_URL}" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">{t["get"]}</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menuSheet" aria-label="{t["menu"]}">{CLOUD}</button>
     <div class="trail" aria-hidden="true"><span class="trail-sheep"><img src="assets/sheep_white_graze0.png" alt=""></span></div>
   </div>
   <nav class="menu-sheet" id="menuSheet" aria-label="{t["menu"]}">
     {"".join(sheet)}
-    <a class="btn sheet-cta" href="{get}" data-mac-wait data-wait-src="menu" data-umami-event="mac-waitlist-open-menu">{t["get"]}</a>
+    <a class="btn sheet-cta" href="{STORE_URL}" target="_blank" rel="noopener" data-umami-event="mac-store-open-menu">{t["get"]}</a>
     <button class="win-ask sheet-win" type="button" data-win-ask data-win-src="menu" data-done="{t["win_done"]}">{WIN_ICON}<span>{t["win"]}</span></button>
   </nav>
 </header>

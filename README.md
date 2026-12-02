@@ -26,8 +26,9 @@ Then open http://localhost:8791.
 
 ## Store link
 
-Before the release, the Mac buttons (`data-mac-wait`) open the Mac waitlist dialog (`site.js`, `worker/`).
-On release day, change them back to store links: remove `data-mac-wait`, change the button text in `index.html`, `scripts/layout.py` and `i18n/uk.py`, and set `STORE_URL` near the top of the script in `index.html`.
+The Mac buttons link to the Mac App Store: https://apps.apple.com/us/app/woollydesk/id6835623511.
+The address is in `STORE_URL` in `scripts/layout.py` (header and menu) and near the top of the script in `index.html` (hero and final buttons).
+The Mac waitlist dialog code is still in `site.js`, but no button opens it now. The Windows waitlist still works.
 
 ## Ukrainian and Japanese versions
 

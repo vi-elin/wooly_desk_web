@@ -640,7 +640,7 @@
   }
 
   /* ── waitlists (Notion, via a Cloudflare Worker: worker/README.md). Two lists:
-        "mac":     the "Join the waitlist" buttons ([data-mac-wait]) — one email on the day of the first release;
+        "mac":     not in use since the release (the Mac buttons link to the App Store); opened by [data-mac-wait];
         "windows": "ask for a Windows version" ([data-win-ask]) — counts one request per browser (Umami, no personal data),
                    then the dialog explains the plan and can take an email for the Windows waitlist ── */
   {

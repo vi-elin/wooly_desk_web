@@ -65,7 +65,7 @@ PAGES = {
         ('</svg></span></h1>', '</svg></span>で暮らす、小さな羊の農場</h1>'),
         ("Sheep graze, play, sleep and grow wool behind your app windows. You look after them between emails, shear them, trade the wool and build a tiny village.",
          "アプリのウインドウの後ろで、羊たちが草を食べ、遊び、眠り、毛を伸ばします。メールの合間にお世話をして、毛を刈り、羊毛を売って、小さな村をつくりましょう。"),
-        ("<span><small>Coming soon for Mac</small>Join the waitlist</span>", "<span><small>Mac 版もうすぐ登場</small>ウェイティングリストに登録</span>"),
+        ("<span><small>Mac App Store</small>Get for Mac</span>", "<span><small>Mac App Store</small>Mac 版を入手</span>"),
         ('data-done="Thanks, counted!"', 'data-done="ありがとうございます！"'),
         ("<span data-label>Ask for a version</span>", "<span data-label>対応版をリクエスト</span>"),
         ("<span>macOS 14 or later</span><span>Lives in the menu bar</span><span>Real weather &amp; seasons</span>",
