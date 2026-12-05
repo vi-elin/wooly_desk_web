@@ -7,7 +7,7 @@ Each page has the markers <!--BOOT--> … <!--/BOOT-->, <!--HEADER--> … <!--/H
     python3 scripts/layout.py      # English pages
     python3 scripts/i18n.py        # the other languages in uk/ and ja/ (the same functions with lang="uk" or "ja")
 """
-import hashlib, pathlib, re
+import hashlib, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://woollydesk.com"
@@ -46,6 +46,8 @@ T = {
         "about": "A cozy sheep farm that lives on your Mac desktop, behind every window.",
         "learn": "Learn", "help": "Help", "legal": "Legal", "shop": "The shop", "settings": "Settings",
         "privacy": "Privacy policy", "copy": "© 2026 WoollyDesk. All rights reserved.",
+        "sale": "Winter sale", "sale_until": "through Dec 16",
+        "sale_days": {"last": "last day!", "other": "{n} days left"},
     },
     "uk": {
         "sections": {"#watch": "Наживо", "#flock": "Отара", "#seasons": "Сезони", "#tidy": "Прибирання",
@@ -56,6 +58,8 @@ T = {
         "about": "Затишна ферма з вівцями, яка живе на робочому столі вашого Mac, за всіма вікнами.",
         "learn": "Дізнатися", "help": "Допомога", "legal": "Правове", "shop": "Магазин", "settings": "Налаштування",
         "privacy": "Політика конфіденційності", "copy": "© 2026 WoollyDesk. Усі права захищено.",
+        "sale": "Зимова знижка", "sale_until": "до 16 грудня включно",
+        "sale_days": {"last": "останній день!", "one": "ще {n} день", "few": "ще {n} дні", "many": "ще {n} днів", "other": "ще {n} дня"},
     },
     "ja": {
         "sections": {"#watch": "ライブ", "#flock": "羊たち", "#seasons": "季節", "#tidy": "おそうじ",
@@ -66,6 +70,8 @@ T = {
         "about": "Mac のデスクトップ、すべてのウインドウの後ろで暮らす、のんびりした羊の農場。",
         "learn": "使いかた", "help": "ヘルプ", "legal": "法的情報", "shop": "ショップ", "settings": "設定",
         "privacy": "プライバシーポリシー", "copy": "© 2026 WoollyDesk. 無断転載・複製を禁じます。",
+        "sale": "冬のセール", "sale_until": "12月16日まで",
+        "sale_days": {"last": "本日が最終日！", "other": "残り{n}日"},
     },
 }
 
@@ -113,6 +119,25 @@ def other(page: str, lang: str, to: str) -> str:
     English pages are at the top, the other languages one folder deeper (uk/, ja/)."""
     up = "" if lang == "en" else "../"
     return f"{up}{page}" if to == "en" else f"{up}{to}/{page}"
+
+
+# The winter sale: 50% off. December 16 is the last sale day; on December 17 the new price starts.
+# site.js counts the days left and removes the sign from December 17. After the sale, set SALE = False and run the scripts.
+SALE = True
+SALE_END = "2026-12-17"   # the first day at the full price
+
+
+def sale_sign(page: str, lang: str) -> str:
+    """A wooden sign that hangs under the header: the sale and the days left. Not on the players' private guide."""
+    if not SALE or is_private(page):
+        return ""
+    t = T[lang]
+    days = json.dumps(t["sale_days"], ensure_ascii=False).replace('"', "&quot;")
+    return (f'\n<div class="sale-sign" data-sale-end="{SALE_END}">'
+            '<svg class="ropes" viewBox="0 0 180 22" aria-hidden="true"><path d="M30 0 V22 M150 0 V22" stroke="#3A2F2A" stroke-width="2.5" stroke-linecap="round"/></svg>'
+            f'<a class="board" href="{STORE_URL}" target="_blank" rel="noopener" data-umami-event="mac-store-open-sale">'
+            f'<img src="assets/holiday_christmasTree.png" alt=""><span class="what">{t["sale"]} <span class="pct">−50%</span></span>'
+            f'<span class="days" data-days="{days}">{t["sale_until"]}</span></a></div>')
 
 
 def header(page: str, lang: str = "en") -> str:
@@ -163,7 +188,7 @@ def header(page: str, lang: str = "en") -> str:
     <a class="btn sheet-cta" href="{STORE_URL}" target="_blank" rel="noopener" data-umami-event="mac-store-open-menu">{t["get"]}</a>
     <button class="win-ask sheet-win" type="button" data-win-ask data-win-src="menu" data-done="{t["win_done"]}">{WIN_ICON}<span>{t["win"]}</span></button>
   </nav>
-</header>
+</header>{sale_sign(page, lang)}
 <!--/HEADER-->"""
 
 

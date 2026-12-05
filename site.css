@@ -729,3 +729,29 @@ a.lang-item:hover, a.lang-item:focus-visible { background: var(--lamp-soft); out
 .topbar.away { transform: translateY(calc(-100% - 16px)); }
 .topbar.away .bar-inner { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .topbar { transition: none; } .topbar.pinned { animation: none; } }
+
+/* ───────── the winter sale: a wooden sign that hangs under the header (scripts/layout.py: sale_sign) ───────── */
+.sale-sign {
+  position: relative; z-index: 50; display: flex; flex-direction: column; align-items: center;
+  width: max-content; max-width: calc(100vw - 24px); margin: -2px auto 0;
+  transform-origin: 50% -12px; animation: sale-swing 3.6s ease-in-out infinite;
+}
+.sale-sign .ropes { width: 180px; height: 22px; display: block; }
+.sale-sign .board {
+  display: flex; align-items: center; gap: 12px; margin-top: -4px; text-decoration: none; color: var(--ink);
+  background: linear-gradient(#E9C389, #D9A967); border: 2.5px solid var(--ink); padding: 7px 16px 6px;
+  border-radius: 12px 14px 11px 15px / 14px 11px 15px 12px; box-shadow: 3px 4px 0 rgba(58,47,42,.25);
+  font-weight: 700; white-space: nowrap; transition: background .2s;
+}
+.sale-sign .board:hover { background: linear-gradient(#F0CF98, #E0B474); }
+.sale-sign img { width: 30px; flex: none; }
+.sale-sign .what { display: inline-flex; align-items: center; gap: 8px; }
+.sale-sign .pct { font-family: var(--display); font-weight: 800; background: var(--barn); color: #fff; border-radius: 8px; padding: .05em .45em; }
+.sale-sign .days { font-family: var(--hand); font-size: 1.3rem; line-height: 1; color: var(--barn-deep); }
+html[lang="ja"] .sale-sign .days { font-family: var(--body); font-size: .95rem; }
+@keyframes sale-swing { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+@media (prefers-reduced-motion: reduce) { .sale-sign { animation: none; } }
+@media (max-width: 420px) {
+  .sale-sign .board { gap: 8px; padding: 6px 12px 5px; font-size: .95rem; }
+  .sale-sign img { width: 24px; }
+}

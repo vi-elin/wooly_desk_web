@@ -30,6 +30,21 @@
   });
   const bar = document.querySelector(".topbar");
 
+  /* ── the winter sale sign: the days left, by the visitor's own calendar date.
+     data-sale-end is the first day at the full price: from that day the sign is removed.
+     For a test: ?today=2026-12-16 ── */
+  document.querySelectorAll(".sale-sign").forEach(sign => {
+    const [y, m, d] = sign.dataset.saleEnd.split("-").map(Number);
+    const q = new URLSearchParams(location.search).get("today");
+    const now = q ? new Date(q + "T12:00") : new Date();
+    const left = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    if (!(left > 0)) { sign.remove(); return; }
+    const el = sign.querySelector("[data-days]");
+    let t; try { t = JSON.parse(el.dataset.days); } catch (e) { return; }
+    const form = t[new Intl.PluralRules(LANG).select(left)] ?? t.other;
+    el.textContent = left === 1 ? t.last : form.replace("{n}", left);
+  });
+
   /* ── header: turns into a floating menu bar after a little scroll ── */
   if (bar) {
     const inner = bar.querySelector(".bar-inner");
