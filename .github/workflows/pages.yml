@@ -51,6 +51,8 @@ jobs:
           cp game/landing/guide/uk/farmer-guide-*.html public/uk/
           # the Japanese farmer's guide, once the game repo has it (landing/guide/ja/)
           cp game/landing/guide/ja/farmer-guide-*.html public/ja/ 2>/dev/null || true
+          # the Korean farmer's guide: Korean has only this page (scripts/layout.py GUIDE_LANGS)
+          if ls game/landing/guide/ko/farmer-guide-*.html >/dev/null 2>&1; then mkdir -p public/ko && cp game/landing/guide/ko/farmer-guide-*.html public/ko/; fi
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

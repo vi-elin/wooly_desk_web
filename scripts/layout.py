@@ -33,8 +33,11 @@ def langs_for(page: str) -> list[str]:
     """The languages a page has. The private guide has only the languages with a body in the game repo."""
     if not is_private(page):
         return LANGS
-    return [code for code in LANGS if code == "en" or (PRIVATE / f"{code}-body.html").exists()]
+    return [code for code in LANGS + GUIDE_LANGS if code == "en" or (PRIVATE / f"{code}-body.html").exists()]
 LANGS = ["en", "uk", "ja"]
+# Languages that have only the full farmer's guide (in <lang>/), not the public pages.
+# Their header and footer link to the English public pages.
+GUIDE_LANGS = ["ko"]
 
 T = {
     "en": {
@@ -73,6 +76,18 @@ T = {
         "sale": "冬のセール", "sale_until": "12月16日まで",
         "sale_days": {"last": "本日が最終日！", "other": "残り{n}日"},
     },
+    "ko": {
+        "sections": {"#watch": "라이브", "#flock": "양들", "#seasons": "계절", "#tidy": "청소",
+                     "#village": "건물", "#holidays": "홀리데이"},
+        "pages": {"index.html": "홈", "guide.html": "가이드", "questions.html": "자주 묻는 질문", "support.html": "지원"},
+        "get": "Mac용 받기", "on_page": "이 페이지에서", "pages_label": "페이지", "menu": "메뉴", "main": "주 메뉴",
+        "home_label": "WoollyDesk 홈", "switch": "KO", "switch_label": "한국어", "lang": "언어", "win": "Windows를 쓰시나요? 버전을 요청하세요", "win_done": "고마워요! 요청이 접수됐어요.",
+        "about": "Mac 데스크탑, 모든 윈도우 뒤에서 살아가는 포근한 양 농장.",
+        "learn": "알아보기", "help": "도움말", "legal": "법적 고지", "shop": "상점", "settings": "설정",
+        "privacy": "개인정보 처리방침", "copy": "© 2026 WoollyDesk. All rights reserved.",
+        "sale": "겨울 세일", "sale_until": "12월 16일까지",
+        "sale_days": {"last": "오늘이 마지막 날!", "other": "{n}일 남음"},
+    },
 }
 
 SECTION_ICONS = {"#watch": "cloud_0", "#flock": "sheep_cream_idle", "#seasons": "decor_tree_autumn",
@@ -81,9 +96,9 @@ PAGES_NAV = ["guide.html", "questions.html", "support.html"]
 SHEET_ICONS = {"index.html": "sheep_white_happy", "guide.html": "house_barn_summer",
                "questions.html": "sheep_lamb_happy", "support.html": "house_whiteCottage_summer"}
 
-LANG_NAMES = {"en": "English", "uk": "Українська", "ja": "日本語"}
+LANG_NAMES = {"en": "English", "uk": "Українська", "ja": "日本語", "ko": "한국어"}
 # the footer link to a language, in that language
-FOOT_NAMES = {"en": "English", "uk": "Українською", "ja": "日本語"}
+FOOT_NAMES = {"en": "English", "uk": "Українською", "ja": "日本語", "ko": "한국어"}
 GLOBE = ('<svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>'
          '<path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>')
 CARET = '<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -140,6 +155,11 @@ def sale_sign(page: str, lang: str) -> str:
             f'<span class="days" data-days="{days}">{t["sale_until"]}</span></a></div>')
 
 
+def pub(href: str, lang: str) -> str:
+    """A link to a public page. A guide-only language has no public pages: it links to the English page."""
+    return "../" + href if lang in GUIDE_LANGS and not href.startswith("#") else href
+
+
 def header(page: str, lang: str = "en") -> str:
     t = T[lang]
     home = page == "index.html"
@@ -147,13 +167,13 @@ def header(page: str, lang: str = "en") -> str:
     if home:
         links += [f'<a href="{h}">{n}</a>' for h, n in t["sections"].items()]
     else:
-        links.append(f'<a href="index.html">{t["pages"]["index.html"]}</a>')
+        links.append(f'<a href="{pub("index.html", lang)}">{t["pages"]["index.html"]}</a>')
     links.append('<span class="sep" aria-hidden="true"></span>')
     # the full farmer's guide does not link to the short public guide: it already holds all of it
     nav = [h for h in PAGES_NAV if not (is_private(page) and h == "guide.html")]
     for h in nav:
         cur = ' aria-current="page"' if h == page else ""
-        links.append(f'<a href="{h}"{cur}>{t["pages"][h]}</a>')
+        links.append(f'<a href="{pub(h, lang)}"{cur}>{t["pages"][h]}</a>')
 
     sheet = []
     if home:
@@ -162,14 +182,14 @@ def header(page: str, lang: str = "en") -> str:
         sheet.append(f'<span class="sheet-label">{t["pages_label"]}</span>')
     else:
         sheet.append(f'<span class="sheet-label">{t["pages_label"]}</span>')
-        sheet.append(f'<a href="index.html"><img src="assets/{SHEET_ICONS["index.html"]}.png" alt="">{t["pages"]["index.html"]}</a>')
+        sheet.append(f'<a href="{pub("index.html", lang)}"><img src="assets/{SHEET_ICONS["index.html"]}.png" alt="">{t["pages"]["index.html"]}</a>')
     for h in nav:
         cur = ' aria-current="page"' if h == page else ""
-        sheet.append(f'<a href="{h}"{cur}><img src="assets/{SHEET_ICONS[h]}.png" alt="">{t["pages"][h]}</a>')
+        sheet.append(f'<a href="{pub(h, lang)}"{cur}><img src="assets/{SHEET_ICONS[h]}.png" alt="">{t["pages"][h]}</a>')
     switch = (f'<div class="lang-menu"><button class="lang-switch" type="button" aria-haspopup="true" aria-expanded="false" '
               f'aria-controls="langList" title="{t["lang"]}: {LANG_NAMES[lang]}">{GLOBE}<span class="lang-word">{t["lang"]}</span>{CARET}</button>'
               f'<div class="lang-list" id="langList" role="menu" aria-label="{t["lang"]}">{lang_items(page, lang, "lang-item")}</div></div>')
-    brand = "#top" if home else "index.html"
+    brand = "#top" if home else pub("index.html", lang)
     return f"""<!--HEADER-->
 <header class="topbar" id="topbar">
   <div class="bar-inner">
@@ -208,20 +228,20 @@ def footer(page: str, lang: str = "en") -> str:
   <div class="wrap" style="position:relative">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="name" href="index.html"><img src="/brand/logo.svg" alt="" width="48" height="48"><span>Woolly<b>Desk</b></span></a>
+        <a class="name" href="{pub("index.html", lang)}"><img src="/brand/logo.svg" alt="" width="48" height="48"><span>Woolly<b>Desk</b></span></a>
         <p>{t["about"]}</p>
       </div>
       <div>
         <h4>{t["learn"]}</h4>
-        <ul>{learn}<li><a href="questions.html">{t["pages"]["questions.html"]}</a></li></ul>
+        <ul>{learn}<li><a href="{pub("questions.html", lang)}">{t["pages"]["questions.html"]}</a></li></ul>
       </div>
       <div>
         <h4>{t["help"]}</h4>
-        <ul><li><a href="support.html">{t["pages"]["support.html"]}</a></li><li><a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a></li></ul>
+        <ul><li><a href="{pub("support.html", lang)}">{t["pages"]["support.html"]}</a></li><li><a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a></li></ul>
       </div>
       <div>
         <h4>{t["legal"]}</h4>
-        <ul><li><a href="privacy.html">{t["privacy"]}</a></li>{foot_langs}</ul>
+        <ul><li><a href="{pub("privacy.html", lang)}">{t["privacy"]}</a></li>{foot_langs}</ul>
       </div>
     </div>
     <div class="foot-base"><span>{t["copy"]}</span></div>
@@ -267,7 +287,7 @@ def stamp(text: str) -> str:
 
 
 # Links to our own pages, written as "guide.html", "../index.html#get", "uk/questions.html", "https://woollydesk.com/faq.html"…
-OWN_LINK = re.compile(r'(href|content)="((?:https://woollydesk\.com/)?(?:\.\./)?(?:(?:uk|ja)/)?)([a-z0-9-]+)\.html(#[^"]*)?"')
+OWN_LINK = re.compile(r'(href|content)="((?:https://woollydesk\.com/)?(?:\.\./)?(?:(?:uk|ja|ko)/)?)([a-z0-9-]+)\.html(#[^"]*)?"')
 
 
 def clean_links(text: str) -> str:
@@ -282,7 +302,7 @@ def clean_links(text: str) -> str:
     return OWN_LINK.sub(fix, text)
 
 
-OG_LOCALE = {"en": "en_US", "uk": "uk_UA", "ja": "ja_JP"}
+OG_LOCALE = {"en": "en_US", "uk": "uk_UA", "ja": "ja_JP", "ko": "ko_KR"}
 OG_IMAGE = f"{SITE}/assets/farm_day.jpg"
 
 

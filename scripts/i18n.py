@@ -27,6 +27,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import layout  # noqa: E402
 
 LANGS = [code for code in layout.LANGS if code != "en"]
+# guide-only languages (layout.GUIDE_LANGS): only the private farmer's guide, no public pages
+GUIDE_LANGS = list(layout.GUIDE_LANGS)
 
 
 def module(lang: str):
@@ -122,16 +124,18 @@ def redirect(lang: str) -> str:
 def main() -> int:
     if len(sys.argv) > 2 and sys.argv[1] == "--stamp":
         args = sys.argv[2:]
-        lang = args.pop(0) if args[0] in LANGS else "uk"
+        lang = args.pop(0) if args[0] in LANGS + GUIDE_LANGS else "uk"
         for page in args:
             stamp(page, lang)
         return 0
     problems = 0
-    for lang in LANGS:
+    for lang in LANGS + GUIDE_LANGS:
+        public = lang in LANGS
         out = ROOT / lang
-        out.mkdir(exist_ok=True)
-        (out / "faq.html").write_text(redirect(lang))
-        for page in layout.PAGES:
+        if public:
+            out.mkdir(exist_ok=True)
+            (out / "faq.html").write_text(redirect(lang))
+        for page in (layout.PAGES if public else []):
             t, missing, left = build(page, lang)
             (out / page).write_text(t)
             print(f"{lang}/{page}: written")
