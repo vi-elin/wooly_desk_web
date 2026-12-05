@@ -702,7 +702,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   <nav class="menu-sheet" id="menuSheet" aria-label="메뉴">
     <span class="sheet-label">이 페이지에서</span><a href="#watch"><img src="../assets/cloud_0.png" alt="">라이브</a><a href="#flock"><img src="../assets/sheep_cream_idle.png" alt="">양들</a><a href="#seasons"><img src="../assets/decor_tree_autumn.png" alt="">계절</a><a href="#tidy"><img src="../assets/broom.png" alt="">청소</a><a href="#village"><img src="../assets/house_pinkCottage_summer.png" alt="">건물</a><a href="#holidays"><img src="../assets/holiday_christmasTree.png" alt="">홀리데이</a><span class="sheet-label">페이지</span><a href="guide"><img src="../assets/house_barn_summer.png" alt="">가이드</a><a href="questions"><img src="../assets/sheep_lamb_happy.png" alt="">자주 묻는 질문</a><a href="support"><img src="../assets/house_whiteCottage_summer.png" alt="">문의하기</a>
     <a class="btn sheet-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-menu">Mac용 받기</a>
-    <button class="win-ask sheet-win" type="button" data-win-ask data-win-src="menu" data-done="고마워요! 요청을 받았어요."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>Windows를 쓰시나요? Windows 버전 요청하기</span></button>
+    <button class="win-ask sheet-win" type="button" data-win-ask data-win-src="menu" data-done="고마워요! 요청을 받았어요."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>Windows를 쓰시나요? 버전 요청하기</span></button>
   </nav>
 </header>
 <div class="sale-sign" data-sale-end="2026-12-17"><svg class="ropes" viewBox="0 0 180 22" aria-hidden="true"><path d="M30 0 V22 M150 0 V22" stroke="#3A2F2A" stroke-width="2.5" stroke-linecap="round"/></svg><a class="board" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-sale"><img src="../assets/holiday_christmasTree.png" alt=""><span class="what">겨울 세일 <span class="pct">−50%</span></span><span class="days" data-days="{&quot;last&quot;: &quot;오늘이 마지막 날!&quot;, &quot;other&quot;: &quot;{n}일 남음&quot;}">12월 16일까지</span></a></div>
@@ -1082,7 +1082,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       <span><small>Mac App Store</small>Mac용 받기</span>
     </a>
     <div class="meta"><span>macOS 14 Sonoma 이상</span><span>Apple silicon과 Intel</span><span>오프라인에서도 작동</span></div>
-    <button class="win-ask" type="button" data-win-ask data-win-src="final" data-done="고마워요! 요청을 받았어요."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>Windows를 쓰시나요? Windows 버전 요청하기</span></button>
+    <button class="win-ask" type="button" data-win-ask data-win-src="final" data-done="고마워요! 요청을 받았어요."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>Windows를 쓰시나요? 버전 요청하기</span></button>
   </div>
 </section>
 <!--FOOTER-->
@@ -1114,7 +1114,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 
 <div class="pasture" id="pasture" aria-hidden="true"><span class="hint" id="hint">쓰다듬어 줘요!</span></div>
 
-<script src="../sound.js?v=4f0d78d790"></script>
+<script src="../sound.js?v=529f71c576"></script>
 <script>
 // The Mac App Store page. The script opens it in a new tab from every .store-link button.
 const STORE_URL = "https://apps.apple.com/us/app/woollydesk/id6835623511";
@@ -1368,7 +1368,7 @@ cut.addEventListener("input", () => cmp.style.setProperty("--cut", cut.value + "
 })();
 
 /* The flock row. */
-const names = [["white", "클로버", "매애!"], ["cream", "비스킷", "건초 더 줘요?"], ["grey", "조약돌", "흠."], ["brown", "토피", "잡았다! 네가 술래"],
+const names = [["white", "클로버", "매애!"], ["cream", "비스킷", "건초 더 줘요?"], ["grey", "조약돌", "흠."], ["brown", "토피", "너 술래야!"],
                ["black", "루이보스", "여기 대장은 나야"], ["lamb", "단추", "엄마?"], ["white", "몽실이", "쿨쿨…"]];
 const row = document.getElementById("flockRow");
 names.forEach(([look, name, say], i) => {
@@ -1989,4 +1989,4 @@ if ("IntersectionObserver" in window) {
 
 requestAnimationFrame(loop);
 </script>
-<script src="../site.js?v=d598ef5614"></script>
+<script src="../site.js?v=c0e5a62422"></script>

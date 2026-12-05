@@ -1,30 +1,37 @@
 // WoollyDesk — shared behaviour for every page.
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const LANG = document.documentElement.lang;   // "en", "uk" or "ja"
+  const LANG = document.documentElement.lang;   // "en", "uk", "ja" or "ko"
   const UK = LANG === "uk", JA = LANG === "ja";
-  // the text for the page's language: pick({ en: …, uk: …, ja: … })
+  // the text for the page's language: pick({ en: …, uk: …, ja: …, ko: … })
   const pick = t => t[LANG] ?? t.en;
-  // pictures live next to this script, also for the pages in uk/ and ja/
+  // pictures live next to this script, also for the pages in uk/, ja/ and ko/
   const AS = new URL("assets/", (document.currentScript || {}).src || location.href).href;
   // texts the script writes into the page, in the page's language
   const L = pick({
     uk: {
       top: "Нагору",
       names: { "index": "головна", "": "головна", "guide": "посібник", "questions": "питання", "faq": "питання", "support": "підтримка", "privacy": "конфіденційність" },
-      langName: { uk: "українська", en: "English", ja: "日本語" },
+      langName: { uk: "українська", en: "English", ja: "日本語", ko: "한국어" },
       off: n => `вирушаємо: ${n}…`, hello: n => `вітаємо: ${n}!`,
     },
     ja: {
       top: "ページの先頭へ",
       names: { "index": "ホーム", "": "ホーム", "guide": "ガイド", "questions": "よくある質問", "faq": "よくある質問", "support": "サポート", "privacy": "プライバシー" },
-      langName: { uk: "Українська", en: "English", ja: "日本語" },
+      langName: { uk: "Українська", en: "English", ja: "日本語", ko: "한국어" },
       off: n => `${n}へ移動中…`, hello: n => `${n}へようこそ！`,
+    },
+    ko: {
+      top: "맨 위로",
+      names: { "index": "홈", "": "홈", "guide": "가이드", "questions": "자주 묻는 질문", "faq": "자주 묻는 질문", "support": "문의하기", "privacy": "개인정보 처리방침" },
+      langName: { uk: "Українська", en: "English", ja: "日本語", ko: "한국어" },
+      // 로 after a vowel or ㄹ, 으로 after another final consonant
+      off: n => { const c = n.charCodeAt(n.length - 1) - 0xAC00, f = c >= 0 && c < 11172 ? c % 28 : 0; return `${n}${f && f !== 8 ? "으로" : "로"} 가는 중…`; }, hello: n => `${n}에 오신 걸 환영해요!`,
     },
     en: {
       top: "Back to the top",
       names: { "index": "home", "": "home", "guide": "the guide", "questions": "the FAQ", "faq": "the FAQ", "support": "support", "privacy": "privacy" },
-      langName: { uk: "українська", en: "English", ja: "日本語" },
+      langName: { uk: "українська", en: "English", ja: "日本語", ko: "한국어" },
       off: n => `off to ${n}…`, hello: n => `welcome to ${n}!`,
     },
   });
@@ -588,8 +595,8 @@
       note.className = "track-note";
       note.setAttribute("role", "status");
       note.textContent = flag === "off"
-        ? pick({ uk: "Аналітику вимкнено в цьому браузері.", ja: "このブラウザではアクセス解析をオフにしました。", en: "Analytics is off in this browser." })
-        : pick({ uk: "Аналітику знову ввімкнено.", ja: "アクセス解析をまたオンにしました。", en: "Analytics is on again." });
+        ? pick({ uk: "Аналітику вимкнено в цьому браузері.", ja: "このブラウザではアクセス解析をオフにしました。", ko: "이 브라우저에서 방문 분석을 껐어요.", en: "Analytics is off in this browser." })
+        : pick({ uk: "Аналітику знову ввімкнено.", ja: "アクセス解析をまたオンにしました。", ko: "방문 분석을 다시 켰어요.", en: "Analytics is on again." });
       document.body.append(note);
       setTimeout(() => note.remove(), 3500);
     }
@@ -623,7 +630,7 @@
         box.parentNode.insertBefore(wrap, box); wrap.append(box);
         hint = document.createElement("div");
         hint.className = "swipe-hint gone"; hint.setAttribute("aria-hidden", "true");
-        hint.innerHTML = `${pick({ uk: "гортайте", ja: "スワイプ", en: "swipe" })} ${ARROW}`;
+        hint.innerHTML = `${pick({ uk: "гортайте", ja: "スワイプ", ko: "밀어서 보기", en: "swipe" })} ${ARROW}`;
         wrap.append(hint);
       } else box.classList.add("swipe-fade");
       let used = false, peeked = false, peeking = false;
@@ -669,6 +676,10 @@
         button: "お知らせを受け取る", sending: "送信中…", privacy: "プライバシーポリシー",
         bad: "メールアドレスを確認してください。", fail: "送信できませんでした。もう一度お試しいただくか、vielindevelopment@gmail.com までご連絡ください。", close: "閉じる",
       },
+      ko: {
+        button: "알림 받기", sending: "보내는 중…", privacy: "개인정보 처리방침",
+        bad: "이메일 주소를 확인해 주세요.", fail: "보내지 못했어요. 다시 해 보거나 vielindevelopment@gmail.com으로 메일을 보내 주세요.", close: "닫기",
+      },
       en: {
         button: "Notify me", sending: "Sending…", privacy: "Privacy policy",
         bad: "Please check the email address.", fail: "Something went wrong. Please try again, or write to vielindevelopment@gmail.com.", close: "Close",
@@ -690,6 +701,12 @@
             body: "Mac 版の最初のバージョンがまもなく登場します。メールアドレスを登録していただければ、リリース日にお知らせします。",
             label: "メールアドレス", fine: "お送りするのはリリース日の1通だけ。迷惑メールは送りません。アドレスの削除はいつでもご依頼いただけます。",
             thanks: "ありがとうございます！ WoollyDesk が登場したらお知らせします。",
+          },
+          ko: {
+            title: "WoollyDesk가 거의 완성됐어요",
+            body: "Mac용 첫 버전이 곧 나와요. 이메일을 남겨 주시면 출시일에 메일을 보내 드릴게요.",
+            label: "이메일 주소", fine: "출시일에 메일 한 통만 보내요. 스팸은 없어요. 언제든 주소 삭제를 요청할 수 있어요.",
+            thanks: "고마워요! WoollyDesk가 나오면 메일을 보내 드릴게요.",
           },
           en: {
             title: "WoollyDesk is almost ready",
@@ -716,6 +733,13 @@
             label: "完成したら知りたいですか？ メールアドレスを登録してください。",
             fine: "お送りするのは Windows 版が登場したときの1通だけ。迷惑メールは送りません。アドレスの削除はいつでもご依頼いただけます。",
             thanks: "ありがとうございます！ WoollyDesk の Windows 版が完成したらお知らせします。",
+          },
+          ko: {
+            title: "Windows용 WoollyDesk", counted: "요청을 받았어요.",
+            body: "WoollyDesk는 지금은 Mac용만 있어요. 요청이 충분히 모이면 Windows 버전을 만들고 소식을 알려 드릴게요.",
+            label: "나오면 알고 싶으세요? 이메일을 남겨 주세요.",
+            fine: "Windows 버전이 나왔을 때 메일 한 통만 보내요. 스팸은 없어요. 언제든 주소 삭제를 요청할 수 있어요.",
+            thanks: "고마워요! Windows용 WoollyDesk가 준비되면 메일을 보내 드릴게요.",
           },
           en: {
             title: "WoollyDesk for Windows", counted: "Your request is counted.",

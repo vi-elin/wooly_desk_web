@@ -198,6 +198,7 @@
   const T = ({
     uk: { label: "Звуки ферми", on: "Звук увімкнено. Натисніть, щоб вимкнути", off: "Звук вимкнено. Натисніть, щоб увімкнути" },
     ja: { label: "農場の音", on: "サウンドはオンです。クリックでオフにします", off: "サウンドはオフです。クリックでオンにします" },
+    ko: { label: "농장 소리", on: "소리가 켜져 있어요. 클릭하면 꺼져요", off: "소리가 꺼져 있어요. 클릭하면 켜져요" },
   })[pageLang] || { label: "Farm sounds", on: "Sound is on. Click to turn it off", off: "Sound is off. Click to turn it on" };
   const btn = document.createElement("button");
   btn.type = "button"; btn.className = "sound-switch"; btn.setAttribute("aria-label", T.label);
