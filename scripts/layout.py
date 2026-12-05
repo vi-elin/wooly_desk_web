@@ -151,7 +151,7 @@ def sale_sign(page: str, lang: str) -> str:
     return (f'\n<div class="sale-sign" data-sale-end="{SALE_END}">'
             '<svg class="ropes" viewBox="0 0 180 22" aria-hidden="true"><path d="M30 0 V22 M150 0 V22" stroke="#3A2F2A" stroke-width="2.5" stroke-linecap="round"/></svg>'
             f'<a class="board" href="{STORE_URL}" target="_blank" rel="noopener" data-umami-event="mac-store-open-sale">'
-            f'<img src="assets/holiday_christmasTree.png" alt=""><span class="what">{t["sale"]} <span class="pct">−50%</span></span>'
+            f'<img src="assets/holiday_christmasTree.webp" alt=""><span class="what">{t["sale"]} <span class="pct">−50%</span></span>'
             f'<span class="days" data-days="{days}">{t["sale_until"]}</span></a></div>')
 
 
@@ -178,14 +178,14 @@ def header(page: str, lang: str = "en") -> str:
     sheet = []
     if home:
         sheet.append(f'<span class="sheet-label">{t["on_page"]}</span>')
-        sheet += [f'<a href="{h}"><img src="assets/{SECTION_ICONS[h]}.png" alt="">{n}</a>' for h, n in t["sections"].items()]
+        sheet += [f'<a href="{h}"><img src="assets/{SECTION_ICONS[h]}.webp" alt="">{n}</a>' for h, n in t["sections"].items()]
         sheet.append(f'<span class="sheet-label">{t["pages_label"]}</span>')
     else:
         sheet.append(f'<span class="sheet-label">{t["pages_label"]}</span>')
-        sheet.append(f'<a href="{pub("index.html", lang)}"><img src="assets/{SHEET_ICONS["index.html"]}.png" alt="">{t["pages"]["index.html"]}</a>')
+        sheet.append(f'<a href="{pub("index.html", lang)}"><img src="assets/{SHEET_ICONS["index.html"]}.webp" alt="">{t["pages"]["index.html"]}</a>')
     for h in nav:
         cur = ' aria-current="page"' if h == page else ""
-        sheet.append(f'<a href="{pub(h, lang)}"{cur}><img src="assets/{SHEET_ICONS[h]}.png" alt="">{t["pages"][h]}</a>')
+        sheet.append(f'<a href="{pub(h, lang)}"{cur}><img src="assets/{SHEET_ICONS[h]}.webp" alt="">{t["pages"][h]}</a>')
     switch = (f'<div class="lang-menu"><button class="lang-switch" type="button" aria-haspopup="true" aria-expanded="false" '
               f'aria-controls="langList" title="{t["lang"]}: {LANG_NAMES[lang]}">{GLOBE}<span class="lang-word">{t["lang"]}</span>{CARET}</button>'
               f'<div class="lang-list" id="langList" role="menu" aria-label="{t["lang"]}">{lang_items(page, lang, "lang-item")}</div></div>')
@@ -201,7 +201,7 @@ def header(page: str, lang: str = "en") -> str:
     {switch}
     <a class="btn bar-cta" href="{STORE_URL}" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">{t["get"]}</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menuSheet" aria-label="{t["menu"]}">{CLOUD}</button>
-    <div class="trail" aria-hidden="true"><span class="trail-sheep"><img src="assets/sheep_white_graze0.png" alt=""></span></div>
+    <div class="trail" aria-hidden="true"><span class="trail-sheep"><img src="assets/sheep_white_graze0.webp" alt=""></span></div>
   </div>
   <nav class="menu-sheet" id="menuSheet" aria-label="{t["menu"]}">
     {"".join(sheet)}

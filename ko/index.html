@@ -151,14 +151,14 @@ section[id] { scroll-margin-top: 90px; }
 .farm-icon svg { width: 22px; height: 18px; }
 .desk {
   position: relative; aspect-ratio: 1959 / 896; width: 100%;
-  background: var(--meadow) url("../assets/farm_day_empty.jpg") center / 100% 100% no-repeat;
+  background: var(--meadow) url("../assets/farm_day_empty.webp") center / 100% 100% no-repeat;
   transition: filter .6s ease;
 }
 .desk.night { --night-on: 1; }
 /* night comes slowly: the night picture fades in over the day picture (it loads with the page, so the first switch is smooth too) */
 .desk::before, .field::before {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: url("../assets/farm_night_empty.jpg") center / 100% 100% no-repeat;
+  background: url("../assets/farm_night_empty.webp") center / 100% 100% no-repeat;
   opacity: var(--night-on, 0); transition: opacity 1.4s ease-in-out;
 }
 .desk .walker img, .field .walker img, .field .cloud, .icon { transition: filter 1.4s ease-in-out, opacity 1.4s ease-in-out, color 1.4s ease-in-out, text-shadow 1.4s ease-in-out; }
@@ -248,7 +248,7 @@ section[id] { scroll-margin-top: 90px; }
   border-radius: 999px; padding: .3em .9em; cursor: pointer;
 }
 .chip[aria-pressed="true"] { background: var(--lamp); }
-.field { position: relative; aspect-ratio: 1959 / 896; background: var(--meadow) url("../assets/farm_day_empty.jpg") center / 100% 100% no-repeat; overflow: hidden; }
+.field { position: relative; aspect-ratio: 1959 / 896; background: var(--meadow) url("../assets/farm_day_empty.webp") center / 100% 100% no-repeat; overflow: hidden; }
 .field.night { --night-on: 1; }
 .field.night .walker img { filter: brightness(.5) saturate(.6) hue-rotate(10deg); }
 .field .flock { position: absolute; inset: 0; }
@@ -493,7 +493,7 @@ section[id] { scroll-margin-top: 90px; }
 @keyframes swing { from { transform: rotate(calc(var(--a, 4deg) * -1)); } to { transform: rotate(var(--a, 4deg)); } }
 .holiday-yard {
   position: relative; aspect-ratio: 1000 / 330; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden;
-  background: #EEF2F2 url("../assets/ground_winter.png") center / cover no-repeat; box-shadow: 9px 11px 0 rgba(58,47,42,.2);
+  background: #EEF2F2 url("../assets/ground_winter.webp") center / cover no-repeat; box-shadow: 9px 11px 0 rgba(58,47,42,.2);
   transition: filter .9s;
 }
 #holidays.night .holiday-yard { border-color: var(--on-night); box-shadow: 9px 11px 0 rgba(0,0,0,.25); }
@@ -556,8 +556,8 @@ section[id] { scroll-margin-top: 90px; }
   background: rgba(251,248,241,.9); border-bottom: 1px solid rgba(58,47,42,.15); position: relative; z-index: 6; white-space: nowrap; overflow: hidden; }
 .deco-bar .l { display: flex; gap: 12px; } .deco-bar .r { font-variant-numeric: tabular-nums; }
 #holidays.night .deco-bar { background: rgba(38,44,76,.92); color: var(--on-night); border-color: rgba(243,238,223,.15); }
-.deco-desk { position: relative; aspect-ratio: 16 / 10; background: var(--meadow) url("../assets/farm_day_empty.jpg") 30% 40% / cover no-repeat; transition: background-image .6s; }
-#holidays.night .deco-desk { background-image: url("../assets/farm_night_empty.jpg"); }
+.deco-desk { position: relative; aspect-ratio: 16 / 10; background: var(--meadow) url("../assets/farm_day_empty.webp") 30% 40% / cover no-repeat; transition: background-image .6s; }
+#holidays.night .deco-desk { background-image: url("../assets/farm_night_empty.webp"); }
 .deco-stars { position: absolute; inset: 0 0 auto 0; height: 60%; z-index: 1; pointer-events: none; }
 .deco-desk.over .deco-stars { z-index: 4; }
 .deco-stars .hang { width: 96px; margin-left: -48px; }
@@ -665,7 +665,7 @@ section[id] { scroll-margin-top: 90px; }
 
 /* final */
 .final { background: var(--night); color: var(--on-night); padding-block: 0 90px; position: relative; overflow: hidden; }
-.final .farm { position: relative; aspect-ratio: 1959 / 896; max-height: 520px; width: 100%; background: url("../assets/farm_night.jpg") center / cover no-repeat; }
+.final .farm { position: relative; aspect-ratio: 1959 / 896; max-height: 520px; width: 100%; background: url("../assets/farm_night.webp") center / cover no-repeat; }
 .final .farm::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(transparent, var(--night)); }
 .firefly { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #F8F3B0; box-shadow: 0 0 10px 4px rgba(248,243,176,.55); animation: blink 3s ease-in-out infinite; }
 @keyframes blink { 0%,100% { opacity: .15 } 50% { opacity: 1 } }
@@ -700,15 +700,15 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     <div class="lang-menu"><button class="lang-switch" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langList" title="언어: 한국어"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lang-word">언어</span><svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lang-list" id="langList" role="menu" aria-label="언어"><a class="lang-item" role="menuitemradio" aria-checked="false" href="../" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>English</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="../uk/" hreflang="uk" lang="uk"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Українська</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="../ja/" hreflang="ja" lang="ja"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>日本語</a><span class="lang-item on" role="menuitemradio" aria-checked="true" lang="ko"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>한국어</span></div></div>
     <a class="btn bar-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">Mac용 받기</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menuSheet" aria-label="메뉴"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="9" cy="8" r="4.6" fill="#F6CF6A" stroke="#3A2F2A" stroke-width="1.8"/><path d="M8 20.5h15a4.3 4.3 0 0 0 .4-8.6 6 6 0 0 0-11.5 1.2A3.7 3.7 0 0 0 8 20.5Z" fill="#FBF8F1" stroke="#3A2F2A" stroke-width="1.8"/></svg></button>
-    <div class="trail" aria-hidden="true"><span class="trail-sheep"><img src="../assets/sheep_white_graze0.png" alt=""></span></div>
+    <div class="trail" aria-hidden="true"><span class="trail-sheep"><img src="../assets/sheep_white_graze0.webp" alt=""></span></div>
   </div>
   <nav class="menu-sheet" id="menuSheet" aria-label="메뉴">
-    <span class="sheet-label">이 페이지에서</span><a href="#watch"><img src="../assets/cloud_0.png" alt="">라이브</a><a href="#flock"><img src="../assets/sheep_cream_idle.png" alt="">양들</a><a href="#seasons"><img src="../assets/decor_tree_autumn.png" alt="">계절</a><a href="#tidy"><img src="../assets/broom.png" alt="">청소</a><a href="#village"><img src="../assets/house_pinkCottage_summer.png" alt="">건물</a><a href="#holidays"><img src="../assets/holiday_christmasTree.png" alt="">홀리데이</a><span class="sheet-label">페이지</span><a href="guide"><img src="../assets/house_barn_summer.png" alt="">가이드</a><a href="questions"><img src="../assets/sheep_lamb_happy.png" alt="">자주 묻는 질문</a><a href="support"><img src="../assets/house_whiteCottage_summer.png" alt="">문의하기</a>
+    <span class="sheet-label">이 페이지에서</span><a href="#watch"><img src="../assets/cloud_0.webp" alt="">라이브</a><a href="#flock"><img src="../assets/sheep_cream_idle.webp" alt="">양들</a><a href="#seasons"><img src="../assets/decor_tree_autumn.webp" alt="">계절</a><a href="#tidy"><img src="../assets/broom.webp" alt="">청소</a><a href="#village"><img src="../assets/house_pinkCottage_summer.webp" alt="">건물</a><a href="#holidays"><img src="../assets/holiday_christmasTree.webp" alt="">홀리데이</a><span class="sheet-label">페이지</span><a href="guide"><img src="../assets/house_barn_summer.webp" alt="">가이드</a><a href="questions"><img src="../assets/sheep_lamb_happy.webp" alt="">자주 묻는 질문</a><a href="support"><img src="../assets/house_whiteCottage_summer.webp" alt="">문의하기</a>
     <a class="btn sheet-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-menu">Mac용 받기</a>
     <button class="win-ask sheet-win" type="button" data-win-ask data-win-src="menu" data-done="고마워요! 요청을 받았어요."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>Windows를 쓰시나요? 버전 요청하기</span></button>
   </nav>
 </header>
-<div class="sale-sign" data-sale-end="2026-12-17"><svg class="ropes" viewBox="0 0 180 22" aria-hidden="true"><path d="M30 0 V22 M150 0 V22" stroke="#3A2F2A" stroke-width="2.5" stroke-linecap="round"/></svg><a class="board" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-sale"><img src="../assets/holiday_christmasTree.png" alt=""><span class="what">겨울 세일 <span class="pct">−50%</span></span><span class="days" data-days="{&quot;last&quot;: &quot;오늘이 마지막 날!&quot;, &quot;other&quot;: &quot;{n}일 남음&quot;}">12월 16일까지</span></a></div>
+<div class="sale-sign" data-sale-end="2026-12-17"><svg class="ropes" viewBox="0 0 180 22" aria-hidden="true"><path d="M30 0 V22 M150 0 V22" stroke="#3A2F2A" stroke-width="2.5" stroke-linecap="round"/></svg><a class="board" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-sale"><img src="../assets/holiday_christmasTree.webp" alt=""><span class="what">겨울 세일 <span class="pct">−50%</span></span><span class="days" data-days="{&quot;last&quot;: &quot;오늘이 마지막 날!&quot;, &quot;other&quot;: &quot;{n}일 남음&quot;}">12월 16일까지</span></a></div>
 <!--/HEADER-->
 
 <main id="top">
@@ -762,9 +762,9 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
               <div class="win win-shop" aria-hidden="true">
                 <div class="bar"><i></i><i></i><i></i><span>WoollyDesk · 상점</span></div>
                 <div class="body">
-                  <div class="item"><img src="../assets/house_pinkCottage_summer.png" alt="">분홍 오두막<b>NEW</b></div>
-                  <div class="item"><img src="../assets/house_forestCottage_summer.png" alt="">숲속 오두막<b>NEW</b></div>
-                  <div class="item"><img src="../assets/house_lantern_summer.png" alt="">랜턴<b>NEW</b></div>
+                  <div class="item"><img src="../assets/house_pinkCottage_summer.webp" alt="">분홍 오두막<b>NEW</b></div>
+                  <div class="item"><img src="../assets/house_forestCottage_summer.webp" alt="">숲속 오두막<b>NEW</b></div>
+                  <div class="item"><img src="../assets/house_lantern_summer.webp" alt="">랜턴<b>NEW</b></div>
                 </div>
               </div>
             </div>
@@ -797,8 +797,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <div class="field" id="field">
           <div class="flock" id="liveFlock"></div>
           <canvas id="weather"></canvas>
-          <img class="cloud" src="../assets/cloud_0.png" alt="" style="top:4%; animation-duration:70s; animation-delay:-20s">
-          <img class="cloud" src="../assets/cloud_2.png" alt="" style="top:16%; width:11%; animation-duration:95s; animation-delay:-60s">
+          <img loading="lazy" decoding="async" class="cloud" src="../assets/cloud_0.webp" alt="" style="top:4%; animation-duration:70s; animation-delay:-20s">
+          <img loading="lazy" decoding="async" class="cloud" src="../assets/cloud_2.webp" alt="" style="top:16%; width:11%; animation-duration:95s; animation-delay:-60s">
           <div class="cloud-shadow" style="top:40%; animation-duration:70s; animation-delay:-20s"></div>
           <div class="cloud-shadow" style="top:58%; width:10%; animation-duration:95s; animation-delay:-60s"></div>
         </div>
@@ -815,32 +815,32 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       </div>
       <div class="features">
         <div class="feature">
-          <div class="pic"><img src="../assets/sheep_cream_graze0.png" alt="" style="height:100px"><img src="../assets/sheep_lamb_idle.png" alt="" style="height:76px"></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/sheep_cream_graze0.webp" alt="" style="height:100px"><img loading="lazy" decoding="async" src="../assets/sheep_lamb_idle.webp" alt="" style="height:76px"></div>
           <h3>저마다의 삶을 사는 양들</h3>
           <p>배가 고프고 목이 마르고, 술래잡기를 하고, 친구를 사귀고, 짝을 짓고, 아기 양을 낳고, 나이를 먹어요. 양마다 성격도 달라요: 장난기 많음, 수줍음 많음, 호기심 많음, 느긋함, 사교적, 독립적.</p>
         </div>
         <div class="feature">
-          <div class="pic"><img src="../assets/decor_blossomTree_autumn.png" alt=""><img src="../assets/leaves.png" alt="" style="height:50px"></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/decor_blossomTree_autumn.webp" alt=""><img loading="lazy" decoding="async" src="../assets/leaves.webp" alt="" style="height:50px"></div>
           <h3>실제 날씨와 계절</h3>
           <p>비가 오면 급수대가 차오르고, 폭풍이 오면 양들이 헛간으로 달려가요. 가을엔 낙엽이 쌓이고 겨울엔 눈더미가 생겨요. 농장의 날씨는 내가 사는 곳의 실제 날씨를 따라가요.</p>
         </div>
         <div class="feature">
-          <div class="pic"><img src="../assets/house_lantern_summer.png" alt=""><img src="../assets/sheep_white_sleep.png" alt="" style="height:90px"></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/house_lantern_summer.webp" alt=""><img loading="lazy" decoding="async" src="../assets/sheep_white_sleep.webp" alt="" style="height:90px"></div>
           <h3>내 시계에 맞춘 낮과 밤</h3>
           <p>실제 해 질 녘에 맞춰 노을이 내려앉아요. 랜턴과 창문에 불이 켜지고, 반딧불이가 날아다니고, 양들은 잠이 들어요.</p>
         </div>
         <div class="feature">
-          <div class="pic"><img src="../assets/sheep_sheared_idle.png" alt="" style="height:96px"><img src="../assets/house_tradingPost_summer.png" alt=""></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/sheep_sheared_idle.webp" alt="" style="height:96px"><img loading="lazy" decoding="async" src="../assets/house_tradingPost_summer.webp" alt=""></div>
           <h3>털 깎기, 거래, 건설</h3>
           <p>털이 가득 자란 양의 털을 깎고, 교역소에서 양털을 팔아요. 낫으로 풀을 베어 건초를 만들고, 울타리로 우리를 둘러요. 문은 클릭 한 번이면 열려요.</p>
         </div>
         <div class="feature">
-          <div class="pic tidy-pic" aria-hidden="true"><span class="snow-mound"></span><img class="shovel" src="../assets/shovel_snow.png" alt=""><i class="flake" style="left:45%;bottom:18px;--s:8px;--dx:117px;--dy:-77px;animation-delay:0.18s"></i><i class="flake" style="left:41%;bottom:12px;--s:9px;--dx:120px;--dy:-85px;animation-delay:0.19s"></i><i class="flake" style="left:40%;bottom:11px;--s:8px;--dx:98px;--dy:-54px;animation-delay:0.02s"></i><i class="flake" style="left:46%;bottom:22px;--s:5px;--dx:110px;--dy:-73px;animation-delay:0.20s"></i><i class="flake" style="left:40%;bottom:19px;--s:5px;--dx:127px;--dy:-49px;animation-delay:0.01s"></i><i class="flake" style="left:38%;bottom:13px;--s:6px;--dx:63px;--dy:-94px;animation-delay:0.14s"></i><i class="flake" style="left:43%;bottom:17px;--s:9px;--dx:85px;--dy:-78px;animation-delay:0.07s"></i><i class="flake" style="left:42%;bottom:17px;--s:5px;--dx:70px;--dy:-74px;animation-delay:0.20s"></i><i class="flake" style="left:42%;bottom:16px;--s:9px;--dx:70px;--dy:-90px;animation-delay:0.08s"></i><i class="flake" style="left:43%;bottom:22px;--s:6px;--dx:125px;--dy:-63px;animation-delay:0.00s"></i><i class="flake" style="left:39%;bottom:19px;--s:5px;--dx:111px;--dy:-51px;animation-delay:0.09s"></i><i class="flake" style="left:44%;bottom:11px;--s:5px;--dx:60px;--dy:-58px;animation-delay:0.06s"></i><i class="flake" style="left:38%;bottom:17px;--s:8px;--dx:110px;--dy:-71px;animation-delay:0.02s"></i><i class="flake" style="left:41%;bottom:22px;--s:7px;--dx:103px;--dy:-50px;animation-delay:0.09s"></i></div>
+          <div class="pic tidy-pic" aria-hidden="true"><span class="snow-mound"></span><img loading="lazy" decoding="async" class="shovel" src="../assets/shovel_snow.webp" alt=""><i class="flake" style="left:45%;bottom:18px;--s:8px;--dx:117px;--dy:-77px;animation-delay:0.18s"></i><i class="flake" style="left:41%;bottom:12px;--s:9px;--dx:120px;--dy:-85px;animation-delay:0.19s"></i><i class="flake" style="left:40%;bottom:11px;--s:8px;--dx:98px;--dy:-54px;animation-delay:0.02s"></i><i class="flake" style="left:46%;bottom:22px;--s:5px;--dx:110px;--dy:-73px;animation-delay:0.20s"></i><i class="flake" style="left:40%;bottom:19px;--s:5px;--dx:127px;--dy:-49px;animation-delay:0.01s"></i><i class="flake" style="left:38%;bottom:13px;--s:6px;--dx:63px;--dy:-94px;animation-delay:0.14s"></i><i class="flake" style="left:43%;bottom:17px;--s:9px;--dx:85px;--dy:-78px;animation-delay:0.07s"></i><i class="flake" style="left:42%;bottom:17px;--s:5px;--dx:70px;--dy:-74px;animation-delay:0.20s"></i><i class="flake" style="left:42%;bottom:16px;--s:9px;--dx:70px;--dy:-90px;animation-delay:0.08s"></i><i class="flake" style="left:43%;bottom:22px;--s:6px;--dx:125px;--dy:-63px;animation-delay:0.00s"></i><i class="flake" style="left:39%;bottom:19px;--s:5px;--dx:111px;--dy:-51px;animation-delay:0.09s"></i><i class="flake" style="left:44%;bottom:11px;--s:5px;--dx:60px;--dy:-58px;animation-delay:0.06s"></i><i class="flake" style="left:38%;bottom:17px;--s:8px;--dx:110px;--dy:-71px;animation-delay:0.02s"></i><i class="flake" style="left:41%;bottom:22px;--s:7px;--dx:103px;--dy:-50px;animation-delay:0.09s"></i></div>
           <h3>진짜 도구로 청소하기</h3>
           <p>포인터가 빗자루나 눈삽으로 바뀌어요. 낙엽을 휙 쓸어 내고, 날아가는 모습을 구경해 보세요.</p>
         </div>
         <div class="feature">
-          <div class="pic"><img src="../assets/sheep_grey_idle.png" alt="" style="height:96px"><img src="../assets/flower_2.png" alt="" style="height:44px"><img src="../assets/flower_0.png" alt="" style="height:40px"></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/sheep_grey_idle.webp" alt="" style="height:96px"><img loading="lazy" decoding="async" src="../assets/flower_2.webp" alt="" style="height:44px"><img loading="lazy" decoding="async" src="../assets/flower_0.webp" alt="" style="height:40px"></div>
           <h3>일을 방해하지 않아요</h3>
           <p>농장은 윈도우 아래에 있어요. 양, 문, 건물을 빼면 클릭은 그대로 파일과 아이콘에 전달돼요.</p>
         </div>
@@ -857,11 +857,11 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       </div>
       <div class="flock-row" id="flockRow"></div>
       <div class="stages" aria-label="털을 깎은 뒤에도 털은 다시 자라요">
-        <div class="stage"><img src="../assets/sheep_sheared_idle.png" alt="">방금 털 깎음</div>
+        <div class="stage"><img loading="lazy" decoding="async" src="../assets/sheep_sheared_idle.webp" alt="">방금 털 깎음</div>
         <div class="arrow" aria-hidden="true">→</div>
-        <div class="stage"><img src="../assets/sheep_lamb_idle.png" alt="" style="transform:scale(1.25); transform-origin:50% 80%">다시 자라는 중</div>
+        <div class="stage"><img loading="lazy" decoding="async" src="../assets/sheep_lamb_idle.webp" alt="" style="transform:scale(1.25); transform-origin:50% 80%">다시 자라는 중</div>
         <div class="arrow" aria-hidden="true">→</div>
-        <div class="stage"><img src="../assets/sheep_white_idle.png" alt="">복슬복슬, 털 깎을 때예요</div>
+        <div class="stage"><img loading="lazy" decoding="async" src="../assets/sheep_white_idle.webp" alt="">복슬복슬, 털 깎을 때예요</div>
       </div>
     </div>
   </section>
@@ -886,31 +886,31 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         </svg>
       <ol class="life">
         <li class="life-step">
-          <div class="pic"><img src="../assets/sheep_cream_idle.png" alt=""><img src="../assets/sheep_lamb_sleep.png" alt=""></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/sheep_cream_idle.webp" alt=""><img loading="lazy" decoding="async" src="../assets/sheep_lamb_sleep.webp" alt=""></div>
           <span class="num" aria-hidden="true">1</span>
           <h3>아기 양이 태어나요</h3>
           <p>조그맣고 아직 조금 비틀거려요. 늘 엄마 곁에 붙어 있어요.</p>
         </li>
         <li class="life-step">
-          <div class="pic"><img src="../assets/sheep_lamb_jump.png" alt=""><img class="flip" src="../assets/sheep_grey_happy.png" alt=""></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/sheep_lamb_jump.webp" alt=""><img loading="lazy" decoding="async" class="flip" src="../assets/sheep_grey_happy.webp" alt=""></div>
           <span class="num" aria-hidden="true">2</span>
           <h3>자라서 뛰어놀아요</h3>
           <p>양의 1년이 지나면 다 자라요. 술래잡기를 하고, 친구를 사귀고, 성격을 드러내요: 장난기 많음, 수줍음 많음, 호기심 많음, 느긋함, 사교적, 독립적.</p>
         </li>
         <li class="life-step">
-          <div class="pic"><img src="../assets/sheep_white_idle.png" alt=""><img class="heart" src="../assets/heart.png" alt=""><img class="flip" src="../assets/sheep_brown_idle.png" alt=""></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/sheep_white_idle.webp" alt=""><img loading="lazy" decoding="async" class="heart" src="../assets/heart.webp" alt=""><img loading="lazy" decoding="async" class="flip" src="../assets/sheep_brown_idle.webp" alt=""></div>
           <span class="num" aria-hidden="true">3</span>
           <h3>짝을 만나요</h3>
           <p>서로 가까이 있고 싶어 하는 다 자란 양 두 마리가 짝이 돼요.</p>
         </li>
         <li class="life-step">
-          <div class="pic"><img src="../assets/sheep_white_idle.png" alt="" style="--w:50%"><img src="../assets/sheep_lamb_happy.png" alt="" style="--w:50%"><img class="flip" src="../assets/sheep_brown_idle.png" alt="" style="--w:50%"></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/sheep_white_idle.webp" alt="" style="--w:50%"><img loading="lazy" decoding="async" src="../assets/sheep_lamb_happy.webp" alt="" style="--w:50%"><img loading="lazy" decoding="async" class="flip" src="../assets/sheep_brown_idle.webp" alt="" style="--w:50%"></div>
           <span class="num" aria-hidden="true">4</span>
           <h3>새 아기 양이 와요</h3>
           <p>농장 시간으로 다섯 달이 지나면 새 아기 양이 태어나고 무리가 커져요.</p>
         </li>
         <li class="life-step">
-          <div class="pic"><img class="spirit" src="../assets/sheep_spirit.png" alt=""></div>
+          <div class="pic"><img loading="lazy" decoding="async" class="spirit" src="../assets/sheep_spirit.webp" alt=""></div>
           <span class="num" aria-hidden="true">5</span>
           <h3>길고 평온한 노년</h3>
           <p>나이 든 양은 더 오래 쉬어요. 아주 나이 든 양에게 때가 오면, 보드라운 작은 구름이 되어 농장 위로 둥실 떠올라요. 이름은 ‘추억’에 남아요.</p>
@@ -918,7 +918,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       </ol>
       </div>
       <div class="life-note">
-        <img src="../assets/heart.png" alt="">
+        <img loading="lazy" decoding="async" src="../assets/heart.webp" alt="">
         <p><b>다정하게 만든 게임이에요.</b> Mac을 닫아 둔 동안에는 양이 아프지 않아요. 건강은 오래 돌보지 않았을 때만 떨어지니까 바쁜 한 주를 보내도 괜찮아요. ‘설정’에서 ‘아기 양 탄생’, ‘최대 마릿수’, ‘동물이 세상을 떠날 수 있음’을 고를 수 있어요.</p>
       </div>
     </div>
@@ -930,8 +930,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <h2>내가 사는 곳과 같은 시각에 해가 져요</h2>
       </div>
       <div class="compare" id="compare">
-        <img src="../assets/farm_day.jpg" alt="낮의 농장">
-        <img class="night-img" src="../assets/farm_night.jpg" alt="밤이 된 같은 농장. 창문에 불이 켜지고 반딧불이가 날아요">
+        <img loading="lazy" decoding="async" src="../assets/farm_day.webp" alt="낮의 농장">
+        <img loading="lazy" decoding="async" class="night-img" src="../assets/farm_night.webp" alt="밤이 된 같은 농장. 창문에 불이 켜지고 반딧불이가 날아요">
         <span class="tag d">낮</span><span class="tag n">밤</span>
         <div class="handle"><div class="knob" aria-hidden="true">☾</div></div>
         <input type="range" id="cut" min="0" max="100" value="50" aria-label="낮과 밤 사이 움직이기">
@@ -1020,17 +1020,17 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       <div class="holiday-yard" id="holidayYard" role="img" aria-label="눈 덮인 마당. 크리스마스트리, 디두흐 두 개, 막대 위의 캐럴 별 두 개, 전구 가랜드, 양말 가랜드, 그리고 문에 리스를 건 집 세 채가 있어요">
         <div class="hy-glow" aria-hidden="true"></div>
         <div class="hy-track">
-        <figure style="left:1%; width:15%"><img class="d" src="../assets/holiday_christmasTree.png" alt=""><img class="n" src="../assets/holiday_christmasTree_night.png" alt=""></figure>
-        <figure class="hy-house" style="left:14%; width:15%"><img class="d" src="../assets/wreath_1_pinkCottage.png" alt=""></figure>
-        <figure style="left:28.5%; width:15.5%"><img class="d" src="../assets/holiday_garlandColor.png" alt=""><img class="n" src="../assets/holiday_garlandColor_night.png" alt=""></figure>
-        <figure class="hy-house" style="left:43%; width:15%"><img class="d" src="../assets/wreath_0_logCabin.png" alt=""></figure>
-        <figure style="left:57.5%; width:15.5%"><img class="d" src="../assets/holiday_stockingLine.png" alt=""><img class="n" src="../assets/holiday_stockingLine_night.png" alt=""></figure>
-        <figure class="hy-house" style="left:72%; width:15%"><img class="d" src="../assets/wreath_2_aFrameCabin.png" alt=""></figure>
-        <figure style="left:85%; width:14%"><img class="d" src="../assets/holiday_garlandWarm.png" alt=""><img class="n" src="../assets/holiday_garlandWarm_night.png" alt=""></figure>
-        <figure class="hy-front" style="left:31.5%; width:9.8%"><img class="d" src="../assets/holiday_didukhPoppy.png" alt=""></figure>
-        <figure class="hy-front" style="left:87.5%; width:9.8%"><img class="d" src="../assets/holiday_didukhSunflower.png" alt=""></figure>
-        <figure class="hy-front hy-lit" style="left:13%; width:9.8%"><img class="d" src="../assets/holiday_zvizdaRed.png" alt=""><img class="n" src="../assets/holiday_zvizdaRed_night.png" alt=""></figure>
-        <figure class="hy-front hy-lit" style="left:81.5%; width:9.8%"><img class="d" src="../assets/holiday_zvizdaGold.png" alt=""><img class="n" src="../assets/holiday_zvizdaGold_night.png" alt=""></figure>
+        <figure style="left:1%; width:15%"><img loading="lazy" decoding="async" class="d" src="../assets/holiday_christmasTree.webp" alt=""><img loading="lazy" decoding="async" class="n" src="../assets/holiday_christmasTree_night.webp" alt=""></figure>
+        <figure class="hy-house" style="left:14%; width:15%"><img loading="lazy" decoding="async" class="d" src="../assets/wreath_1_pinkCottage.webp" alt=""></figure>
+        <figure style="left:28.5%; width:15.5%"><img loading="lazy" decoding="async" class="d" src="../assets/holiday_garlandColor.webp" alt=""><img loading="lazy" decoding="async" class="n" src="../assets/holiday_garlandColor_night.webp" alt=""></figure>
+        <figure class="hy-house" style="left:43%; width:15%"><img loading="lazy" decoding="async" class="d" src="../assets/wreath_0_logCabin.webp" alt=""></figure>
+        <figure style="left:57.5%; width:15.5%"><img loading="lazy" decoding="async" class="d" src="../assets/holiday_stockingLine.webp" alt=""><img loading="lazy" decoding="async" class="n" src="../assets/holiday_stockingLine_night.webp" alt=""></figure>
+        <figure class="hy-house" style="left:72%; width:15%"><img loading="lazy" decoding="async" class="d" src="../assets/wreath_2_aFrameCabin.webp" alt=""></figure>
+        <figure style="left:85%; width:14%"><img loading="lazy" decoding="async" class="d" src="../assets/holiday_garlandWarm.webp" alt=""><img loading="lazy" decoding="async" class="n" src="../assets/holiday_garlandWarm_night.webp" alt=""></figure>
+        <figure class="hy-front" style="left:31.5%; width:9.8%"><img loading="lazy" decoding="async" class="d" src="../assets/holiday_didukhPoppy.webp" alt=""></figure>
+        <figure class="hy-front" style="left:87.5%; width:9.8%"><img loading="lazy" decoding="async" class="d" src="../assets/holiday_didukhSunflower.webp" alt=""></figure>
+        <figure class="hy-front hy-lit" style="left:13%; width:9.8%"><img loading="lazy" decoding="async" class="d" src="../assets/holiday_zvizdaRed.webp" alt=""><img loading="lazy" decoding="async" class="n" src="../assets/holiday_zvizdaRed_night.webp" alt=""></figure>
+        <figure class="hy-front hy-lit" style="left:81.5%; width:9.8%"><img loading="lazy" decoding="async" class="d" src="../assets/holiday_zvizdaGold.webp" alt=""><img loading="lazy" decoding="async" class="n" src="../assets/holiday_zvizdaGold_night.webp" alt=""></figure>
         </div>
       </div>
       <p class="caption holiday-cap"></p>
@@ -1054,7 +1054,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         </div>
         <div class="deco-controls">
           <div class="deco-card">
-            <h4><img src="../assets/star_0.png" alt="" style="transform:scale(2.3)">매달린 별</h4>
+            <h4><img loading="lazy" decoding="async" src="../assets/star_0.webp" alt="" style="transform:scale(2.3)">매달린 별</h4>
             <p>상점의 ‘홀리데이’ 탭에 있어요. 살랑살랑 흔들리고 밤이면 반짝여요.</p>
             <div class="toggles" role="group" aria-label="별 위치">
               <button class="chip" id="starsBehind" aria-pressed="false">윈도우 뒤</button>
@@ -1062,7 +1062,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
             </div>
           </div>
           <div class="deco-card">
-            <h4><img src="../assets/folder_c4.png" alt="">농장 폴더</h4>
+            <h4><img loading="lazy" decoding="async" src="../assets/folder_c4.webp" alt="">농장 폴더</h4>
             <p>‘설정’ → ‘데스크탑 폴더’에서 ‘폴더에 농장 색 입히기’를 켜세요.</p>
             <div class="toggles" role="group" aria-label="폴더 색">
               <button class="chip" id="folderSeason" aria-pressed="true">계절에 맞게</button>
@@ -1128,7 +1128,7 @@ const STORE_URL = "https://apps.apple.com/us/app/woollydesk/id6835623511";
 if (STORE_URL) document.querySelectorAll(".store-link").forEach(a => { a.href = STORE_URL; a.target = "_blank"; a.rel = "noopener"; });
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const A = n => `../assets/${n}.png`;
+const A = n => `assets/${n}.webp`;
 const LOOKS = ["white", "cream", "grey", "brown", "black", "lamb"];
 const POSES = ["idle", "walk0", "walk1", "walk2", "walk3", "jump", "happy", "graze0", "graze1", "sleep"];
 // preload every frame so walking never flickers
@@ -1431,7 +1431,7 @@ function setSeason(s) {
     text.textContent = seasonText[s];
   }
   season = s; parts = []; fxFade = 0;
-  scene.style.backgroundImage = `url("../assets/ground_${s}.png")`;
+  scene.style.backgroundImage = `url("../assets/ground_${s}.webp")`;
   const imgs = [...scene.querySelectorAll(":scope > img")];
   imgs.forEach(img => img.src = A(`${img.dataset.k}_${s}`));
   document.querySelectorAll(".tabs .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.s === s));
@@ -1996,4 +1996,4 @@ if ("IntersectionObserver" in window) {
 
 requestAnimationFrame(loop);
 </script>
-<script src="../site.js?v=7dd6d195ce"></script>
+<script src="../site.js?v=7680af9575"></script>

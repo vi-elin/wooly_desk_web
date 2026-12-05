@@ -151,14 +151,14 @@ section[id] { scroll-margin-top: 90px; }
 .farm-icon svg { width: 22px; height: 18px; }
 .desk {
   position: relative; aspect-ratio: 1959 / 896; width: 100%;
-  background: var(--meadow) url("../assets/farm_day_empty.jpg") center / 100% 100% no-repeat;
+  background: var(--meadow) url("../assets/farm_day_empty.webp") center / 100% 100% no-repeat;
   transition: filter .6s ease;
 }
 .desk.night { --night-on: 1; }
 /* night comes slowly: the night picture fades in over the day picture (it loads with the page, so the first switch is smooth too) */
 .desk::before, .field::before {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: url("../assets/farm_night_empty.jpg") center / 100% 100% no-repeat;
+  background: url("../assets/farm_night_empty.webp") center / 100% 100% no-repeat;
   opacity: var(--night-on, 0); transition: opacity 1.4s ease-in-out;
 }
 .desk .walker img, .field .walker img, .field .cloud, .icon { transition: filter 1.4s ease-in-out, opacity 1.4s ease-in-out, color 1.4s ease-in-out, text-shadow 1.4s ease-in-out; }
@@ -248,7 +248,7 @@ section[id] { scroll-margin-top: 90px; }
   border-radius: 999px; padding: .3em .9em; cursor: pointer;
 }
 .chip[aria-pressed="true"] { background: var(--lamp); }
-.field { position: relative; aspect-ratio: 1959 / 896; background: var(--meadow) url("../assets/farm_day_empty.jpg") center / 100% 100% no-repeat; overflow: hidden; }
+.field { position: relative; aspect-ratio: 1959 / 896; background: var(--meadow) url("../assets/farm_day_empty.webp") center / 100% 100% no-repeat; overflow: hidden; }
 .field.night { --night-on: 1; }
 .field.night .walker img { filter: brightness(.5) saturate(.6) hue-rotate(10deg); }
 .field .flock { position: absolute; inset: 0; }
@@ -493,7 +493,7 @@ section[id] { scroll-margin-top: 90px; }
 @keyframes swing { from { transform: rotate(calc(var(--a, 4deg) * -1)); } to { transform: rotate(var(--a, 4deg)); } }
 .holiday-yard {
   position: relative; aspect-ratio: 1000 / 330; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden;
-  background: #EEF2F2 url("../assets/ground_winter.png") center / cover no-repeat; box-shadow: 9px 11px 0 rgba(58,47,42,.2);
+  background: #EEF2F2 url("../assets/ground_winter.webp") center / cover no-repeat; box-shadow: 9px 11px 0 rgba(58,47,42,.2);
   transition: filter .9s;
 }
 #holidays.night .holiday-yard { border-color: var(--on-night); box-shadow: 9px 11px 0 rgba(0,0,0,.25); }
@@ -556,8 +556,8 @@ section[id] { scroll-margin-top: 90px; }
   background: rgba(251,248,241,.9); border-bottom: 1px solid rgba(58,47,42,.15); position: relative; z-index: 6; white-space: nowrap; overflow: hidden; }
 .deco-bar .l { display: flex; gap: 12px; } .deco-bar .r { font-variant-numeric: tabular-nums; }
 #holidays.night .deco-bar { background: rgba(38,44,76,.92); color: var(--on-night); border-color: rgba(243,238,223,.15); }
-.deco-desk { position: relative; aspect-ratio: 16 / 10; background: var(--meadow) url("../assets/farm_day_empty.jpg") 30% 40% / cover no-repeat; transition: background-image .6s; }
-#holidays.night .deco-desk { background-image: url("../assets/farm_night_empty.jpg"); }
+.deco-desk { position: relative; aspect-ratio: 16 / 10; background: var(--meadow) url("../assets/farm_day_empty.webp") 30% 40% / cover no-repeat; transition: background-image .6s; }
+#holidays.night .deco-desk { background-image: url("../assets/farm_night_empty.webp"); }
 .deco-stars { position: absolute; inset: 0 0 auto 0; height: 60%; z-index: 1; pointer-events: none; }
 .deco-desk.over .deco-stars { z-index: 4; }
 .deco-stars .hang { width: 96px; margin-left: -48px; }
@@ -665,7 +665,7 @@ section[id] { scroll-margin-top: 90px; }
 
 /* final */
 .final { background: var(--night); color: var(--on-night); padding-block: 0 90px; position: relative; overflow: hidden; }
-.final .farm { position: relative; aspect-ratio: 1959 / 896; max-height: 520px; width: 100%; background: url("../assets/farm_night.jpg") center / cover no-repeat; }
+.final .farm { position: relative; aspect-ratio: 1959 / 896; max-height: 520px; width: 100%; background: url("../assets/farm_night.webp") center / cover no-repeat; }
 .final .farm::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(transparent, var(--night)); }
 .firefly { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #F8F3B0; box-shadow: 0 0 10px 4px rgba(248,243,176,.55); animation: blink 3s ease-in-out infinite; }
 @keyframes blink { 0%,100% { opacity: .15 } 50% { opacity: 1 } }
@@ -700,15 +700,15 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     <div class="lang-menu"><button class="lang-switch" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langList" title="言語: 日本語"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lang-word">言語</span><svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lang-list" id="langList" role="menu" aria-label="言語"><a class="lang-item" role="menuitemradio" aria-checked="false" href="../" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>English</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="../uk/" hreflang="uk" lang="uk"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Українська</a><span class="lang-item on" role="menuitemradio" aria-checked="true" lang="ja"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>日本語</span><a class="lang-item" role="menuitemradio" aria-checked="false" href="../ko/" hreflang="ko" lang="ko"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>한국어</a></div></div>
     <a class="btn bar-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">Mac 版を入手</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menuSheet" aria-label="メニュー"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="9" cy="8" r="4.6" fill="#F6CF6A" stroke="#3A2F2A" stroke-width="1.8"/><path d="M8 20.5h15a4.3 4.3 0 0 0 .4-8.6 6 6 0 0 0-11.5 1.2A3.7 3.7 0 0 0 8 20.5Z" fill="#FBF8F1" stroke="#3A2F2A" stroke-width="1.8"/></svg></button>
-    <div class="trail" aria-hidden="true"><span class="trail-sheep"><img src="../assets/sheep_white_graze0.png" alt=""></span></div>
+    <div class="trail" aria-hidden="true"><span class="trail-sheep"><img src="../assets/sheep_white_graze0.webp" alt=""></span></div>
   </div>
   <nav class="menu-sheet" id="menuSheet" aria-label="メニュー">
-    <span class="sheet-label">このページ</span><a href="#watch"><img src="../assets/cloud_0.png" alt="">ライブ</a><a href="#flock"><img src="../assets/sheep_cream_idle.png" alt="">羊たち</a><a href="#seasons"><img src="../assets/decor_tree_autumn.png" alt="">季節</a><a href="#tidy"><img src="../assets/broom.png" alt="">おそうじ</a><a href="#village"><img src="../assets/house_pinkCottage_summer.png" alt="">建物</a><a href="#holidays"><img src="../assets/holiday_christmasTree.png" alt="">ホリデー</a><span class="sheet-label">ページ</span><a href="guide"><img src="../assets/house_barn_summer.png" alt="">ガイド</a><a href="questions"><img src="../assets/sheep_lamb_happy.png" alt="">よくある質問</a><a href="support"><img src="../assets/house_whiteCottage_summer.png" alt="">サポート</a>
+    <span class="sheet-label">このページ</span><a href="#watch"><img src="../assets/cloud_0.webp" alt="">ライブ</a><a href="#flock"><img src="../assets/sheep_cream_idle.webp" alt="">羊たち</a><a href="#seasons"><img src="../assets/decor_tree_autumn.webp" alt="">季節</a><a href="#tidy"><img src="../assets/broom.webp" alt="">おそうじ</a><a href="#village"><img src="../assets/house_pinkCottage_summer.webp" alt="">建物</a><a href="#holidays"><img src="../assets/holiday_christmasTree.webp" alt="">ホリデー</a><span class="sheet-label">ページ</span><a href="guide"><img src="../assets/house_barn_summer.webp" alt="">ガイド</a><a href="questions"><img src="../assets/sheep_lamb_happy.webp" alt="">よくある質問</a><a href="support"><img src="../assets/house_whiteCottage_summer.webp" alt="">サポート</a>
     <a class="btn sheet-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-menu">Mac 版を入手</a>
     <button class="win-ask sheet-win" type="button" data-win-ask data-win-src="menu" data-done="ありがとうございます！ リクエストを受け付けました。"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>Windows 版をリクエスト</span></button>
   </nav>
 </header>
-<div class="sale-sign" data-sale-end="2026-12-17"><svg class="ropes" viewBox="0 0 180 22" aria-hidden="true"><path d="M30 0 V22 M150 0 V22" stroke="#3A2F2A" stroke-width="2.5" stroke-linecap="round"/></svg><a class="board" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-sale"><img src="../assets/holiday_christmasTree.png" alt=""><span class="what">冬のセール <span class="pct">−50%</span></span><span class="days" data-days="{&quot;last&quot;: &quot;本日が最終日！&quot;, &quot;other&quot;: &quot;残り{n}日&quot;}">12月16日まで</span></a></div>
+<div class="sale-sign" data-sale-end="2026-12-17"><svg class="ropes" viewBox="0 0 180 22" aria-hidden="true"><path d="M30 0 V22 M150 0 V22" stroke="#3A2F2A" stroke-width="2.5" stroke-linecap="round"/></svg><a class="board" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-sale"><img src="../assets/holiday_christmasTree.webp" alt=""><span class="what">冬のセール <span class="pct">−50%</span></span><span class="days" data-days="{&quot;last&quot;: &quot;本日が最終日！&quot;, &quot;other&quot;: &quot;残り{n}日&quot;}">12月16日まで</span></a></div>
 <!--/HEADER-->
 
 <main id="top">
@@ -762,9 +762,9 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
               <div class="win win-shop" aria-hidden="true">
                 <div class="bar"><i></i><i></i><i></i><span>WoollyDesk・ショップ</span></div>
                 <div class="body">
-                  <div class="item"><img src="../assets/house_pinkCottage_summer.png" alt="">ピンクのコテージ<b>NEW</b></div>
-                  <div class="item"><img src="../assets/house_forestCottage_summer.png" alt="">森のコテージ<b>NEW</b></div>
-                  <div class="item"><img src="../assets/house_lantern_summer.png" alt="">ランタン<b>NEW</b></div>
+                  <div class="item"><img src="../assets/house_pinkCottage_summer.webp" alt="">ピンクのコテージ<b>NEW</b></div>
+                  <div class="item"><img src="../assets/house_forestCottage_summer.webp" alt="">森のコテージ<b>NEW</b></div>
+                  <div class="item"><img src="../assets/house_lantern_summer.webp" alt="">ランタン<b>NEW</b></div>
                 </div>
               </div>
             </div>
@@ -797,8 +797,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <div class="field" id="field">
           <div class="flock" id="liveFlock"></div>
           <canvas id="weather"></canvas>
-          <img class="cloud" src="../assets/cloud_0.png" alt="" style="top:4%; animation-duration:70s; animation-delay:-20s">
-          <img class="cloud" src="../assets/cloud_2.png" alt="" style="top:16%; width:11%; animation-duration:95s; animation-delay:-60s">
+          <img loading="lazy" decoding="async" class="cloud" src="../assets/cloud_0.webp" alt="" style="top:4%; animation-duration:70s; animation-delay:-20s">
+          <img loading="lazy" decoding="async" class="cloud" src="../assets/cloud_2.webp" alt="" style="top:16%; width:11%; animation-duration:95s; animation-delay:-60s">
           <div class="cloud-shadow" style="top:40%; animation-duration:70s; animation-delay:-20s"></div>
           <div class="cloud-shadow" style="top:58%; width:10%; animation-duration:95s; animation-delay:-60s"></div>
         </div>
@@ -815,32 +815,32 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       </div>
       <div class="features">
         <div class="feature">
-          <div class="pic"><img src="../assets/sheep_cream_graze0.png" alt="" style="height:100px"><img src="../assets/sheep_lamb_idle.png" alt="" style="height:76px"></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/sheep_cream_graze0.webp" alt="" style="height:100px"><img loading="lazy" decoding="async" src="../assets/sheep_lamb_idle.webp" alt="" style="height:76px"></div>
           <h3>一匹一匹に、それぞれの暮らし</h3>
           <p>おなかがすいたり、のどがかわいたり。鬼ごっこをして、友だちをつくり、ペアになって子羊が生まれ、年をとっていきます。性格もさまざまです：遊び好き、恥ずかしがり屋、好奇心旺盛、おっとり、人なつっこい、マイペース。</p>
         </div>
         <div class="feature">
-          <div class="pic"><img src="../assets/decor_blossomTree_autumn.png" alt=""><img src="../assets/leaves.png" alt="" style="height:50px"></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/decor_blossomTree_autumn.webp" alt=""><img loading="lazy" decoding="async" src="../assets/leaves.webp" alt="" style="height:50px"></div>
           <h3>実際の天気と季節</h3>
           <p>雨が降れば水飲み桶が満ち、嵐の日は群れが羊小屋へ。秋は落ち葉が積もり、冬は雪の吹きだまりができます。農場の天気は、あなたの住んでいる地域の実際の天気と同じです。</p>
         </div>
         <div class="feature">
-          <div class="pic"><img src="../assets/house_lantern_summer.png" alt=""><img src="../assets/sheep_white_sleep.png" alt="" style="height:90px"></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/house_lantern_summer.webp" alt=""><img loading="lazy" decoding="async" src="../assets/sheep_white_sleep.webp" alt="" style="height:90px"></div>
           <h3>あなたの時計に合わせて昼と夜</h3>
           <p>実際の日の入りに合わせて、夕暮れがやってきます。ランタンや窓に明かりが灯り、ホタルが舞い、羊たちは眠りにつきます。</p>
         </div>
         <div class="feature">
-          <div class="pic"><img src="../assets/sheep_sheared_idle.png" alt="" style="height:96px"><img src="../assets/house_tradingPost_summer.png" alt=""></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/sheep_sheared_idle.webp" alt="" style="height:96px"><img loading="lazy" decoding="async" src="../assets/house_tradingPost_summer.webp" alt=""></div>
           <h3>毛刈り、取引、建設</h3>
           <p>ふさふさの毛を刈って、羊毛を交易所で売りましょう。大鎌で伸びた草を刈って干し草にし、柵で囲いをつくります。ゲートはクリックひとつで開きます。</p>
         </div>
         <div class="feature">
-          <div class="pic tidy-pic" aria-hidden="true"><span class="snow-mound"></span><img class="shovel" src="../assets/shovel_snow.png" alt=""><i class="flake" style="left:45%;bottom:18px;--s:8px;--dx:117px;--dy:-77px;animation-delay:0.18s"></i><i class="flake" style="left:41%;bottom:12px;--s:9px;--dx:120px;--dy:-85px;animation-delay:0.19s"></i><i class="flake" style="left:40%;bottom:11px;--s:8px;--dx:98px;--dy:-54px;animation-delay:0.02s"></i><i class="flake" style="left:46%;bottom:22px;--s:5px;--dx:110px;--dy:-73px;animation-delay:0.20s"></i><i class="flake" style="left:40%;bottom:19px;--s:5px;--dx:127px;--dy:-49px;animation-delay:0.01s"></i><i class="flake" style="left:38%;bottom:13px;--s:6px;--dx:63px;--dy:-94px;animation-delay:0.14s"></i><i class="flake" style="left:43%;bottom:17px;--s:9px;--dx:85px;--dy:-78px;animation-delay:0.07s"></i><i class="flake" style="left:42%;bottom:17px;--s:5px;--dx:70px;--dy:-74px;animation-delay:0.20s"></i><i class="flake" style="left:42%;bottom:16px;--s:9px;--dx:70px;--dy:-90px;animation-delay:0.08s"></i><i class="flake" style="left:43%;bottom:22px;--s:6px;--dx:125px;--dy:-63px;animation-delay:0.00s"></i><i class="flake" style="left:39%;bottom:19px;--s:5px;--dx:111px;--dy:-51px;animation-delay:0.09s"></i><i class="flake" style="left:44%;bottom:11px;--s:5px;--dx:60px;--dy:-58px;animation-delay:0.06s"></i><i class="flake" style="left:38%;bottom:17px;--s:8px;--dx:110px;--dy:-71px;animation-delay:0.02s"></i><i class="flake" style="left:41%;bottom:22px;--s:7px;--dx:103px;--dy:-50px;animation-delay:0.09s"></i></div>
+          <div class="pic tidy-pic" aria-hidden="true"><span class="snow-mound"></span><img loading="lazy" decoding="async" class="shovel" src="../assets/shovel_snow.webp" alt=""><i class="flake" style="left:45%;bottom:18px;--s:8px;--dx:117px;--dy:-77px;animation-delay:0.18s"></i><i class="flake" style="left:41%;bottom:12px;--s:9px;--dx:120px;--dy:-85px;animation-delay:0.19s"></i><i class="flake" style="left:40%;bottom:11px;--s:8px;--dx:98px;--dy:-54px;animation-delay:0.02s"></i><i class="flake" style="left:46%;bottom:22px;--s:5px;--dx:110px;--dy:-73px;animation-delay:0.20s"></i><i class="flake" style="left:40%;bottom:19px;--s:5px;--dx:127px;--dy:-49px;animation-delay:0.01s"></i><i class="flake" style="left:38%;bottom:13px;--s:6px;--dx:63px;--dy:-94px;animation-delay:0.14s"></i><i class="flake" style="left:43%;bottom:17px;--s:9px;--dx:85px;--dy:-78px;animation-delay:0.07s"></i><i class="flake" style="left:42%;bottom:17px;--s:5px;--dx:70px;--dy:-74px;animation-delay:0.20s"></i><i class="flake" style="left:42%;bottom:16px;--s:9px;--dx:70px;--dy:-90px;animation-delay:0.08s"></i><i class="flake" style="left:43%;bottom:22px;--s:6px;--dx:125px;--dy:-63px;animation-delay:0.00s"></i><i class="flake" style="left:39%;bottom:19px;--s:5px;--dx:111px;--dy:-51px;animation-delay:0.09s"></i><i class="flake" style="left:44%;bottom:11px;--s:5px;--dx:60px;--dy:-58px;animation-delay:0.06s"></i><i class="flake" style="left:38%;bottom:17px;--s:8px;--dx:110px;--dy:-71px;animation-delay:0.02s"></i><i class="flake" style="left:41%;bottom:22px;--s:7px;--dx:103px;--dy:-50px;animation-delay:0.09s"></i></div>
           <h3>道具を持っておそうじ</h3>
           <p>ポインタがほうきや雪かきスコップに変わります。落ち葉をサッと掃いて、舞い上がるのを眺めましょう。</p>
         </div>
         <div class="feature">
-          <div class="pic"><img src="../assets/sheep_grey_idle.png" alt="" style="height:96px"><img src="../assets/flower_2.png" alt="" style="height:44px"><img src="../assets/flower_0.png" alt="" style="height:40px"></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/sheep_grey_idle.webp" alt="" style="height:96px"><img loading="lazy" decoding="async" src="../assets/flower_2.webp" alt="" style="height:44px"><img loading="lazy" decoding="async" src="../assets/flower_0.webp" alt="" style="height:40px"></div>
           <h3>仕事のじゃまをしません</h3>
           <p>農場はウインドウの後ろにあります。羊やゲート、建物以外のクリックは、そのままファイルやアイコンに届きます。</p>
         </div>
@@ -857,11 +857,11 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       </div>
       <div class="flock-row" id="flockRow"></div>
       <div class="stages" aria-label="毛刈りのあと、毛はまた伸びます">
-        <div class="stage"><img src="../assets/sheep_sheared_idle.png" alt="">刈ったばかり</div>
+        <div class="stage"><img loading="lazy" decoding="async" src="../assets/sheep_sheared_idle.webp" alt="">刈ったばかり</div>
         <div class="arrow" aria-hidden="true">→</div>
-        <div class="stage"><img src="../assets/sheep_lamb_idle.png" alt="" style="transform:scale(1.25); transform-origin:50% 80%">伸びてきた</div>
+        <div class="stage"><img loading="lazy" decoding="async" src="../assets/sheep_lamb_idle.webp" alt="" style="transform:scale(1.25); transform-origin:50% 80%">伸びてきた</div>
         <div class="arrow" aria-hidden="true">→</div>
-        <div class="stage"><img src="../assets/sheep_white_idle.png" alt="">ふさふさ、毛刈りどき</div>
+        <div class="stage"><img loading="lazy" decoding="async" src="../assets/sheep_white_idle.webp" alt="">ふさふさ、毛刈りどき</div>
       </div>
     </div>
   </section>
@@ -886,31 +886,31 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         </svg>
       <ol class="life">
         <li class="life-step">
-          <div class="pic"><img src="../assets/sheep_cream_idle.png" alt=""><img src="../assets/sheep_lamb_sleep.png" alt=""></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/sheep_cream_idle.webp" alt=""><img loading="lazy" decoding="async" src="../assets/sheep_lamb_sleep.webp" alt=""></div>
           <span class="num" aria-hidden="true">1</span>
           <h3>子羊が生まれる</h3>
           <p>小さくて、まだ少しよちよち。いつもママのそばにいます。</p>
         </li>
         <li class="life-step">
-          <div class="pic"><img src="../assets/sheep_lamb_jump.png" alt=""><img class="flip" src="../assets/sheep_grey_happy.png" alt=""></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/sheep_lamb_jump.webp" alt=""><img loading="lazy" decoding="async" class="flip" src="../assets/sheep_grey_happy.webp" alt=""></div>
           <span class="num" aria-hidden="true">2</span>
           <h3>大きくなって、よく遊ぶ</h3>
           <p>羊の1年がたつと、大人になります。鬼ごっこをして、友だちをつくり、性格を見せはじめます：遊び好き、恥ずかしがり屋、好奇心旺盛、おっとり、人なつっこい、マイペース。</p>
         </li>
         <li class="life-step">
-          <div class="pic"><img src="../assets/sheep_white_idle.png" alt=""><img class="heart" src="../assets/heart.png" alt=""><img class="flip" src="../assets/sheep_brown_idle.png" alt=""></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/sheep_white_idle.webp" alt=""><img loading="lazy" decoding="async" class="heart" src="../assets/heart.webp" alt=""><img loading="lazy" decoding="async" class="flip" src="../assets/sheep_brown_idle.webp" alt=""></div>
           <span class="num" aria-hidden="true">3</span>
           <h3>ペアをつくる</h3>
           <p>いつもいっしょにいたい大人の羊どうしが、ペアになります。</p>
         </li>
         <li class="life-step">
-          <div class="pic"><img src="../assets/sheep_white_idle.png" alt="" style="--w:50%"><img src="../assets/sheep_lamb_happy.png" alt="" style="--w:50%"><img class="flip" src="../assets/sheep_brown_idle.png" alt="" style="--w:50%"></div>
+          <div class="pic"><img loading="lazy" decoding="async" src="../assets/sheep_white_idle.webp" alt="" style="--w:50%"><img loading="lazy" decoding="async" src="../assets/sheep_lamb_happy.webp" alt="" style="--w:50%"><img loading="lazy" decoding="async" class="flip" src="../assets/sheep_brown_idle.webp" alt="" style="--w:50%"></div>
           <span class="num" aria-hidden="true">4</span>
           <h3>新しい子羊がやってくる</h3>
           <p>農場の時間で5か月たつと子羊が生まれ、群れが大きくなります。</p>
         </li>
         <li class="life-step">
-          <div class="pic"><img class="spirit" src="../assets/sheep_spirit.png" alt=""></div>
+          <div class="pic"><img loading="lazy" decoding="async" class="spirit" src="../assets/sheep_spirit.webp" alt=""></div>
           <span class="num" aria-hidden="true">5</span>
           <h3>長く、おだやかな老後</h3>
           <p>年をとった羊は、休む時間が長くなります。とても年をとった羊にその時が来ると、ふんわりした小さな雲になって、農場の空へのぼっていきます。名前は「思い出」に残ります。</p>
@@ -918,7 +918,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       </ol>
       </div>
       <div class="life-note">
-        <img src="../assets/heart.png" alt="">
+        <img loading="lazy" decoding="async" src="../assets/heart.webp" alt="">
         <p><b>やさしいゲームです。</b>Mac を閉じているあいだに羊が病気になることはありません。健康が下がるのは長くお世話をしなかったときだけなので、忙しい一週間でも大丈夫。「設定」では「子羊が生まれる」「群れの上限」「動物が亡くなることがある」を選べます。</p>
       </div>
     </div>
@@ -930,8 +930,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <h2>あなたの町と同じ時刻に日が沈みます</h2>
       </div>
       <div class="compare" id="compare">
-        <img src="../assets/farm_day.jpg" alt="昼の農場">
-        <img class="night-img" src="../assets/farm_night.jpg" alt="夜の同じ農場。窓に明かりが灯り、ホタルが舞っています">
+        <img loading="lazy" decoding="async" src="../assets/farm_day.webp" alt="昼の農場">
+        <img loading="lazy" decoding="async" class="night-img" src="../assets/farm_night.webp" alt="夜の同じ農場。窓に明かりが灯り、ホタルが舞っています">
         <span class="tag d">昼</span><span class="tag n">夜</span>
         <div class="handle"><div class="knob" aria-hidden="true">☾</div></div>
         <input type="range" id="cut" min="0" max="100" value="50" aria-label="昼と夜を切り替える">
@@ -1020,17 +1020,17 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       <div class="holiday-yard" id="holidayYard" role="img" aria-label="雪の庭。クリスマスツリー、2つのディドゥフ、棒にかかげた2つのキャロルの星、ライトのガーランド、靴下のガーランド、ドアにリースをかけた3軒の家">
         <div class="hy-glow" aria-hidden="true"></div>
         <div class="hy-track">
-        <figure style="left:1%; width:15%"><img class="d" src="../assets/holiday_christmasTree.png" alt=""><img class="n" src="../assets/holiday_christmasTree_night.png" alt=""></figure>
-        <figure class="hy-house" style="left:14%; width:15%"><img class="d" src="../assets/wreath_1_pinkCottage.png" alt=""></figure>
-        <figure style="left:28.5%; width:15.5%"><img class="d" src="../assets/holiday_garlandColor.png" alt=""><img class="n" src="../assets/holiday_garlandColor_night.png" alt=""></figure>
-        <figure class="hy-house" style="left:43%; width:15%"><img class="d" src="../assets/wreath_0_logCabin.png" alt=""></figure>
-        <figure style="left:57.5%; width:15.5%"><img class="d" src="../assets/holiday_stockingLine.png" alt=""><img class="n" src="../assets/holiday_stockingLine_night.png" alt=""></figure>
-        <figure class="hy-house" style="left:72%; width:15%"><img class="d" src="../assets/wreath_2_aFrameCabin.png" alt=""></figure>
-        <figure style="left:85%; width:14%"><img class="d" src="../assets/holiday_garlandWarm.png" alt=""><img class="n" src="../assets/holiday_garlandWarm_night.png" alt=""></figure>
-        <figure class="hy-front" style="left:31.5%; width:9.8%"><img class="d" src="../assets/holiday_didukhPoppy.png" alt=""></figure>
-        <figure class="hy-front" style="left:87.5%; width:9.8%"><img class="d" src="../assets/holiday_didukhSunflower.png" alt=""></figure>
-        <figure class="hy-front hy-lit" style="left:13%; width:9.8%"><img class="d" src="../assets/holiday_zvizdaRed.png" alt=""><img class="n" src="../assets/holiday_zvizdaRed_night.png" alt=""></figure>
-        <figure class="hy-front hy-lit" style="left:81.5%; width:9.8%"><img class="d" src="../assets/holiday_zvizdaGold.png" alt=""><img class="n" src="../assets/holiday_zvizdaGold_night.png" alt=""></figure>
+        <figure style="left:1%; width:15%"><img loading="lazy" decoding="async" class="d" src="../assets/holiday_christmasTree.webp" alt=""><img loading="lazy" decoding="async" class="n" src="../assets/holiday_christmasTree_night.webp" alt=""></figure>
+        <figure class="hy-house" style="left:14%; width:15%"><img loading="lazy" decoding="async" class="d" src="../assets/wreath_1_pinkCottage.webp" alt=""></figure>
+        <figure style="left:28.5%; width:15.5%"><img loading="lazy" decoding="async" class="d" src="../assets/holiday_garlandColor.webp" alt=""><img loading="lazy" decoding="async" class="n" src="../assets/holiday_garlandColor_night.webp" alt=""></figure>
+        <figure class="hy-house" style="left:43%; width:15%"><img loading="lazy" decoding="async" class="d" src="../assets/wreath_0_logCabin.webp" alt=""></figure>
+        <figure style="left:57.5%; width:15.5%"><img loading="lazy" decoding="async" class="d" src="../assets/holiday_stockingLine.webp" alt=""><img loading="lazy" decoding="async" class="n" src="../assets/holiday_stockingLine_night.webp" alt=""></figure>
+        <figure class="hy-house" style="left:72%; width:15%"><img loading="lazy" decoding="async" class="d" src="../assets/wreath_2_aFrameCabin.webp" alt=""></figure>
+        <figure style="left:85%; width:14%"><img loading="lazy" decoding="async" class="d" src="../assets/holiday_garlandWarm.webp" alt=""><img loading="lazy" decoding="async" class="n" src="../assets/holiday_garlandWarm_night.webp" alt=""></figure>
+        <figure class="hy-front" style="left:31.5%; width:9.8%"><img loading="lazy" decoding="async" class="d" src="../assets/holiday_didukhPoppy.webp" alt=""></figure>
+        <figure class="hy-front" style="left:87.5%; width:9.8%"><img loading="lazy" decoding="async" class="d" src="../assets/holiday_didukhSunflower.webp" alt=""></figure>
+        <figure class="hy-front hy-lit" style="left:13%; width:9.8%"><img loading="lazy" decoding="async" class="d" src="../assets/holiday_zvizdaRed.webp" alt=""><img loading="lazy" decoding="async" class="n" src="../assets/holiday_zvizdaRed_night.webp" alt=""></figure>
+        <figure class="hy-front hy-lit" style="left:81.5%; width:9.8%"><img loading="lazy" decoding="async" class="d" src="../assets/holiday_zvizdaGold.webp" alt=""><img loading="lazy" decoding="async" class="n" src="../assets/holiday_zvizdaGold_night.webp" alt=""></figure>
         </div>
       </div>
       <p class="caption holiday-cap"></p>
@@ -1054,7 +1054,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         </div>
         <div class="deco-controls">
           <div class="deco-card">
-            <h4><img src="../assets/star_0.png" alt="" style="transform:scale(2.3)">つり下げスター</h4>
+            <h4><img loading="lazy" decoding="async" src="../assets/star_0.webp" alt="" style="transform:scale(2.3)">つり下げスター</h4>
             <p>ショップの「ホリデー」にあります。ゆらゆら揺れて、夜は光ります。</p>
             <div class="toggles" role="group" aria-label="星の位置">
               <button class="chip" id="starsBehind" aria-pressed="false">ウインドウの後ろ</button>
@@ -1062,7 +1062,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
             </div>
           </div>
           <div class="deco-card">
-            <h4><img src="../assets/folder_c4.png" alt="">農場のフォルダ</h4>
+            <h4><img loading="lazy" decoding="async" src="../assets/folder_c4.webp" alt="">農場のフォルダ</h4>
             <p>「設定」 → 「デスクトップのフォルダ」で「フォルダを農場カラーに」をオンにします。</p>
             <div class="toggles" role="group" aria-label="フォルダの色">
               <button class="chip" id="folderSeason" aria-pressed="true">季節に合わせる</button>
@@ -1128,7 +1128,7 @@ const STORE_URL = "https://apps.apple.com/us/app/woollydesk/id6835623511";
 if (STORE_URL) document.querySelectorAll(".store-link").forEach(a => { a.href = STORE_URL; a.target = "_blank"; a.rel = "noopener"; });
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const A = n => `../assets/${n}.png`;
+const A = n => `assets/${n}.webp`;
 const LOOKS = ["white", "cream", "grey", "brown", "black", "lamb"];
 const POSES = ["idle", "walk0", "walk1", "walk2", "walk3", "jump", "happy", "graze0", "graze1", "sleep"];
 // preload every frame so walking never flickers
@@ -1431,7 +1431,7 @@ function setSeason(s) {
     text.textContent = seasonText[s];
   }
   season = s; parts = []; fxFade = 0;
-  scene.style.backgroundImage = `url("../assets/ground_${s}.png")`;
+  scene.style.backgroundImage = `url("../assets/ground_${s}.webp")`;
   const imgs = [...scene.querySelectorAll(":scope > img")];
   imgs.forEach(img => img.src = A(`${img.dataset.k}_${s}`));
   document.querySelectorAll(".tabs .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.s === s));
@@ -1996,4 +1996,4 @@ if ("IntersectionObserver" in window) {
 
 requestAnimationFrame(loop);
 </script>
-<script src="../site.js?v=7dd6d195ce"></script>
+<script src="../site.js?v=7680af9575"></script>

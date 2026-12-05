@@ -58,7 +58,7 @@
     const sheep = bar.querySelector(".trail-sheep");
     const sheepImg = sheep && sheep.querySelector("img");
     const frames = ["walk0", "walk1", "walk2", "walk3"].map(f => {
-      const i = new Image(); i.src = `${AS}sheep_white_${f}.png`; return i.src;
+      const i = new Image(); i.src = `${AS}sheep_white_${f}.webp`; return i.src;
     });
     let lastY = scrollY, frame = 0, stepAcc = 0, idleTimer = 0, travel = 0, hideTimer = 0;
     /* The header is a normal page header: it scrolls away with the page.
@@ -95,7 +95,7 @@
           stepAcc += Math.abs(dy);
           if (stepAcc > 26 && !reduce) { stepAcc = 0; frame = (frame + 1) % 4; sheepImg.src = frames[frame]; }
           clearTimeout(idleTimer);
-          idleTimer = setTimeout(() => { sheepImg.src = p > .995 ? AS + "sheep_white_happy.png" : AS + "sheep_white_graze0.png"; }, 260);
+          idleTimer = setTimeout(() => { sheepImg.src = p > .995 ? AS + "sheep_white_happy.webp" : AS + "sheep_white_graze0.webp"; }, 260);
         }
       }
       lastY = y;
@@ -203,7 +203,7 @@
           tsheep.dataset.y = y;
           tsheep.style.setProperty("--y", y + "px");
           const img = tsheep.querySelector("img");
-          if (!reduce) { img.src = AS + "sheep_white_jump.png"; clearTimeout(tsheep._t); tsheep._t = setTimeout(() => img.src = AS + "sheep_white_idle.png", 420); }
+          if (!reduce) { img.src = AS + "sheep_white_jump.webp"; clearTimeout(tsheep._t); tsheep._t = setTimeout(() => img.src = AS + "sheep_white_idle.webp", 420); }
         }
       }
     };
@@ -389,7 +389,7 @@
 
   /* ── page transition: a meadow curtain rises, a sheep runs across, the next page opens ── */
   const NAMES = L.names;
-  const WALK = ["walk0", "walk1", "walk2", "walk3"].map(f => `${AS}sheep_white_${f}.png`);
+  const WALK = ["walk0", "walk1", "walk2", "walk3"].map(f => `${AS}sheep_white_${f}.webp`);
   WALK.forEach(src => { const i = new Image(); i.src = src; });
   const makeCurtain = text => {
     const c = document.createElement("div");
@@ -443,10 +443,10 @@
     const c = makeCurtain(L.hello(name));
     root.classList.add("wd-lift");
     const sheet = c.querySelector(".sheet"), runner = c.querySelector(".runner"), img = runner.querySelector("img");
-    img.src = AS + "sheep_white_jump.png";
+    img.src = AS + "sheep_white_jump.webp";
     runner.animate([{ transform: "translateY(0)" }, { transform: "translateY(-40px)" }, { transform: "translateY(0)" }], { duration: 380, easing: "ease-out" });
     setTimeout(() => {
-      img.src = AS + "sheep_white_happy.png";
+      img.src = AS + "sheep_white_happy.webp";
       const up = sheet.animate([{ transform: "translateY(0)" }, { transform: "translateY(-110%)" }], { duration: 620, easing: "cubic-bezier(.6,0,.25,1)", fill: "forwards" });
       up.finished.then(() => c.remove(), () => c.remove());
     }, 260);
@@ -475,15 +475,15 @@
     hero.querySelectorAll(".art > img").forEach((img, i) => img.style.setProperty("--i", i));
     if (!reduce) [["cloud_0", "6%", "17%", 85, -20], ["cloud_2", "26%", "10%", 120, -75]].forEach(([n, top, w, dur, delay]) => {
       const c = document.createElement("img");
-      c.src = `${AS}${n}.png`; c.alt = ""; c.className = "hero-cloud";
+      c.src = `${AS}${n}.webp`; c.alt = ""; c.className = "hero-cloud";
       c.style.cssText = `top:${top}; width:${w}; min-width:110px; animation-duration:${dur}s; animation-delay:${delay}s`;
       hero.prepend(c);
     });
     hero.querySelectorAll(".art > img[data-walk]").forEach(img => {
       const look = img.dataset.walk;
-      const frames = ["walk0", "walk1", "walk2", "walk3"].map(f => `${AS}sheep_${look}_${f}.png`);
-      const graze = ["graze0", "graze1"].map(f => `${AS}sheep_${look}_${f}.png`);
-      [...frames, ...graze, `${AS}sheep_${look}_happy.png`].forEach(src => { const p = new Image(); p.src = src; });
+      const frames = ["walk0", "walk1", "walk2", "walk3"].map(f => `${AS}sheep_${look}_${f}.webp`);
+      const graze = ["graze0", "graze1"].map(f => `${AS}sheep_${look}_${f}.webp`);
+      [...frames, ...graze, `${AS}sheep_${look}_happy.webp`].forEach(src => { const p = new Image(); p.src = src; });
       const still = img.getAttribute("src");
       const min = parseFloat(img.dataset.min ?? 0), max = parseFloat(img.dataset.max ?? 80);
       let x = parseFloat(img.style.left) || min, dir = Math.random() < .5 ? 1 : -1;
@@ -514,9 +514,9 @@
       setTimeout(() => requestAnimationFrame(tick), 1400);
       img.addEventListener("click", () => {
         img.classList.remove("hop"); void img.offsetWidth; img.classList.add("hop");
-        img.src = `${AS}sheep_${look}_happy.png`;
+        img.src = `${AS}sheep_${look}_happy.webp`;
         const h = document.createElement("img");
-        h.src = AS + "heart.png"; h.alt = ""; h.className = "wd-heart";
+        h.src = AS + "heart.webp"; h.alt = ""; h.className = "wd-heart";
         h.style.left = (img.offsetLeft + img.offsetWidth / 2) + "px"; h.style.top = (img.offsetTop - 6) + "px";
         img.parentElement.appendChild(h);
         setTimeout(() => h.remove(), 1300);
@@ -691,7 +691,7 @@
     const LISTS = {
       mac: {
         joined: "wd-mac-joined", event: "mac-waitlist",
-        icon: `<img src="${AS}sheep_white_happy.png" alt="">`,
+        icon: `<img src="${AS}sheep_white_happy.webp" alt="">`,
         ...pick({
           uk: {
             title: "WoollyDesk майже готовий",
