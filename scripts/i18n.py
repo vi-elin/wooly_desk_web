@@ -98,8 +98,8 @@ def build(page: str, lang: str) -> tuple[str, list[str], list[str]]:
     # the translated pages are one folder deeper
     t = (t.replace('href="site.css', 'href="../site.css').replace('src="site.js', 'src="../site.js').replace('src="sound.js', 'src="../sound.js')
           .replace('src="assets/', 'src="../assets/').replace('srcset="assets/', 'srcset="../assets/').replace('data-src-m="assets/', 'data-src-m="../assets/').replace('url("assets/', 'url("../assets/')
-          .replace("`assets/${n}.png`", "`../assets/${n}.png`"))
-    assert 'src="assets/' not in t and 'url("assets/' not in t, f"{page}: a picture link was not moved"
+          .replace("`assets/${n}.webp`", "`../assets/${n}.webp`").replace("`assets/${n}.png`", "`../assets/${n}.png`"))
+    assert 'src="assets/' not in t and 'url("assets/' not in t and '`assets/' not in t, f"{page}: a picture link was not moved"
     t = layout.clean_links(t)   # the translated body comes in after layout.apply
     t = layout.social(t, page, lang)   # the preview tags take the translated title and description
     return t, missing, visible_english(t, set(tr_mod.KEEP_ENGLISH))

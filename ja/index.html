@@ -1128,7 +1128,7 @@ const STORE_URL = "https://apps.apple.com/us/app/woollydesk/id6835623511";
 if (STORE_URL) document.querySelectorAll(".store-link").forEach(a => { a.href = STORE_URL; a.target = "_blank"; a.rel = "noopener"; });
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const A = n => `assets/${n}.webp`;
+const A = n => `../assets/${n}.webp`;
 const LOOKS = ["white", "cream", "grey", "brown", "black", "lamb"];
 const POSES = ["idle", "walk0", "walk1", "walk2", "walk3", "jump", "happy", "graze0", "graze1", "sleep"];
 // preload every frame so walking never flickers
