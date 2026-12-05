@@ -44,7 +44,7 @@ After you change an English page:
 
 ```bash
 python3 scripts/layout.py   # if the header or footer changed
-python3 scripts/i18n.py     # rebuilds uk/ and ja/ and lists what needs a new translation
+python3 scripts/i18n.py     # rebuilds uk/, ja/ and ko/ and lists what needs a new translation
 ```
 
 If the script says that the English body of a page changed, update `i18n/<lang>/<page>`, then save the new fingerprint:

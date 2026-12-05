@@ -34,10 +34,10 @@ def langs_for(page: str) -> list[str]:
     if not is_private(page):
         return LANGS
     return [code for code in LANGS + GUIDE_LANGS if code == "en" or (PRIVATE / f"{code}-body.html").exists()]
-LANGS = ["en", "uk", "ja"]
+LANGS = ["en", "uk", "ja", "ko"]
 # Languages that have only the full farmer's guide (in <lang>/), not the public pages.
-# Their header and footer link to the English public pages.
-GUIDE_LANGS = ["ko"]
+# Their header and footer link to the English public pages. None at the moment.
+GUIDE_LANGS: list[str] = []
 
 T = {
     "en": {
@@ -84,7 +84,7 @@ T = {
         "home_label": "WoollyDesk 홈", "switch": "KO", "switch_label": "한국어", "lang": "언어", "win": "Windows를 쓰시나요? Windows 버전 요청하기", "win_done": "고마워요! 요청을 받았어요.",
         "about": "Mac 데스크탑, 모든 윈도우 뒤에서 살아가는 포근한 양 농장.",
         "learn": "알아보기", "help": "도움말", "legal": "법적 고지", "shop": "상점", "settings": "설정",
-        "privacy": "개인정보 처리방침", "copy": "© 2026 WoollyDesk. All rights reserved.",
+        "privacy": "개인정보 처리방침", "copy": "© 2026 WoollyDesk. 모든 권리 보유.",
         "sale": "겨울 세일", "sale_until": "12월 16일까지",
         "sale_days": {"last": "오늘이 마지막 날!", "other": "{n}일 남음"},
     },
