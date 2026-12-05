@@ -465,9 +465,12 @@
   if (hero) {
     const h1 = hero.querySelector("h1");
     if (h1 && !reduce) {
-      const words = h1.textContent.trim().split(/\s+/);
+      // each word rises on its own; a <wbr> (Japanese titles have no spaces) also starts a new word
+      const parts = h1.innerHTML.trim().split(/(\s+|<wbr>)/).filter(p => p);
       h1.setAttribute("aria-label", h1.textContent.trim());
-      h1.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${w}</span>`).join(" ");
+      let i = 0;
+      h1.innerHTML = parts.map(p => p === "<wbr>" ? p : /^\s+$/.test(p) ? " " :
+        `<span class="w" aria-hidden="true" style="--i:${i++}">${p}</span>`).join("");
     }
     hero.querySelectorAll(".art > img").forEach((img, i) => img.style.setProperty("--i", i));
     if (!reduce) [["cloud_0", "6%", "17%", 85, -20], ["cloud_2", "26%", "10%", 120, -75]].forEach(([n, top, w, dur, delay]) => {

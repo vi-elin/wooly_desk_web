@@ -599,7 +599,7 @@ a.lang-item:hover, a.lang-item:focus-visible { background: var(--lamp-soft); out
   --hand: "Caveat", "Klee One", "Hiragino Maru Gothic ProN", cursive;
 }
 :root:lang(ja) body { line-break: strict; }
-/* Korean (only the farmer's guide): Jua for titles, Gowun Dodum for text, Gamja Flower for the handwritten notes.
+/* Korean: Jua for titles, Gowun Dodum for text, Gamja Flower for the handwritten notes.
    Apple SD Gothic Neo is the Mac's own Korean font, for the moment before the web fonts load.
    Korean breaks lines between words, not inside them. */
 :root:lang(ko) {
@@ -608,7 +608,8 @@ a.lang-item:hover, a.lang-item:focus-visible { background: var(--lamp-soft); out
   --hand: "Caveat", "Gamja Flower", "Apple SD Gothic Neo", cursive;
 }
 :root:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
-:root:lang(ja) :is(h1, h2, h3, h4, .lede, .eyebrow, summary) { word-break: auto-phrase; }
+/* Japanese titles break between phrases; a phrase wider than a phone screen may still break inside */
+:root:lang(ja) :is(h1, h2, h3, h4, .lede, .eyebrow, summary) { word-break: auto-phrase; overflow-wrap: anywhere; }
 /* Ukrainian menu names are longer: switch to the cloud menu earlier */
 @media (max-width: 1300px) {
   html[lang="uk"] .nav-links { display: none; }

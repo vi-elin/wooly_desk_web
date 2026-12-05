@@ -59,7 +59,7 @@ PAGES = {
          'content="WoollyDesk は macOS 向けのほっこりデスクトップゲーム。ウインドウの後ろのデスクトップで羊たちが暮らします。毛を刈って羊毛を売り、小さな村をつくりましょう。"'),
 
         # hero
-        ('<span class="eyebrow">a cozy desktop game</span>', '<span class="eyebrow">ほっこりデスクトップゲーム</span>'),
+        ('<span class="eyebrow">a cozy desktop game</span>', '<span class="eyebrow">ほっこり<wbr>デスクトップゲーム</span>'),
         ('<h1>A little sheep farm that lives on your <span class="squiggle">desktop<svg',
          '<h1>あなたの<span class="squiggle">デスクトップ<svg'),
         ('</svg></span></h1>', '</svg></span>で暮らす、小さな羊の農場</h1>'),
@@ -143,7 +143,7 @@ PAGES = {
         ('["white", "Clover", "baa!"]', '["white", "クローバー", "メェ〜！"]'),
         ('["cream", "Biscuit", "more hay?"]', '["cream", "ビスケット", "干し草おかわり？"]'),
         ('["grey", "Pebble", "hmm."]', '["grey", "こいし", "うーん。"]'),
-        ('["brown", "Toffee", "tag! you\'re it"]', '["brown", "タフィー", "タッチ！ きみが鬼"]'),
+        ('["brown", "Toffee", "tag! you\'re it"]', '["brown", "タフィー", "タッチ！"]'),
         ('["black", "Rooibos", "I\'m the ram here"]', '["black", "ルイボス", "ここのボスはぼく"]'),
         ('["lamb", "Button", "mama?"]', '["lamb", "ボタン", "ママ？"]'),
         ('["white", "Cloud", "zzz…"]', '["white", "くも", "すやすや…"]'),
@@ -264,7 +264,7 @@ PAGES = {
         ('[["spring", "Spring"], ["summer", "Summer"], ["autumn", "Autumn"], ["winter", "Winter"]]', '[["spring", "春"], ["summer", "夏"], ["autumn", "秋"], ["winter", "冬"]]'),
         # Windows request
         ('data-done="Thanks! Your request is counted."', 'data-done="ありがとうございます！ リクエストを受け付けました。"'),
-        ("<span>On Windows? Ask for a version</span>", "<span>Windows をお使いですか？ 対応版をリクエスト</span>"),
+        ("<span>On Windows? Ask for a version</span>", "<span>Windows 版をリクエスト</span>"),
         # a whole life
         ('<span class="eyebrow">a whole life</span>', '<span class="eyebrow">羊の一生</span>'),
         ("<h2>From a wobbly lamb to an old friend</h2>", "<h2>よちよちの子羊から、長年の友だちへ</h2>"),

@@ -69,7 +69,7 @@ T = {
                      "#village": "建物", "#holidays": "ホリデー"},
         "pages": {"index.html": "ホーム", "guide.html": "ガイド", "questions.html": "よくある質問", "support.html": "サポート"},
         "get": "Mac 版を入手", "on_page": "このページ", "pages_label": "ページ", "menu": "メニュー", "main": "メインメニュー",
-        "home_label": "WoollyDesk ホーム", "switch": "JA", "switch_label": "日本語", "lang": "言語", "win": "Windows をお使いですか？ 対応版をリクエスト", "win_done": "ありがとうございます！ リクエストを受け付けました。",
+        "home_label": "WoollyDesk ホーム", "switch": "JA", "switch_label": "日本語", "lang": "言語", "win": "Windows 版をリクエスト", "win_done": "ありがとうございます！ リクエストを受け付けました。",
         "about": "Mac のデスクトップ、すべてのウインドウの後ろで暮らす、のんびりした羊の農場。",
         "learn": "使いかた", "help": "ヘルプ", "legal": "法的情報", "shop": "ショップ", "settings": "設定",
         "privacy": "プライバシーポリシー", "copy": "© 2026 WoollyDesk. 無断転載・複製を禁じます。",
