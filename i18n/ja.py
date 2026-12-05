@@ -208,6 +208,10 @@ PAGES = {
          '["forestCottage", "森のコテージ", "セージグリーンの壁、急な黒い屋根、両側にはモミの木。", 150, 65]'),
         ('["logCabin", "Red Door Cottage", "A red door, a dormer window and lamps that glow at night.", 160, 70]',
          '["logCabin", "赤いドアのコテージ", "赤いドアと屋根窓。夜はランプが灯ります。", 160, 70]'),
+        ('["whiteHata", "White Hata with Poppies", "A whitewashed Ukrainian hata under a straw roof, with red poppies along the wall.", 115, 45]',
+         '["whiteHata", "ケシの花の白い家", "わらぶき屋根の白いウクライナの民家。壁ぎわに赤いケシが咲いています。", 115, 45]'),
+        ('["paintedHata", "Painted Hata", "A straw roof, a folk painting of birds and tulips over the door, and sunflowers by the wall.", 135, 55]',
+         '["paintedHata", "絵付けの家", "わらぶき屋根。戸口の上に鳥とチューリップの民芸画、壁ぎわにはヒマワリ。", 135, 55]'),
         ('<span>unlocks at ${w} wool</span>', '<span>羊毛${w}で解放</span>'),
 
         # holidays

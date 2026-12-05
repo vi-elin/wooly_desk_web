@@ -203,6 +203,10 @@ PAGES = {
          '["forestCottage", "Лісовий будиночок", "Шавлієво-зелені стіни, крутий чорний дах і ялинки з обох боків.", 150, 65]'),
         ('["logCabin", "Red Door Cottage", "A red door, a dormer window and lamps that glow at night.", 160, 70]',
          '["logCabin", "Котедж із червоними дверима", "Червоні двері, віконце в даху і лампи, що світяться вночі.", 160, 70]'),
+        ('["whiteHata", "White Hata with Poppies", "A whitewashed Ukrainian hata under a straw roof, with red poppies along the wall.", 115, 45]',
+         '["whiteHata", "Біла хата з маками", "Біла українська хата під солом\'яною стріхою, з червоними маками під стіною.", 115, 45]'),
+        ('["paintedHata", "Painted Hata", "A straw roof, a folk painting of birds and tulips over the door, and sunflowers by the wall.", 135, 55]',
+         '["paintedHata", "Хата з розписом", "Солом\'яна стріха, народний розпис над дверима — пташки й тюльпани, а біля стіни соняшники.", 135, 55]'),
         ('<span>unlocks at ${w} wool</span>', '<span>з ${w} клубків вовни</span>'),
 
         # holidays

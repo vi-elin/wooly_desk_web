@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700&family=Klee+One:wght@600&family=Nunito:wght@400;600;700&family=Caveat:wght@500;700&display=swap">
-<link rel="stylesheet" href="../site.css?v=9e8737bc4f">
+<link rel="stylesheet" href="../site.css?v=85e82681f5">
 <!--BOOT-->
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
@@ -393,6 +393,11 @@ section[id] { scroll-margin-top: 90px; }
 /* a plant grows out of the ground */
 .pics.play .part.grow { animation: grow 1.3s cubic-bezier(.3,.7,.4,1) var(--gd, 0s) both; }
 @keyframes grow { 0% { transform: scale(.4, 0); } 55% { transform: scale(1.04, 1.1); } 78% { transform: scale(1, .97); } 100% { transform: none; } }
+/* the hatas: flowers rise from the ground one by one, the wall painting spreads out from the tulip in the middle */
+.pics.play .part.rise { animation: rise 1s cubic-bezier(.3,.7,.4,1) var(--gd, 0s) both; }
+@keyframes rise { 0% { transform: scaleY(0); } 60% { transform: scaleY(1.14); } 82% { transform: scaleY(.96); } 100% { transform: none; } }
+.pics.play .part.paint { animation: paint 1.6s ease-in-out var(--gd, 0s) both; }
+@keyframes paint { 0% { clip-path: circle(0% at 50% 100%); } 100% { clip-path: circle(100% at 50% 100%); } }
 /* daisies: a clean copy of the wall hides the painted ones, and drawn daisies grow one by one on top */
 .fx.daisy-bed { position: absolute; z-index: 2; pointer-events: none; transition: opacity .35s ease; }
 .fx.daisy-bed img, .fx.daisy-bed svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
@@ -1470,8 +1475,10 @@ const houses = [
   ["gardenShed", "物置小屋", "植木鉢が並ぶ、居心地のいい青い物置小屋。", 90, 35],
   ["lineHouse", "小さな白い家", "若木がそばに立つ、小さな白い家。", 100, 40],
   ["pinkCottage", "ピンクのコテージ", "うろこ模様の屋根と、ドアの前に咲くデイジー。", 120, 45],
+  ["whiteHata", "ケシの花の白い家", "わらぶき屋根の白いウクライナの民家。壁ぎわに赤いケシが咲いています。", 115, 45],
   ["lavenderCottage", "ラベンダーのコテージ", "スレート屋根に緑の壁、ドアのそばにはラベンダー。", 120, 50],
   ["whiteCottage", "木の山小屋", "丸窓と赤いアーチ型のドア、壁にはスキー、屋根の下にはライト。", 130, 55],
+  ["paintedHata", "絵付けの家", "わらぶき屋根。戸口の上に鳥とチューリップの民芸画、壁ぎわにはヒマワリ。", 135, 55],
   ["forestCottage", "森のコテージ", "セージグリーンの壁、急な黒い屋根、両側にはモミの木。", 150, 65],
   ["logCabin", "赤いドアのコテージ", "赤いドアと屋根窓。夜はランプが灯ります。", 160, 70],
 ];
@@ -1496,6 +1503,14 @@ const HOUSE_FX = {
   whiteCottage: { bulbs: CABIN_BULBS.map(([x, y]) => [x / 4.27, y / 5.86]), sound: "chime" },
   forestCottage: { glows: [[50.3, 58, 11.5, 8.4, "50%"], [50.3, 75.4, 8, 5.8, "50%"], [32.8, 80.7, 11, 9.5], [67, 80.7, 11, 9.5]], sound: "chime" },
   logCabin: { smoke: [73, 35] },
+  // the hatas: the picture under the parts is the house alone; the poppies, sunflowers and painting are layers on it
+  whiteHata: { base: "bare", smoke: [63, 45],
+               parts: [[18.97, 6.32], [25.29, 5.39], [30.68, 4.68], [35.36, 5.85], [41.22, 5.15], [46.37, 7.96], [64.64, 3.98], [68.62, 3.75], [72.37, 5.39], [77.75, 5.85]]
+                 .map(([l, w], i) => ({ box: [l, 81.57, w, 9.9], anim: "rise", layer: "flowers", delay: .1 + i * .11 })) },
+  paintedHata: { base: "bare", smoke: [40, 45], sound: "chime",
+                 parts: [{ box: [9.37, 64.16, 17.1, 27.3], anim: "rise", layer: "flowers", origin: "40% 100%" },
+                         { box: [80.8, 83.28, 9.13, 8.02], anim: "rise", layer: "flowers", delay: .5 },
+                         { box: [38.88, 73.04, 25.76, 6.83], anim: "paint", layer: "painting", delay: .25 }] },
   tradingPost: { bits: ["coin", 6, 50, 62, { spread: 70, up: -40, fall: 30, s: 7 }], sound: "coin" },
   woolStorage: { bits: ["wool", 4, 50, 84, { spread: 80, up: -26, fall: 26, s: 9 }] },
 };
@@ -1579,10 +1594,11 @@ for (const [k, n, d, c, w] of houses) {
   const el = document.createElement("div");
   el.className = "house";
   const fx = HOUSE_FX[k] || {};
-  const day = A(`house_${k}_summer`), night = A(`house_${k}_night`);
-  const parts = (fx.parts || []).map(({ box: [l, tp, wd, ht], anim, origin, delay }) =>
+  const pic = (layer, time) => A(`house_${k}${layer ? "_" + layer : ""}_${time}`);
+  const day = pic(fx.base, "summer"), night = pic(fx.base, "night");
+  const parts = (fx.parts || []).map(({ box: [l, tp, wd, ht], anim, origin, delay, layer }) =>
     `<span class="part ${anim}" style="left:${l}%;top:${tp}%;width:${wd}%;height:${ht}%;transform-origin:${origin || "50% 100%"}${delay ? `;--gd:${delay}s` : ""}">` +
-    [["d", day], ["n", night]].map(([cl, src]) => `<img class="${cl}" src="${src}" alt="" style="width:${(10000 / wd).toFixed(2)}%;left:${(-l * 100 / wd).toFixed(2)}%;top:${(-tp * 100 / ht).toFixed(2)}%"${cl === "n" ? ' loading="lazy"' : ""}>`).join("") +
+    [["d", layer ? pic(layer, "summer") : day], ["n", layer ? pic(layer, "night") : night]].map(([cl, src]) => `<img class="${cl}" src="${src}" alt="" style="width:${(10000 / wd).toFixed(2)}%;left:${(-l * 100 / wd).toFixed(2)}%;top:${(-tp * 100 / ht).toFixed(2)}%"${cl === "n" ? ' loading="lazy"' : ""}>`).join("") +
     `</span>`).join("");
   el.innerHTML = `<div class="pics"${fx.clip ? ` style="--clip:${fx.clip}"` : ""}><img class="d" src="${day}" alt=""><img class="n" src="${night}" alt="" loading="lazy">${parts}</div><div><h3>${n}</h3><p>${d}</p>
     <div class="price"><span>羊毛${w}で解放</span></div></div>`;
