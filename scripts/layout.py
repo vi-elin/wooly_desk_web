@@ -79,9 +79,9 @@ T = {
     "ko": {
         "sections": {"#watch": "라이브", "#flock": "양들", "#seasons": "계절", "#tidy": "청소",
                      "#village": "건물", "#holidays": "홀리데이"},
-        "pages": {"index.html": "홈", "guide.html": "가이드", "questions.html": "자주 묻는 질문", "support.html": "지원"},
+        "pages": {"index.html": "홈", "guide.html": "가이드", "questions.html": "자주 묻는 질문", "support.html": "문의하기"},
         "get": "Mac용 받기", "on_page": "이 페이지에서", "pages_label": "페이지", "menu": "메뉴", "main": "주 메뉴",
-        "home_label": "WoollyDesk 홈", "switch": "KO", "switch_label": "한국어", "lang": "언어", "win": "Windows를 쓰시나요? 버전을 요청하세요", "win_done": "고마워요! 요청이 접수됐어요.",
+        "home_label": "WoollyDesk 홈", "switch": "KO", "switch_label": "한국어", "lang": "언어", "win": "Windows를 쓰시나요? Windows 버전 요청하기", "win_done": "고마워요! 요청을 받았어요.",
         "about": "Mac 데스크탑, 모든 윈도우 뒤에서 살아가는 포근한 양 농장.",
         "learn": "알아보기", "help": "도움말", "legal": "법적 고지", "shop": "상점", "settings": "설정",
         "privacy": "개인정보 처리방침", "copy": "© 2026 WoollyDesk. All rights reserved.",

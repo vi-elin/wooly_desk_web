@@ -15,9 +15,9 @@ IP cookie txt English Firebase Analytics Crashlytics Umami Windows Cloudflare No
 
 COMMON = [
     # Grandstander, Nunito and Caveat have no Korean letters: the Korean pages also load Jua (round, for titles),
-    # Gowun Dodum (soft, for text) and Gaegu (handwritten notes); see site.css
+    # Gowun Dodum (soft, for text) and Gamja Flower (handwritten notes); see site.css
     ("family=Grandstander:wght@500;700;800&family=Nunito",
-     "family=Grandstander:wght@500;700;800&family=Jua&family=Gowun+Dodum&family=Gaegu:wght@700&family=Nunito"),
+     "family=Grandstander:wght@500;700;800&family=Jua&family=Gowun+Dodum&family=Gamja+Flower&family=Nunito"),
 ]
 
 PAGES = {
