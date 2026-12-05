@@ -503,6 +503,7 @@ section[id] { scroll-margin-top: 90px; }
 .holiday-yard figure:hover { transform: rotate(-2deg) scale(1.05); }
 .holiday-yard figure.hy-front { bottom: 1%; z-index: 3; }
 #holidays.night .holiday-yard figure.hy-front img.d { opacity: 1; filter: brightness(.6) saturate(.8) hue-rotate(-8deg); }
+#holidays.night .holiday-yard figure.hy-front.hy-lit img.d { opacity: 0; }
 .holiday-yard figure img { width: 100%; height: auto; transition: opacity .9s, filter .9s; }
 .holiday-yard figure img.n { position: absolute; left: 0; top: 0; opacity: 0; }
 .holiday-yard figure img[src*="christmasTree_night"] { -webkit-mask: linear-gradient(transparent, #000 8%); mask: linear-gradient(transparent, #000 8%); }
@@ -1012,11 +1013,11 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <div class="sec-head">
           <span class="eyebrow">겨울 홀리데이</span>
           <h2>농장을 꾸며 봐요</h2>
-          <p class="lede">상점에는 ‘홀리데이’ 탭이 있어요. 선물이 놓인 크리스마스트리, 전구 가랜드, 손뜨개 양말, 문에 거는 리스, 양들을 위한 포근한 스웨터, 그리고 메뉴 막대 아래에 매다는 별이 있어요. 곧 짚 세 다리로 선 우크라이나 밀 다발, 디두흐 두 가지도 나와요. 밤이면 거의 모든 장식이 반짝여요. 불을 켜 보세요.</p>
+          <p class="lede">상점에는 ‘홀리데이’ 탭이 있어요. 선물이 놓인 크리스마스트리, 전구 가랜드, 손뜨개 양말, 문에 거는 리스, 양들을 위한 포근한 스웨터, 그리고 메뉴 막대 아래에 매다는 별이 있어요. 곧 짚 세 다리로 선 우크라이나 밀 다발 디두흐 두 가지와, 막대 위에 단 우크라이나 캐럴 별 두 가지도 나와요. 밤이면 거의 모든 장식이 반짝여요. 불을 켜 보세요.</p>
         </div>
         <button class="switch" id="holidayToggle" aria-pressed="false"><span class="track"><span class="thumb"></span></span><span id="holidayLabel">불 끔</span></button>
       </div>
-      <div class="holiday-yard" id="holidayYard" role="img" aria-label="눈 덮인 마당. 크리스마스트리, 디두흐 두 개, 전구 가랜드, 양말 가랜드, 그리고 문에 리스를 건 집 세 채가 있어요">
+      <div class="holiday-yard" id="holidayYard" role="img" aria-label="눈 덮인 마당. 크리스마스트리, 디두흐 두 개, 막대 위의 캐럴 별 두 개, 전구 가랜드, 양말 가랜드, 그리고 문에 리스를 건 집 세 채가 있어요">
         <div class="hy-glow" aria-hidden="true"></div>
         <div class="hy-track">
         <figure style="left:1%; width:15%"><img class="d" src="../assets/holiday_christmasTree.png" alt=""><img class="n" src="../assets/holiday_christmasTree_night.png" alt=""></figure>
@@ -1028,6 +1029,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <figure style="left:85%; width:14%"><img class="d" src="../assets/holiday_garlandWarm.png" alt=""><img class="n" src="../assets/holiday_garlandWarm_night.png" alt=""></figure>
         <figure class="hy-front" style="left:31.5%; width:9.8%"><img class="d" src="../assets/holiday_didukhPoppy.png" alt=""></figure>
         <figure class="hy-front" style="left:87.5%; width:9.8%"><img class="d" src="../assets/holiday_didukhSunflower.png" alt=""></figure>
+        <figure class="hy-front hy-lit" style="left:13%; width:9.8%"><img class="d" src="../assets/holiday_zvizdaRed.png" alt=""><img class="n" src="../assets/holiday_zvizdaRed_night.png" alt=""></figure>
+        <figure class="hy-front hy-lit" style="left:81.5%; width:9.8%"><img class="d" src="../assets/holiday_zvizdaGold.png" alt=""><img class="n" src="../assets/holiday_zvizdaGold_night.png" alt=""></figure>
         </div>
       </div>
       <p class="caption holiday-cap"></p>

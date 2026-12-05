@@ -503,6 +503,7 @@ section[id] { scroll-margin-top: 90px; }
 .holiday-yard figure:hover { transform: rotate(-2deg) scale(1.05); }
 .holiday-yard figure.hy-front { bottom: 1%; z-index: 3; }
 #holidays.night .holiday-yard figure.hy-front img.d { opacity: 1; filter: brightness(.6) saturate(.8) hue-rotate(-8deg); }
+#holidays.night .holiday-yard figure.hy-front.hy-lit img.d { opacity: 0; }
 .holiday-yard figure img { width: 100%; height: auto; transition: opacity .9s, filter .9s; }
 .holiday-yard figure img.n { position: absolute; left: 0; top: 0; opacity: 0; }
 .holiday-yard figure img[src*="christmasTree_night"] { -webkit-mask: linear-gradient(transparent, #000 8%); mask: linear-gradient(transparent, #000 8%); }
@@ -1012,11 +1013,11 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <div class="sec-head">
           <span class="eyebrow">зимові свята</span>
           <h2>Прикрасьте ферму</h2>
-          <p class="lede">У магазині є святкова вкладка: ялинка з подарунками, гірлянди, в'язані шкарпетки, вінки на двері, теплі светри для овець і зірочки, що висять під рядком меню. Скоро: два українські дідухи, снопи пшениці на трьох солом'яних ніжках. Уночі світиться майже все. Увімкніть вогники.</p>
+          <p class="lede">У магазині є святкова вкладка: ялинка з подарунками, гірлянди, в'язані шкарпетки, вінки на двері, теплі светри для овець і зірочки, що висять під рядком меню. Скоро: два українські дідухи (снопи пшениці на трьох солом'яних ніжках) і дві колядницькі зірки на палицях. Уночі світиться майже все. Увімкніть вогники.</p>
         </div>
         <button class="switch" id="holidayToggle" aria-pressed="false"><span class="track"><span class="thumb"></span></span><span id="holidayLabel">Вогники вимкнено</span></button>
       </div>
-      <div class="holiday-yard" id="holidayYard" role="img" aria-label="Засніжене подвір'я з ялинкою, двома дідухами, гірляндами, мотузкою зі шкарпетками і трьома будиночками з вінками на дверях">
+      <div class="holiday-yard" id="holidayYard" role="img" aria-label="Засніжене подвір'я з ялинкою, двома дідухами, двома колядницькими зірками на палицях, гірляндами, мотузкою зі шкарпетками і трьома будиночками з вінками на дверях">
         <div class="hy-glow" aria-hidden="true"></div>
         <div class="hy-track">
         <figure style="left:1%; width:15%"><img class="d" src="../assets/holiday_christmasTree.png" alt=""><img class="n" src="../assets/holiday_christmasTree_night.png" alt=""></figure>
@@ -1028,6 +1029,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <figure style="left:85%; width:14%"><img class="d" src="../assets/holiday_garlandWarm.png" alt=""><img class="n" src="../assets/holiday_garlandWarm_night.png" alt=""></figure>
         <figure class="hy-front" style="left:31.5%; width:9.8%"><img class="d" src="../assets/holiday_didukhPoppy.png" alt=""></figure>
         <figure class="hy-front" style="left:87.5%; width:9.8%"><img class="d" src="../assets/holiday_didukhSunflower.png" alt=""></figure>
+        <figure class="hy-front hy-lit" style="left:13%; width:9.8%"><img class="d" src="../assets/holiday_zvizdaRed.png" alt=""><img class="n" src="../assets/holiday_zvizdaRed_night.png" alt=""></figure>
+        <figure class="hy-front hy-lit" style="left:81.5%; width:9.8%"><img class="d" src="../assets/holiday_zvizdaGold.png" alt=""><img class="n" src="../assets/holiday_zvizdaGold_night.png" alt=""></figure>
         </div>
       </div>
       <p class="caption holiday-cap"></p>
