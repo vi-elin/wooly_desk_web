@@ -213,6 +213,7 @@ PAGES = {
         ('["paintedHata", "Painted Hata", "A straw roof, a folk painting of birds and tulips over the door, and sunflowers by the wall.", 135, 55]',
          '["paintedHata", "絵付けの家", "わらぶき屋根。戸口の上に鳥とチューリップの民芸画、壁ぎわにはヒマワリ。", 135, 55]'),
         ('<span>unlocks at ${w} wool</span>', '<span>羊毛${w}で解放</span>'),
+        ('<span class="soon">soon in the app</span>', '<span class="soon">近日アプリに登場</span>'),
 
         # holidays
         ('<span class="eyebrow">winter holidays</span>', '<span class="eyebrow">冬のホリデー</span>'),

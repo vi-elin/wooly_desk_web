@@ -359,6 +359,7 @@ section[id] { scroll-margin-top: 90px; }
 .price { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; font-size: .82rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .price span { border: 2px solid var(--ink); border-radius: 999px; padding: 0 .6em; background: var(--window); }
 .price span.c { background: var(--lamp); }
+.price span.soon { background: #D9473F; color: #fff; border-color: #D9473F; }
 @media (max-width: 960px) { .village { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .village { grid-template-columns: 1fr; } }
 
@@ -369,6 +370,7 @@ section[id] { scroll-margin-top: 90px; }
 #village.night .eyebrow { color: var(--lamp); }
 #village.night .price span { background: var(--night-2); color: var(--on-night); border-color: var(--on-night); }
 #village.night .price span.c { background: var(--lamp); color: var(--ink); border-color: var(--lamp); }
+#village.night .price span.soon { background: #D9473F; color: #fff; border-color: #D9473F; }
 .village-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
 .village-head .sec-head { margin: 0; }
 .house .pics { position: relative; width: 120px; flex: none; }
@@ -1590,6 +1592,8 @@ function housePlay(pics, fx) {
   if (fx.daisies) growDaisies(pics, fx.daisies);
   if (fx.sound) window.farmSound?.[fx.sound]();
 }
+// houses that the next app update brings
+const SOON = new Set(["whiteHata", "paintedHata"]);
 for (const [k, n, d, c, w] of houses) {
   const el = document.createElement("div");
   el.className = "house";
@@ -1601,7 +1605,7 @@ for (const [k, n, d, c, w] of houses) {
     [["d", layer ? pic(layer, "summer") : day], ["n", layer ? pic(layer, "night") : night]].map(([cl, src]) => `<img class="${cl}" src="${src}" alt="" style="width:${(10000 / wd).toFixed(2)}%;left:${(-l * 100 / wd).toFixed(2)}%;top:${(-tp * 100 / ht).toFixed(2)}%"${cl === "n" ? ' loading="lazy"' : ""}>`).join("") +
     `</span>`).join("");
   el.innerHTML = `<div class="pics"${fx.clip ? ` style="--clip:${fx.clip}"` : ""}><img class="d" src="${day}" alt=""><img class="n" src="${night}" alt="" loading="lazy">${parts}</div><div><h3>${n}</h3><p>${d}</p>
-    <div class="price"><span>unlocks at ${w} wool</span></div></div>`;
+    <div class="price"><span>unlocks at ${w} wool</span>${SOON.has(k) ? '<span class="soon">soon in the app</span>' : ""}</div></div>`;
   const pics = el.querySelector(".pics");
   pics.addEventListener("click", () => housePlay(pics, fx));
   vg.appendChild(el);

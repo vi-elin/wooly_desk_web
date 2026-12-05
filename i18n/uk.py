@@ -208,6 +208,7 @@ PAGES = {
         ('["paintedHata", "Painted Hata", "A straw roof, a folk painting of birds and tulips over the door, and sunflowers by the wall.", 135, 55]',
          '["paintedHata", "Хата з розписом", "Солом\'яна стріха, народний розпис над дверима — пташки й тюльпани, а біля стіни соняшники.", 135, 55]'),
         ('<span>unlocks at ${w} wool</span>', '<span>з ${w} клубків вовни</span>'),
+        ('<span class="soon">soon in the app</span>', '<span class="soon">скоро в застосунку</span>'),
 
         # holidays
         ('<span class="eyebrow">winter holidays</span>', '<span class="eyebrow">зимові свята</span>'),
