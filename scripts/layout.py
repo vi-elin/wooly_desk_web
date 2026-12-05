@@ -142,17 +142,35 @@ SALE = True
 SALE_END = "2026-12-17"   # the first day at the full price
 
 
+# The sign's pictures: a red gift bow on the ribbon, a Santa hat for the sheep, a small gold star.
+SALE_BOW = ('<svg class="bow" viewBox="0 0 80 68" aria-hidden="true"><g stroke="#3A2F2A" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">'
+            '<path d="M36.5 47C33 52 27 56 20 59L25.5 60.5 23 65C31 61 37 55 40.5 49Z" fill="#A92F27"/>'
+            '<path d="M43.5 47C47 52 53 56 60 59L54.5 60.5 57 65C49 61 43 55 39.5 49Z" fill="#A92F27"/>'
+            '<path d="M37 41C33 33 27 22 18 18 10 15 4 21 5 29 6 38 16 45 26 47 31 48 34 48 37 48Z" fill="#D2443A"/>'
+            '<path d="M43 41C47 33 53 22 62 18 70 15 76 21 75 29 74 38 64 45 54 47 49 48 46 48 43 48Z" fill="#D2443A"/>'
+            '<path d="M33.5 42C30 36 24 28 18 26 13 25 11 29 13 33 16 38 25 42 33.5 44.5Z" fill="#8E2721" stroke-width="1.8"/>'
+            '<path d="M46.5 42C50 36 56 28 62 26 67 25 69 29 67 33 64 38 55 42 46.5 44.5Z" fill="#8E2721" stroke-width="1.8"/>'
+            '<rect x="34.5" y="39" width="11" height="12" rx="4" fill="#C93C32"/></g>'
+            '<path d="M9 23C12 20 17 20 21 22M71 23C68 20 63 20 59 22M37.5 43Q40 41.5 42.5 43" stroke="#F4A296" stroke-width="2" fill="none" stroke-linecap="round"/></svg>')
+SALE_HAT = ('<svg viewBox="0 0 40 34" aria-hidden="true"><path d="M3 28C8 14 18 3 33 6 30 12 31 18 34 24Z" fill="#D2443A" stroke="#3A2F2A" stroke-width="2.2" stroke-linejoin="round"/>'
+            '<circle cx="34" cy="6" r="4.5" fill="#fff" stroke="#3A2F2A" stroke-width="2"/><rect x="0" y="24" width="38" height="8" rx="4" fill="#fff" stroke="#3A2F2A" stroke-width="2.2"/></svg>')
+SALE_STAR = '<svg class="tw" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L6 4 10 5 6 6 5 10 4 6 0 5 4 4Z"/></svg>'
+
+
 def sale_sign(page: str, lang: str) -> str:
-    """A wooden sign that hangs under the header: the sale and the days left. Not on the players' private guide."""
+    """A night-blue sign that hangs under the header, wrapped like a gift: a red ribbon and bow, a sheep in a Santa hat
+    on top, the sale and the days left. Not on the players' private guide."""
     if not SALE or is_private(page):
         return ""
     t = T[lang]
     days = json.dumps(t["sale_days"], ensure_ascii=False).replace('"', "&quot;")
     return (f'\n<div class="sale-sign" data-sale-end="{SALE_END}">'
-            '<svg class="ropes" viewBox="0 0 180 22" aria-hidden="true"><path d="M30 0 V22 M150 0 V22" stroke="#3A2F2A" stroke-width="2.5" stroke-linecap="round"/></svg>'
+            '<svg class="ropes" viewBox="0 0 180 44" aria-hidden="true"><path d="M30 0 V44 M150 0 V44" stroke-linecap="round"/></svg>'
             f'<a class="board" href="{STORE_URL}" target="_blank" rel="noopener" data-umami-event="mac-store-open-sale">'
-            f'<img src="assets/holiday_christmasTree.webp" alt=""><span class="what">{t["sale"]} <span class="pct">−50%</span></span>'
-            f'<span class="days" data-days="{days}">{t["sale_until"]}</span></a></div>')
+            f'<span class="ribbon" aria-hidden="true"></span>{SALE_BOW}'
+            f'<span class="sheep" aria-hidden="true"><img src="assets/sheep_white_happy.webp" alt="">{SALE_HAT}</span>'
+            f'<span class="what">{t["sale"]} <span class="pct">−50%</span></span>'
+            f'<span class="days" data-days="{days}">{t["sale_until"]}</span>{SALE_STAR * 3}</a></div>')
 
 
 def pub(href: str, lang: str) -> str:
