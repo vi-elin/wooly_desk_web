@@ -243,6 +243,7 @@ section[id] { scroll-margin-top: 90px; }
 .live .bar .dots i:nth-child(2) { background: var(--lamp); }
 .live .bar .dots i:nth-child(3) { background: #9CC08A; margin-right: 8px; }
 .toggles { display: flex; gap: 6px; flex-wrap: wrap; }
+.toggles + .toggles { margin-top: 8px; }
 .chip {
   font: 700 .85rem var(--display); border: 2px solid var(--ink); background: var(--window); color: var(--ink);
   border-radius: 999px; padding: .3em .9em; cursor: pointer;
@@ -1055,7 +1056,11 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <div class="deco-controls">
           <div class="deco-card">
             <h4><img loading="lazy" decoding="async" src="../assets/star_0.webp" alt="" style="transform:scale(2.3)">つり下げスター</h4>
-            <p>ショップの「ホリデー」にあります。ゆらゆら揺れて、夜は光ります。</p>
+            <p>ショップの「ホリデー」にあります。クラシックな星と、わらと紙でできたウクライナの星。ゆらゆら揺れて、夜は光ります。</p>
+            <div class="toggles" role="group" aria-label="星の種類">
+              <button class="chip" id="starsClassic" aria-pressed="true">クラシック</button>
+              <button class="chip" id="starsUkrainian" aria-pressed="false">ウクライナ</button>
+            </div>
             <div class="toggles" role="group" aria-label="星の位置">
               <button class="chip" id="starsBehind" aria-pressed="false">ウインドウの後ろ</button>
               <button class="chip" id="starsOver" aria-pressed="true">ウインドウの前</button>
@@ -1804,6 +1809,7 @@ hToggle.addEventListener("click", () => {
     h.style.setProperty("--dur", (4.2 + (i % 3) * .6) + "s");
     h.style.setProperty("--del", (-i * 1.7) + "s");
     h.style.setProperty("--a", (3.5 + len / 60).toFixed(1) + "deg");
+    h.dataset.k = k;
     h.innerHTML = `<img class="d" src="${A("star_" + k)}" alt=""><img class="n" src="${A("star_" + k + "_night")}" alt="">`;
     // a click swings the star harder: a separate animation on top of the calm swing, so nothing jumps
     h.addEventListener("click", () => {
@@ -1892,12 +1898,23 @@ hToggle.addEventListener("click", () => {
     const h = document.createElement("span");
     h.className = "hang"; h.style.left = x + "%"; h.style.setProperty("--len", len + "px");
     h.style.animationDelay = (-i * 1.1) + "s"; h.style.animationDuration = (4.2 + (i % 3) * .6) + "s";
+    h.dataset.k = k;
     h.innerHTML = `<img class="d" src="${A("star_" + k)}" alt=""><img class="n" src="${A("star_" + k + "_night")}" alt="">`;
     stars.appendChild(h);
   });
   const sB = document.getElementById("starsBehind"), sO = document.getElementById("starsOver");
   const setOver = on => { desk.classList.toggle("over", on); sB.setAttribute("aria-pressed", !on); sO.setAttribute("aria-pressed", on); };
   sB.onclick = () => setOver(false); sO.onclick = () => setOver(true);
+  // classic or Ukrainian stars (straw, carol star, paper-cut): both rows of stars on the page change
+  const sC = document.getElementById("starsClassic"), sU = document.getElementById("starsUkrainian");
+  const setKind = ua => {
+    sC.setAttribute("aria-pressed", !ua); sU.setAttribute("aria-pressed", ua);
+    document.querySelectorAll("#starLine .hang, #decoStars .hang").forEach(h => {
+      const n = "star_" + (ua ? "ua_" : "") + h.dataset.k;
+      h.querySelector("img.d").src = A(n); h.querySelector("img.n").src = A(n + "_night");
+    });
+  };
+  sC.onclick = () => setKind(false); sU.onclick = () => setKind(true);
   const clock = document.getElementById("decoClock");
   const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
   tick(); setInterval(tick, 30000);
