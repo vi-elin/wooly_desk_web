@@ -138,7 +138,7 @@ def other(page: str, lang: str, to: str) -> str:
 
 # The winter sale: 50% off. December 16 is the last sale day; on December 17 the new price starts.
 # site.js counts the days left and removes the sign from December 17. After the sale, set SALE = False and run the scripts.
-SALE = True
+SALE = False
 SALE_END = "2026-12-17"   # the first day at the full price
 
 
