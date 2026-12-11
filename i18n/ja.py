@@ -213,13 +213,12 @@ PAGES = {
         ('["paintedHata", "Painted Hata", "A straw roof, a folk painting of birds and tulips over the door, and sunflowers by the wall.", 135, 55]',
          '["paintedHata", "絵付けの家", "わらぶき屋根。戸口の上に鳥とチューリップの民芸画、壁ぎわにはヒマワリ。", 135, 55]'),
         ('<span>unlocks at ${w} wool</span>', '<span>羊毛${w}で解放</span>'),
-        ('<span class="soon">soon in the app</span>', '<span class="soon">近日アプリに登場</span>'),
 
         # holidays
         ('<span class="eyebrow">winter holidays</span>', '<span class="eyebrow">冬のホリデー</span>'),
         ("<h2>Deck the farm</h2>", "<h2>農場を飾りつけよう</h2>"),
-        ("The shop has a Holiday tab: a Christmas tree with presents, light garlands, knitted stockings, door wreaths, cosy sweaters for your sheep and stars that hang under your menu bar. Soon: two Ukrainian didukhs, wheat sheaves on three straw legs, and two Ukrainian carol stars on poles. Almost everything glows at night. Turn the lights on.",
-         "ショップには「ホリデー」のタブがあります。プレゼントつきのクリスマスツリー、ライトのガーランド、編み靴下のガーランド、ドアのリース、羊のためのあったかセーター、そしてメニューバーの下につるす星。もうすぐ、わらの3本脚で立つウクライナの麦の束「ディドゥフ」2種類と、棒にかかげたウクライナのキャロルの星2種類が登場します。夜はほとんどの飾りが光ります。明かりをつけてみましょう。"),
+        ("The shop has a Holiday tab: a Christmas tree with presents, light garlands, knitted stockings, door wreaths, cosy sweaters for your sheep, stars that hang under your menu bar, two Ukrainian didukhs (wheat sheaves on three straw legs) and two Ukrainian carol stars on poles. Almost everything glows at night. Turn the lights on.",
+         "ショップには「ホリデー」のタブがあります。プレゼントつきのクリスマスツリー、ライトのガーランド、編み靴下のガーランド、ドアのリース、羊のためのあったかセーター、メニューバーの下につるす星。さらに、わらの3本脚で立つウクライナの麦の束「ディドゥフ」2種類と、棒にかかげたウクライナのキャロルの星2種類もあります。夜はほとんどの飾りが光ります。明かりをつけてみましょう。"),
         ('<span id="holidayLabel">Lights off</span>', '<span id="holidayLabel">ライト：オフ</span>'),
         ('on ? "Lights on" : "Lights off";', 'on ? "ライト：オン" : "ライト：オフ";'),
         ('aria-label="A snowy yard with a Christmas tree, two didukhs, two carol stars on poles, light garlands, a stocking line and three houses with wreaths on their doors"',

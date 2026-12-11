@@ -208,13 +208,12 @@ PAGES = {
         ('["paintedHata", "Painted Hata", "A straw roof, a folk painting of birds and tulips over the door, and sunflowers by the wall.", 135, 55]',
          '["paintedHata", "Хатинка з розписом", "Солом\'яна стріха, народний розпис над дверима — пташки й тюльпани, а біля стіни соняшники.", 135, 55]'),
         ('<span>unlocks at ${w} wool</span>', '<span>з ${w} клубків вовни</span>'),
-        ('<span class="soon">soon in the app</span>', '<span class="soon">скоро в застосунку</span>'),
 
         # holidays
         ('<span class="eyebrow">winter holidays</span>', '<span class="eyebrow">зимові свята</span>'),
         ("<h2>Deck the farm</h2>", "<h2>Прикрасьте ферму</h2>"),
-        ("The shop has a Holiday tab: a Christmas tree with presents, light garlands, knitted stockings, door wreaths, cosy sweaters for your sheep and stars that hang under your menu bar. Soon: two Ukrainian didukhs, wheat sheaves on three straw legs, and two Ukrainian carol stars on poles. Almost everything glows at night. Turn the lights on.",
-         "У магазині є святкова вкладка: ялинка з подарунками, гірлянди, в'язані шкарпетки, вінки на двері, теплі светри для овець і зірочки, що висять під рядком меню. Скоро: два українські дідухи (снопи пшениці на трьох солом\'яних ніжках) і дві колядницькі зірки на палицях. Уночі світиться майже все. Увімкніть вогники."),
+        ("The shop has a Holiday tab: a Christmas tree with presents, light garlands, knitted stockings, door wreaths, cosy sweaters for your sheep, stars that hang under your menu bar, two Ukrainian didukhs (wheat sheaves on three straw legs) and two Ukrainian carol stars on poles. Almost everything glows at night. Turn the lights on.",
+         "У магазині є святкова вкладка: ялинка з подарунками, гірлянди, в'язані шкарпетки, вінки на двері, теплі светри для овець, зірочки, що висять під рядком меню, два українські дідухи (снопи пшениці на трьох солом\'яних ніжках) і дві колядницькі зірки на палицях. Уночі світиться майже все. Увімкніть вогники."),
         ('<span id="holidayLabel">Lights off</span>', '<span id="holidayLabel">Вогники вимкнено</span>'),
         ('on ? "Lights on" : "Lights off";', 'on ? "Вогники ввімкнено" : "Вогники вимкнено";'),
         ('aria-label="A snowy yard with a Christmas tree, two didukhs, two carol stars on poles, light garlands, a stocking line and three houses with wreaths on their doors"',
