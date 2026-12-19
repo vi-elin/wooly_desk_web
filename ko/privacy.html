@@ -65,9 +65,9 @@
   <section class="page-hero">
     <div class="wrap">
       <div>
-        <span class="eyebrow">한 줄 요약: 농장은 내 Mac에만 있어요</span>
+        <span class="eyebrow">한 줄 요약: 농장은 내 컴퓨터에만 있어요</span>
         <h1>개인정보 처리방침</h1>
-        <p class="lede">최종 업데이트: 2026년 11월 24일</p>
+        <p class="lede">최종 업데이트: 2026년 12월 19일</p>
       </div>
       <div class="art" aria-hidden="true">
         <img src="../assets/house_logCabin_night.png" alt="" style="left:0; width:150px">
@@ -81,11 +81,11 @@
       <div class="grid-3" data-reveal style="max-width:none; margin-bottom:40px">
         <div class="mini"><h4>계정 없음</h4><p>가입하거나 로그인할 일이 없어요.</p></div>
         <div class="mini"><h4>광고 없음</h4><p>광고도, 다른 앱이나 웹사이트를 넘나드는 추적도 없어요. 익명 사용 데이터는 선택 사항이에요.</p></div>
-        <div class="mini"><h4>클라우드 없음</h4><p>농장은 내 Mac에만 저장돼요.</p></div>
+        <div class="mini"><h4>클라우드 없음</h4><p>농장은 내 컴퓨터에만 저장돼요.</p></div>
       </div>
 
       <div data-reveal>
-        <p>이 방침은 macOS용 WoollyDesk 앱(이하 "앱")과 이 웹사이트가 정보를 어떻게 다루는지 설명해요. 앱은 독립 개발자가 만들어요. 연락처: <a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a>.</p>
+        <p>이 방침은 macOS용과 Windows용 WoollyDesk 앱(이하 "앱")과 이 웹사이트가 정보를 어떻게 다루는지 설명해요. 앱은 독립 개발자가 만들어요. 연락처: <a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a>.</p>
 
         <h2>1. 앱이 내 Mac에 보관하는 정보</h2>
         <p>앱은 농장(양, 이름, 건물, 코인, 양털)과 설정을 내 Mac에 저장해요. 앱의 표준 환경설정과 다음 폴더에 저장해요:</p>
@@ -124,7 +124,20 @@
         </ul>
         <p>언제든 <b>익명 사용 데이터 공유</b>를 끄면 앱은 더 이상 보내지 않아요. Google은 자체 정책에 따라 이 데이터를 다뤄요: <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase 개인정보 보호</a>, <a href="https://policies.google.com/privacy" rel="noopener">Google 개인정보처리방침</a>.</p>
 
-        <h2>5. 앱이 하지 않는 일</h2>
+        <h2 id="windows">5. Windows 버전</h2>
+        <p>1~4번은 Mac 버전을 설명해요. Windows 버전도 똑같이 작동하지만, 다음이 달라요:</p>
+        <ul>
+          <li><b>농장이 저장되는 곳.</b> 앱은 농장, 설정, 작은 기술 로그를 PC의 <code>%LOCALAPPDATA%\SheepFarm\</code>에 저장해요. Microsoft Store 버전에서는 Windows가 이 폴더를 앱 데이터와 함께 관리하고, 앱을 제거하면 이 폴더도 지워요. 직접 로그를 보내 주지 않는 한, 이 정보는 PC 밖으로 나가지 않아요. ‘설정’ → ‘농장’의 <b>처음부터 시작…</b>으로 농장을 지울 수 있어요.</li>
+          <li><b>실제 날씨.</b> 날씨는 Apple이 아니라 MET Norway(노르웨이 기상연구소)에서 받아요. 앱은 좌표를 약 10 km 단위로 어림하고, 어림한 숫자만 보내요. 요청에는 이름, 이메일, 그 밖의 식별 정보가 전혀 담기지 않아요. 다른 인터넷 요청과 마찬가지로 MET Norway는 IP 주소를 받고, 앱 이름과 버전도 볼 수 있어요. 자세한 내용은 <a href="https://api.met.no/doc/TermsOfService" rel="noopener">MET Norway 이용 약관</a>을 확인하세요.</li>
+          <li><b>도시 검색.</b> 도시 이름을 입력하면, 앱은 앱에 들어 있는 장소 목록(GeoNames 데이터)에서 찾아요. 도시 이름은 PC 밖으로 나가지 않아요.</li>
+          <li><b>내 위치.</b> 도시 칸을 비워 두면, 앱이 Windows에 대략적인 위치를 물어요. 앱이 위치를 써도 되는지는 Windows가 정해요. 이 설정은 Windows ‘설정’ → ‘개인 정보 및 보안’ → ‘위치’에서 바꿀 수 있어요. Windows는 Microsoft 위치 서비스로 위치를 찾고, <a href="https://privacy.microsoft.com/privacystatement" rel="noopener">Microsoft 개인정보처리방침</a>이 적용돼요.</li>
+          <li><b>폴더에 농장 색 입히기.</b> Windows에서는 권한을 묻지 않아요. Windows는 폴더의 사용자 지정 아이콘을 폴더 안의 숨김 파일 두 개에 저장해요: <code>desktop.ini</code>와 작은 그림 <code>.woollydesk-….ico</code>예요. 앱은 이 두 파일만, 그리고 자체 아이콘이 없는 폴더에서만 바꿔요. 설정을 끄면 앱이 자기 아이콘을 없애요.</li>
+          <li><b>아이콘 위 낙엽.</b> 앱은 Windows에 데스크탑 아이콘의 위치만 물어요. Windows에서는 권한을 묻지 않아요.</li>
+          <li><b>익명 사용 데이터.</b> Windows 버전은 Mac 버전(4번)과 같은 익명 사용 데이터를 보내고, 같은 <b>익명 사용 데이터 공유</b> 스위치로 켜고 끌 수 있어요. 데이터는 Firebase를 거치지 않고 바로 Google Analytics로 가요. 이벤트와 함께 Google Analytics는 이 앱 사본의 무작위 ID, Windows 버전, Windows 언어, Windows 지역 설정의 국가, 그리고 다른 인터넷 요청과 마찬가지로 IP 주소를 받아요. 이름, 이메일, 양 이름, 입력한 도시, 위치, 파일과 폴더 이름은 절대 받지 않아요. Windows 버전은 오류 보고서를 보내지 않아요. Windows 자체는 Windows 설정에 따라 Microsoft에 오류 보고서를 보낼 수 있고, Microsoft는 이런 오류의 익명 합계를 저희에게 보여 줄 수 있어요. Google은 <a href="https://policies.google.com/privacy" rel="noopener">Google 개인정보처리방침</a>에 따라 이 데이터를 다뤄요.</li>
+          <li><b>Microsoft Store와 Steam.</b> Microsoft Store나 Steam에서 앱을 받으면, 계정과 결제는 스토어가 처리해요. 저희는 결제 정보를 절대 보지 않아요. 스토어는 다운로드 수 같은 익명 합계를 저희에게 보여 줄 수 있어요. 스토어에는 Microsoft나 Valve의 개인정보처리방침이 적용돼요.</li>
+        </ul>
+
+        <h2>6. 앱이 하지 않는 일</h2>
         <ul>
           <li>계정도 광고도 없고, 다른 앱이나 웹사이트에서 나를 추적하지 않아요.</li>
           <li>내 정보를 누구에게도 팔지 않아요.</li>
@@ -132,13 +145,13 @@
           <li>앱 내 구입이 없어요.</li>
         </ul>
 
-        <h2>6. 지원팀에 메일을 보낼 때</h2>
+        <h2>7. 지원팀에 메일을 보낼 때</h2>
         <p>메일을 보내면 저희는 이메일 주소와 보낸 내용을 받아요. 이 정보는 답장하고 문제를 고치는 데만 써요. 메일링 리스트에 추가하지 않아요. 언제든 요청하면 메시지를 삭제해요.</p>
 
-        <h2 id="waitlist">7. 대기자 명단 (선택 사항)</h2>
+        <h2 id="waitlist">8. 대기자 명단 (선택 사항)</h2>
         <p>웹사이트에는 대기자 명단이 두 개 있어요. 하나는 Mac용 WoollyDesk 첫 출시, 다른 하나는 Windows 버전을 위한 명단이에요. 명단에 이메일을 남기면, 페이지 언어와 누른 버튼과 함께 비공개 Notion 데이터베이스에 보관해요. 작은 Cloudflare Worker가 이 웹사이트에서 Notion으로 이메일을 전달해요. 이메일은 메시지 한 통을 보내는 데만 써요. 출시일에, 또는 Windows 버전이 나왔을 때요. 다른 곳과 공유하거나 팔지 않고, 다른 명단에도 추가하지 않아요. <a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a>으로 메일을 보내면 삭제해 드려요. 각 명단은 소식을 전한 뒤에 삭제해요. Notion과 Cloudflare는 자체 개인정보 처리방침에 따라 이 데이터를 다뤄요: <a href="https://www.notion.com/notion/privacy" rel="noopener">Notion</a>, <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>.</p>
 
-        <h2>8. 이 웹사이트</h2>
+        <h2>9. 이 웹사이트</h2>
         <ul>
           <li>웹사이트는 쿠키를 쓰지 않아요.</li>
           <li>웹사이트는 개인정보를 존중하는 분석 서비스인 <a href="https://umami.is/" rel="noopener">Umami</a>로 방문 수를 세요. 사람들이 어떤 페이지를 여는지, 어디에서 왔는지(예: 검색 엔진), 얼마나 스크롤하는지, 몇 명이 대기자 명단을 열거나 Windows 버전을 요청하는지를 세요. 쿠키를 저장하지 않고 개인정보를 모으지 않아요. 다른 웹사이트까지 따라가지 않고, 이 데이터로는 누구도 나를 알아볼 수 없어요. <a href="https://umami.is/privacy" rel="noopener">Umami 개인정보 처리방침</a>을 참고하세요.</li>
@@ -146,13 +159,13 @@
           <li>글꼴은 Google Fonts에서 가져와요. 그래서 브라우저가 글꼴을 불러오려고 Google에 연결해요. <a href="https://policies.google.com/privacy" rel="noopener">Google 개인정보처리방침</a>을 참고하세요.</li>
         </ul>
 
-        <h2>9. 어린이</h2>
+        <h2>10. 어린이</h2>
         <p>WoollyDesk는 모든 연령에 알맞아요. 앱은 어린이를 포함해 누구에게도 개인정보를 묻지 않아요. 선택 사항인 사용 데이터에는 이름이나 연락처가 없어요.</p>
 
-        <h2>10. 이용자의 권리</h2>
+        <h2>11. 이용자의 권리</h2>
         <p>앱은 이름이나 연락처를 보내지 않기 때문에, 저희는 사용 데이터를 특정한 사람과 연결할 수 없어요. 보내지 않으려면 <b>익명 사용 데이터 공유</b>를 끄세요. 보낸 메일이나 대기자 명단의 주소를 확인하거나 삭제하려면 <a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a>으로 메일을 보내 주세요.</p>
 
-        <h2>11. 변경 사항</h2>
+        <h2>12. 변경 사항</h2>
         <p>이 방침이 바뀌면 이 페이지와 맨 위의 날짜를 업데이트해요. 중요한 변경 사항은 앱의 릴리스 노트에도 적어요.</p>
       </div>
     </div>

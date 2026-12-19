@@ -65,9 +65,9 @@
   <section class="page-hero">
     <div class="wrap">
       <div>
-        <span class="eyebrow">ひとことで言うと：農場はあなたの Mac の中だけ</span>
+        <span class="eyebrow">ひとことで言うと：農場はあなたのコンピュータの中だけ</span>
         <h1>プライバシー<wbr>ポリシー</h1>
-        <p class="lede">最終更新日：2026年11月24日</p>
+        <p class="lede">最終更新日：2026年12月19日</p>
       </div>
       <div class="art" aria-hidden="true">
         <img src="../assets/house_logCabin_night.png" alt="" style="left:0; width:150px">
@@ -81,11 +81,11 @@
       <div class="grid-3" data-reveal style="max-width:none; margin-bottom:40px">
         <div class="mini"><h4>アカウントなし</h4><p>登録もログインもありません。</p></div>
         <div class="mini"><h4>広告なし</h4><p>広告も、ほかのアプリやウェブサイトをまたいだトラッキングもありません。匿名の利用データの送信は選べます。</p></div>
-        <div class="mini"><h4>クラウドなし</h4><p>農場はあなたの Mac の中だけに保存されます。</p></div>
+        <div class="mini"><h4>クラウドなし</h4><p>農場はあなたのコンピュータの中だけに保存されます。</p></div>
       </div>
 
       <div data-reveal>
-        <p>このポリシーでは、macOS 用アプリ WoollyDesk（以下「アプリ」）とこのウェブサイトが、情報をどのように扱うかを説明します。アプリは個人の開発者がつくっています。連絡先：<a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a></p>
+        <p>このポリシーでは、macOS 用と Windows 用のアプリ WoollyDesk（以下「アプリ」）とこのウェブサイトが、情報をどのように扱うかを説明します。アプリは個人の開発者がつくっています。連絡先：<a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a></p>
 
         <h2>1. アプリが Mac の中に保存する情報</h2>
         <p>アプリは、農場（羊、名前、建物、コイン、羊毛）と設定を、あなたの Mac の中に保存します。保存先は、アプリの標準の環境設定と、次のフォルダです。</p>
@@ -124,7 +124,20 @@
         </ul>
         <p>「<b>匿名の利用データを送信</b>」をいつでもオフにすれば、アプリは送信をやめます。Google は、このデータを自社のポリシーにしたがって扱います：<a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase のプライバシー</a>、<a href="https://policies.google.com/privacy" rel="noopener">Google プライバシーポリシー</a>。</p>
 
-        <h2>5. アプリがしないこと</h2>
+        <h2 id="windows">5. Windows 版</h2>
+        <p>1〜4 では Mac 版について説明しました。Windows 版も同じように動きますが、次の点がちがいます。</p>
+        <ul>
+          <li><b>農場の保存場所。</b>アプリは、農場、設定、小さな技術ログを PC の <code>%LOCALAPPDATA%\SheepFarm\</code> に保存します。Microsoft Store 版では、Windows がこのフォルダをアプリのデータといっしょに管理し、アプリをアンインストールすると削除します。あなたが自分でログを送らないかぎり、この情報が PC の外に出ることはありません。「設定」 → 「農場」の「<b>最初からやり直す…</b>」で農場を削除できます。</li>
+          <li><b>実際の天気。</b>天気は Apple ではなく MET Norway（ノルウェー気象研究所）から受け取ります。アプリは座標を約10 km に丸め、丸めた数値だけを送ります。名前、メールアドレス、そのほかの識別子をリクエストに含めることはありません。ほかのインターネット通信と同じように、MET Norway はあなたの IP アドレスを受け取り、アプリの名前とバージョンも見ることができます。くわしくは<a href="https://api.met.no/doc/TermsOfService" rel="noopener">MET Norway の利用規約</a>をご覧ください。</li>
+          <li><b>都市の検索。</b>都市名を入力すると、アプリは内蔵の地名リスト（GeoNames のデータ）から探します。都市名が PC の外に出ることはありません。</li>
+          <li><b>位置情報。</b>都市名を空にしておくと、アプリは Windows におおよその位置をたずねます。アプリが位置情報を使えるかどうかは Windows が決めます。この設定は Windows の「設定」 → 「プライバシーとセキュリティ」 → 「位置情報」で変えられます。Windows は Microsoft の位置情報サービスで位置を調べ、<a href="https://privacy.microsoft.com/privacystatement" rel="noopener">Microsoft のプライバシーに関する声明</a>が適用されます。</li>
+          <li><b>フォルダを農場カラーに。</b>Windows では許可は求められません。Windows は、フォルダ独自のアイコンをフォルダ内の2つの隠しファイルに保存します：<code>desktop.ini</code> と、小さな画像 <code>.woollydesk-….ico</code> です。アプリが変えるのはこの2つのファイルだけで、独自のアイコンがないフォルダだけです。設定をオフにすると、アプリは自分のアイコンを取りのぞきます。</li>
+          <li><b>アイコンに落ち葉。</b>アプリが Windows にたずねるのは、デスクトップのアイコンの位置だけです。Windows では許可は求められません。</li>
+          <li><b>匿名の利用データ。</b>Windows 版は Mac 版（4）と同じ匿名の利用データを送り、同じ「<b>匿名の利用データを送信</b>」スイッチでオン・オフを切り替えられます。データは Firebase を通さず、直接 Google Analytics に送られます。イベントといっしょに、Google Analytics はこのアプリのコピーごとのランダムな ID、Windows のバージョン、Windows の言語、Windows の地域設定の国、そしてほかのインターネット通信と同じようにあなたの IP アドレスを受け取ります。名前、メールアドレス、ヒツジの名前、入力した都市名、位置情報、ファイルやフォルダの名前を受け取ることはありません。Windows 版はクラッシュレポートを送りません。Windows 自体は、Windows の設定にしたがって Microsoft にクラッシュレポートを送ることがあり、Microsoft はこうしたクラッシュの匿名の合計数をわたしたちに見せることがあります。Google は、このデータを<a href="https://policies.google.com/privacy" rel="noopener">Google プライバシーポリシー</a>にしたがって扱います。</li>
+          <li><b>Microsoft Store と Steam。</b>Microsoft Store や Steam でアプリを入手した場合、アカウントと支払いはストアが扱います。わたしたちが支払い情報を見ることはありません。ストアは、ダウンロード数などの匿名の合計をわたしたちに見せることがあります。ストアについては、Microsoft または Valve のプライバシーポリシーが適用されます。</li>
+        </ul>
+
+        <h2>6. アプリがしないこと</h2>
         <ul>
           <li>アカウントも広告もなく、ほかのアプリやウェブサイトをまたいであなたをトラッキングしません。</li>
           <li>あなたの情報を誰にも販売しません。</li>
@@ -132,13 +145,13 @@
           <li>アプリ内課金はありません。</li>
         </ul>
 
-        <h2>6. サポートに連絡したとき</h2>
+        <h2>7. サポートに連絡したとき</h2>
         <p>メールをいただくと、わたしたちはあなたのメールアドレスと内容を受け取ります。これはお返事と問題の解決のためだけに使います。メーリングリストに登録することはありません。お申し出があれば、いつでもメッセージを削除します。</p>
 
-        <h2 id="waitlist">7. ウェイティングリスト（任意）</h2>
+        <h2 id="waitlist">8. ウェイティングリスト（任意）</h2>
         <p>このウェブサイトには、ふたつのウェイティングリストがあります。ひとつは WoollyDesk の Mac 版の最初のリリース用、もうひとつは Windows 版用です。どちらかにメールアドレスを登録すると、ページの言語と使ったボタンといっしょに、非公開の Notion データベースに保存します。このウェブサイトから Notion へは、小さな Cloudflare Worker が受け渡します。メールアドレスは、リリース日か Windows 版の公開時に、メールを1通送るためだけに使います。共有も販売もせず、ほかのリストにも登録しません。<a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a> にご連絡いただければ削除します。また、各リストはお知らせのあとに削除します。Notion と Cloudflare は、このデータを自社のプライバシーポリシーにしたがって扱います：<a href="https://www.notion.com/notion/privacy" rel="noopener">Notion</a>、<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>。</p>
 
-        <h2>8. このウェブサイト</h2>
+        <h2>9. このウェブサイト</h2>
         <ul>
           <li>このウェブサイトは cookie を使いません。</li>
           <li>アクセス数は、プライバシーに配慮したアクセス解析サービス <a href="https://umami.is/" rel="noopener">Umami</a> で数えています。数えるのは、どのページが開かれたか、どこから来たか（たとえば検索エンジン）、どこまでスクロールしたか、何人がウェイティングリストを開いたり Windows 版をリクエストしたりしたかです。cookie は保存せず、個人情報も集めません。ほかのウェブサイトにまたがってあなたをトラッキングすることはなく、ここから個人が特定されることもありません。<a href="https://umami.is/privacy" rel="noopener">Umami のプライバシーポリシー</a>をご覧ください。</li>
@@ -146,13 +159,13 @@
           <li>フォントは Google Fonts から読みこむため、ブラウザが Google に接続します。<a href="https://policies.google.com/privacy" rel="noopener">Google プライバシーポリシー</a>をご覧ください。</li>
         </ul>
 
-        <h2>9. お子さまについて</h2>
+        <h2>10. お子さまについて</h2>
         <p>WoollyDesk は、すべての年齢の方に適しています。アプリは、お子さまを含め、誰にも個人情報をたずねません。任意の利用データにも、名前や連絡先は含まれません。</p>
 
-        <h2>10. あなたの権利</h2>
+        <h2>11. あなたの権利</h2>
         <p>アプリは名前も連絡先も送らないため、わたしたちが利用データをあなたと結びつけることはできません。送信を止めるには、「<b>匿名の利用データを送信</b>」をオフにしてください。いただいたメールや、ウェイティングリストのメールアドレスを確認・削除したいときは、<a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a> までご連絡ください。</p>
 
-        <h2>11. 変更について</h2>
+        <h2>12. 変更について</h2>
         <p>このポリシーが変わるときは、このページと上の日付を更新します。重要な変更は、アプリのリリースノートでもお知らせします。</p>
       </div>
     </div>

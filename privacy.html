@@ -65,9 +65,9 @@
   <section class="page-hero">
     <div class="wrap">
       <div>
-        <span class="eyebrow">the short version: your farm stays on your Mac</span>
+        <span class="eyebrow">the short version: your farm stays on your computer</span>
         <h1>Privacy policy</h1>
-        <p class="lede">Last updated: 24 November 2026</p>
+        <p class="lede">Last updated: 19 December 2026</p>
       </div>
       <div class="art" aria-hidden="true">
         <img src="assets/house_logCabin_night.png" alt="" style="left:0; width:150px">
@@ -81,11 +81,11 @@
       <div class="grid-3" data-reveal style="max-width:none; margin-bottom:40px">
         <div class="mini"><h4>No account</h4><p>You never sign up or log in.</p></div>
         <div class="mini"><h4>No ads</h4><p>No ads and no tracking across apps or websites. Anonymous usage data is optional.</p></div>
-        <div class="mini"><h4>No cloud</h4><p>Your farm is saved only on your Mac.</p></div>
+        <div class="mini"><h4>No cloud</h4><p>Your farm is saved only on your computer.</p></div>
       </div>
 
       <div data-reveal>
-        <p>This policy explains what the WoollyDesk app for macOS (the "app") and this website do with information. The app is made by an independent developer. Contact: <a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a>.</p>
+        <p>This policy explains what the WoollyDesk app for macOS and Windows (the "app") and this website do with information. The app is made by an independent developer. Contact: <a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a>.</p>
 
         <h2>1. Information the app keeps on your Mac</h2>
         <p>The app saves your farm (sheep, names, buildings, coins, wool) and your settings on your Mac, in the app's standard preferences and in this folder:</p>
@@ -124,7 +124,20 @@
         </ul>
         <p>Turn off <b>Share anonymous usage data</b> at any time, and the app stops sending. Google handles this data under its own policies: <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase privacy</a> and the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
 
-        <h2>5. What the app does not do</h2>
+        <h2 id="windows">5. The Windows version</h2>
+        <p>Sections 1–4 describe the Mac version. The Windows version works the same way, with these differences:</p>
+        <ul>
+          <li><b>Where your farm is saved.</b> The app saves your farm, your settings and a small technical log on your PC, in <code>%LOCALAPPDATA%\SheepFarm\</code>. In the Microsoft Store version, Windows keeps this folder with the app's own data and deletes it when you uninstall the app. This information never leaves your PC, unless you send us the log yourself. <b>Start over…</b> in Settings → Farm deletes your farm.</li>
+          <li><b>Real weather.</b> The weather comes from MET Norway (the Norwegian Meteorological Institute), not from Apple. The app rounds the coordinates to about 10 km and sends only these rounded numbers. No name, email or other identifier goes with the request. Like any internet request, MET Norway receives your IP address, and it also sees the app name and version. See the <a href="https://api.met.no/doc/TermsOfService" rel="noopener">MET Norway terms of service</a>.</li>
+          <li><b>City search.</b> When you type a city, the app finds it in a list of places that comes with the app (from GeoNames). The city name never leaves your PC.</li>
+          <li><b>Your location.</b> If you leave the city empty, the app asks Windows for your approximate location. Windows decides if the app may use it. You can change this in Windows Settings → Privacy &amp; security → Location. Windows finds the location with the Microsoft location service, and the <a href="https://privacy.microsoft.com/privacystatement" rel="noopener">Microsoft Privacy Statement</a> applies.</li>
+          <li><b>Farm colours on folders.</b> Windows asks no permission for it. Windows keeps a custom folder icon in two hidden files inside the folder: <code>desktop.ini</code> and a small picture named <code>.woollydesk-….ico</code>. The app changes only these files, and only in folders that do not have their own icon. Turn the setting off, and the app removes its icons.</li>
+          <li><b>Autumn leaves on icons.</b> The app asks Windows only for the positions of the icons on your desktop. Windows asks no permission for it.</li>
+          <li><b>Anonymous usage data.</b> The Windows version sends the same anonymous usage data as the Mac version (section 4), and the same switch <b>Share anonymous usage data</b> turns it on or off. The data goes straight to Google Analytics, not through Firebase. With the events, Google Analytics receives a random ID for this copy of the app, the Windows version, the language of Windows, the country of your Windows region setting and, like any internet request, your IP address. It never receives your name, email, sheep names, the city you type, your location or the names of your files and folders. The Windows version sends no crash reports. Windows itself can send crash reports to Microsoft, as your Windows settings allow, and Microsoft can show us anonymous totals of these crashes. Google handles this data under the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</li>
+          <li><b>Microsoft Store and Steam.</b> If you get the app from the Microsoft Store or Steam, the store handles your account and the payment. We never see your payment details. The store can show us anonymous totals, for example the number of downloads. The privacy policy of Microsoft or Valve applies to the store.</li>
+        </ul>
+
+        <h2>6. What the app does not do</h2>
         <ul>
           <li>It has no accounts and no ads, and it does not track you across other apps or websites.</li>
           <li>It does not sell your information to anyone.</li>
@@ -132,13 +145,13 @@
           <li>It has no in-app purchases.</li>
         </ul>
 
-        <h2>6. When you write to support</h2>
+        <h2>7. When you write to support</h2>
         <p>If you email us, we receive your email address and what you write. We use it only to answer you and to fix problems. We do not add you to a mailing list. Ask us at any time and we delete your messages.</p>
 
-        <h2 id="waitlist">7. The waitlists (optional)</h2>
+        <h2 id="waitlist">8. The waitlists (optional)</h2>
         <p>The website has two waitlists: one for the first release of WoollyDesk for Mac, and one for a Windows version. If you leave your email in one of them, we keep it in a private Notion database, together with the page language and the button you used. A small Cloudflare Worker passes it from this website to Notion. We use your email only to send you one message: on release day, or when the Windows version is out. We do not share or sell it, and we do not add it to any other list. Write to <a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a> and we delete it. We also delete each list after its announcement. Notion and Cloudflare handle this data under their own privacy policies: <a href="https://www.notion.com/notion/privacy" rel="noopener">Notion</a>, <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>.</p>
 
-        <h2>8. This website</h2>
+        <h2>9. This website</h2>
         <ul>
           <li>The website uses no cookies.</li>
           <li>The website counts visits with <a href="https://umami.is/" rel="noopener">Umami</a>, a privacy-friendly analytics service. It counts which pages people open, where they come from (for example, a search engine), how far they scroll and how many people open a waitlist or ask for a Windows version. It stores no cookies and collects no personal information. It does not follow you to other websites, and nobody can identify you from it. See the <a href="https://umami.is/privacy" rel="noopener">Umami privacy policy</a>.</li>
@@ -146,13 +159,13 @@
           <li>The fonts come from Google Fonts, so your browser connects to Google to load them. See the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</li>
         </ul>
 
-        <h2>9. Children</h2>
+        <h2>10. Children</h2>
         <p>WoollyDesk is suitable for all ages. The app does not ask anyone for personal information, including children. The optional usage data has no names or contact details.</p>
 
-        <h2>10. Your rights</h2>
+        <h2>11. Your rights</h2>
         <p>The app sends no name or contact details, so we cannot link its usage data to you. To stop it, turn off <b>Share anonymous usage data</b>. For emails you sent us, or your address on a waitlist, write to <a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a> to see or delete them.</p>
 
-        <h2>11. Changes</h2>
+        <h2>12. Changes</h2>
         <p>If this policy changes, we update this page and the date at the top. Important changes are also mentioned in the app's release notes.</p>
       </div>
     </div>
