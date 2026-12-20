@@ -94,7 +94,7 @@ SECTION_ICONS = {"#watch": "cloud_0", "#flock": "sheep_cream_idle", "#seasons": 
                  "#tidy": "broom", "#village": "house_pinkCottage_summer", "#holidays": "holiday_christmasTree"}
 PAGES_NAV = ["guide.html", "questions.html", "support.html"]
 SHEET_ICONS = {"index.html": "sheep_white_happy", "guide.html": "house_barn_summer",
-               "questions.html": "sheep_lamb_happy", "support.html": "house_whiteCottage_summer"}
+               "questions.html": "sheep_lamb_happy", "support.html": "house_logCabin_summer"}
 
 LANG_NAMES = {"en": "English", "uk": "Українська", "ja": "日本語", "ko": "한국어"}
 # the footer link to a language, in that language
