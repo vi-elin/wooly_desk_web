@@ -9,6 +9,7 @@
 
 # Words that may stay in English on the Ukrainian pages.
 KEEP_ENGLISH = """
+Microsoft Store MET Norway
 WoollyDesk Mac macOS App Store Apple silicon Intel Finder Dock Sonoma WeatherKit Stage Manager GitHub Pages Google Fonts
 IP IP- cookie txt English Firebase Analytics Crashlytics Umami Windows Cloudflare Notion Worker
 """.split()
@@ -44,15 +45,15 @@ PAGES = {
     ],
     "privacy.html": [
         ("<title>WoollyDesk Privacy</title>", "<title>WoollyDesk — конфіденційність</title>"),
-        ('content="WoollyDesk privacy policy: no accounts, no ads. Your farm stays on your Mac."',
-         'content="Політика конфіденційності WoollyDesk: без облікових записів і реклами. Ваша ферма залишається на вашому Mac."'),
+        ('content="WoollyDesk privacy policy: no accounts, no ads. Your farm stays on your computer."',
+         'content="Політика конфіденційності WoollyDesk: без облікових записів і реклами. Ваша ферма залишається на вашому комп\'ютері."'),
     ],
     "index.html": [
         ("</svg>todo.txt</div>", "</svg>справи.txt</div>"),
         # head
-        ("<title>WoollyDesk — a sheep farm on your Mac desktop</title>", "<title>WoollyDesk — овеча ферма на робочому столі Mac</title>"),
-        ('content="WoollyDesk is a cozy desktop game for macOS: sheep live on your desktop behind your windows. Shear them, trade wool and build a tiny village."',
-         'content="WoollyDesk — затишна гра для macOS: вівці живуть на робочому столі за вашими вікнами. Стрижіть їх, продавайте вовну і будуйте маленьке село."'),
+        ("<title>WoollyDesk — a sheep farm on your desktop, for Mac and Windows</title>", "<title>WoollyDesk — овеча ферма на робочому столі, для Mac і Windows</title>"),
+        ('content="WoollyDesk is a cozy desktop game for Mac and Windows: sheep live on your desktop behind your windows. Shear them, trade wool and build a tiny village."',
+         'content="WoollyDesk — затишна гра для Mac і Windows: вівці живуть на робочому столі за вашими вікнами. Стрижіть їх, продавайте вовну і будуйте маленьке село."'),
 
         # hero
         ('<span class="eyebrow">a cozy desktop game</span>', '<span class="eyebrow">затишна гра для робочого столу</span>'),
@@ -61,10 +62,9 @@ PAGES = {
         ("Sheep graze, play, sleep and grow wool behind your app windows. You look after them between emails, shear them, trade the wool and build a tiny village.",
          "Вівці пасуться, граються, сплять і обростають вовною за вікнами ваших застосунків. Ви доглядаєте за ними між листами, стрижете їх, продаєте вовну і будуєте маленьке село."),
         ("<span><small>Mac App Store</small>Get for Mac</span>", "<span><small>Mac App Store</small>Завантажити для Mac</span>"),
-        ('data-done="Thanks, counted!"', 'data-done="Дякуємо, враховано!"'),
-        ("<span data-label>Ask for a version</span>", "<span data-label>Попросити версію</span>"),
-        ("<span>macOS 14 or later</span><span>Lives in the menu bar</span><span>Real weather &amp; seasons</span>",
-         "<span>macOS 14 або новіша</span><span>Живе в рядку меню</span><span>Справжня погода і пори року</span>"),
+        ("<span><small>Microsoft Store</small>Get for Windows</span>", "<span><small>Microsoft Store</small>Завантажити для Windows</span>"),
+        ("<span>macOS 14 or later</span><span>Windows 10 and 11</span><span>Real weather &amp; seasons</span>",
+         "<span>macOS 14 або новіша</span><span>Windows 10 і 11</span><span>Справжня погода і пори року</span>"),
         ('<div class="note note-a">click the cloud for night', '<div class="note note-a">клацніть хмаринку — і настане ніч'),
         ('aria-label="A Mac desktop: the farm is the wallpaper, sheep walk behind open windows"',
          'aria-label="Робочий стіл Mac: ферма на шпалерах, вівці ходять за відкритими вікнами"'),
@@ -212,8 +212,8 @@ PAGES = {
         # holidays
         ('<span class="eyebrow">winter holidays</span>', '<span class="eyebrow">зимові свята</span>'),
         ("<h2>Deck the farm</h2>", "<h2>Прикрасьте ферму</h2>"),
-        ("The shop has a Holiday tab: a Christmas tree with presents, light garlands, knitted stockings, door wreaths, cosy sweaters for your sheep, stars that hang under your menu bar, two Ukrainian didukhs (wheat sheaves on three straw legs) and two Ukrainian carol stars on poles. Almost everything glows at night. Turn the lights on.",
-         "У магазині є святкова вкладка: ялинка з подарунками, гірлянди, в'язані шкарпетки, вінки на двері, теплі светри для овець, зірочки, що висять під рядком меню, два українські дідухи (снопи пшениці на трьох солом\'яних ніжках) і дві колядницькі зірки на палицях. Уночі світиться майже все. Увімкніть вогники."),
+        ("The shop has a Holiday tab: a Christmas tree with presents, light garlands, knitted stockings, door wreaths, cosy sweaters for your sheep, stars that hang at the top of your screen, two Ukrainian didukhs (wheat sheaves on three straw legs) and two Ukrainian carol stars on poles. Almost everything glows at night. Turn the lights on.",
+         "У магазині є святкова вкладка: ялинка з подарунками, гірлянди, в'язані шкарпетки, вінки на двері, теплі светри для овець, зірочки, що висять угорі екрана, два українські дідухи (снопи пшениці на трьох солом\'яних ніжках) і дві колядницькі зірки на палицях. Уночі світиться майже все. Увімкніть вогники."),
         ('<span id="holidayLabel">Lights off</span>', '<span id="holidayLabel">Вогники вимкнено</span>'),
         ('on ? "Lights on" : "Lights off";', 'on ? "Вогники ввімкнено" : "Вогники вимкнено";'),
         ('aria-label="A snowy yard with a Christmas tree, two didukhs, two carol stars on poles, light garlands, a stocking line and three houses with wreaths on their doors"',
@@ -230,8 +230,8 @@ PAGES = {
 
         # decorate your desktop
         ("<h3>Decorate your desktop too</h3>", "<h3>Прикрасьте і робочий стіл</h3>"),
-        ("Two touches that live outside the farm: stars on threads under your menu bar, and farm-style icons for the folders on your desktop.",
-         "Дві дрібниці поза фермою: зірочки на нитках під рядком меню і фермерські значки для папок на робочому столі."),
+        ("Two touches that live outside the farm: stars on threads at the top of your screen, and farm-style icons for the folders on your desktop.",
+         "Дві дрібниці поза фермою: зірочки на нитках угорі екрана і фермерські значки для папок на робочому столі."),
         ('aria-label="A Mac desktop with hanging stars under the menu bar and farm-style folder icons"',
          'aria-label="Робочий стіл Mac із зірочками під рядком меню і фермерськими значками папок"'),
         ("<b>Finder</b><span>File</span><span>Edit</span><span>View</span>", "<b>Finder</b><span>Файл</span><span>Редагувати</span><span>Перегляд</span>"),
@@ -259,9 +259,6 @@ PAGES = {
         ('["Lavender", "#BBA9D6"], ["Hay yellow", "#F2D27A"], ["Pumpkin", "#D98A5E"], ["Barn red", "#C9645B"], ["Kraft brown", "#C9A47A"], ["Snow grey", "#D9DFE6"]]',
          '["Лаванда", "#BBA9D6"], ["Жовте сіно", "#F2D27A"], ["Гарбуз", "#D98A5E"], ["Червоний хлів", "#C9645B"], ["Крафтовий", "#C9A47A"], ["Сніжно-сірий", "#D9DFE6"]]'),
         ('[["spring", "Spring"], ["summer", "Summer"], ["autumn", "Autumn"], ["winter", "Winter"]]', '[["spring", "Весна"], ["summer", "Літо"], ["autumn", "Осінь"], ["winter", "Зима"]]'),
-        # Windows request
-        ('data-done="Thanks! Your request is counted."', 'data-done="Дякуємо! Запит враховано."'),
-        ("<span>On Windows? Ask for a version</span>", "<span>Маєте Windows? Попросіть версію</span>"),
         # a whole life
         ('<span class="eyebrow">a whole life</span>', '<span class="eyebrow">ціле життя</span>'),
         ("<h2>From a wobbly lamb to an old friend</h2>", "<h2>Від маленького ягняти до старого друга</h2>"),
@@ -278,17 +275,17 @@ PAGES = {
         ("<h3>A long, calm old age</h3>", "<h3>Довга спокійна старість</h3>"),
         ("<p>Old sheep rest more. When a very old sheep's time comes, it becomes a soft little cloud that floats up over the farm. Its name stays in your Memories.</p>",
          "<p>Старі вівці більше відпочивають. Коли приходить час дуже старої вівці, вона стає м'якою хмаринкою і злітає над фермою. Її ім'я залишається у «Спогадах».</p>"),
-        ("<p><b>Gentle by design.</b> Sheep never fall ill while your Mac is closed, and health drops only after long neglect, so a busy week is fine. In Settings you choose: lambs on or off, the size of the flock, and whether sheep can pass away at all.</p>",
-         "<p><b>Лагідна гра.</b> Поки ваш Mac закритий, вівці ніколи не хворіють, а здоров'я зменшується лише після довгої занедбаності, тож зайнятий тиждень — не біда. У налаштуваннях ви вирішуєте: чи народжуються ягнята, наскільки велика отара і чи можуть вівці взагалі піти з життя.</p>"),
+        ("<p><b>Gentle by design.</b> Sheep never fall ill while your computer is off, and health drops only after long neglect, so a busy week is fine. In Settings you choose: lambs on or off, the size of the flock, and whether sheep can pass away at all.</p>",
+         "<p><b>Лагідна гра.</b> Поки комп'ютер вимкнений, вівці ніколи не хворіють, а здоров'я зменшується лише після довгої занедбаності, тож зайнятий тиждень — не біда. У налаштуваннях ви вирішуєте: чи народжуються ягнята, наскільки велика отара і чи можуть вівці взагалі піти з життя.</p>"),
 
         # final
         ('aria-label="The farm at night with glowing windows"', 'aria-label="Ферма вночі зі світлими вікнами"'),
         ('>ready when you are</span>', '>коли будете готові</span>'),
         ("<h2>Bring the flock home</h2>", "<h2>Заберіть отару додому</h2>"),
-        ("WoollyDesk is a menu bar app for macOS. Install it, close your work windows for a second, and say hello.",
-         "WoollyDesk — застосунок у рядку меню для macOS. Установіть його, на мить закрийте робочі вікна — і привітайтеся."),
-        ("<span>macOS 14 Sonoma or later</span><span>Apple silicon and Intel</span><span>Works offline</span>",
-         "<span>macOS 14 Sonoma або новіша</span><span>Apple silicon та Intel</span><span>Працює без інтернету</span>"),
+        ("WoollyDesk is ready for Mac and Windows. Install it, close your work windows for a second, and say hello.",
+         "WoollyDesk уже є для Mac і Windows. Установіть його, на мить закрийте робочі вікна — і привітайтеся."),
+        ("<span>macOS 14 Sonoma or later</span><span>Windows 10 and 11</span><span>Works offline</span>",
+         "<span>macOS 14 Sonoma або новіша</span><span>Windows 10 і 11</span><span>Працює без інтернету</span>"),
         ('<span class="hint" id="hint">pet me!</span>', '<span class="hint" id="hint">погладь мене!</span>'),
     ],
 }

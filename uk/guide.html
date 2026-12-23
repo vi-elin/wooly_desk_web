@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&family=Balsamiq+Sans:wght@400;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap">
-<link rel="stylesheet" href="../site.css?v=40f857e3ba">
+<link rel="stylesheet" href="../site.css?v=015680f025">
 <!--BOOT-->
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
@@ -21,6 +21,7 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://woollydesk.com/zh-Hant/guide">
 <link rel="alternate" hreflang="x-default" href="https://woollydesk.com/guide">
 <script>try{var q=new URLSearchParams(location.search);if(q.has("notrack"))localStorage.setItem("umami.disabled","1");else if(q.has("track"))localStorage.removeItem("umami.disabled")}catch(e){}</script>
+<script>if(/Windows/.test(navigator.userAgent))document.documentElement.classList.add("on-win")</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c4cd17dc-7bdd-45ed-8f7d-eefc8e028185" data-domains="woollydesk.com"></script>
 <script>try{if(sessionStorage.getItem("wd-curtain")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("wd-enter")}catch(e){}</script>
 <!--/BOOT-->
@@ -51,14 +52,15 @@
       <a href="./">Головна</a><span class="sep" aria-hidden="true"></span><a href="guide" aria-current="page">Посібник</a><a href="questions">Питання</a><a href="support">Підтримка</a>
     </nav>
     <div class="lang-menu"><button class="lang-switch" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langList" title="Мова: Українська"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lang-word">Мова</span><svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lang-list" id="langList" role="menu" aria-label="Мова"><a class="lang-item" role="menuitemradio" aria-checked="false" href="../guide" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>English</a><span class="lang-item on" role="menuitemradio" aria-checked="true" lang="uk"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Українська</span><a class="lang-item" role="menuitemradio" aria-checked="false" href="../ja/guide" hreflang="ja" lang="ja"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>日本語</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="../ko/guide" hreflang="ko" lang="ko"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>한국어</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="../zh-Hant/guide" hreflang="zh-Hant" lang="zh-Hant"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>繁體中文</a></div></div>
-    <a class="btn bar-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">Завантажити для Mac</a>
+    <a class="btn bar-cta for-mac" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">Завантажити для Mac</a>
+    <a class="btn bar-cta for-win" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-header">Завантажити для Windows</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menuSheet" aria-label="Меню"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="9" cy="8" r="4.6" fill="#F6CF6A" stroke="#3A2F2A" stroke-width="1.8"/><path d="M8 20.5h15a4.3 4.3 0 0 0 .4-8.6 6 6 0 0 0-11.5 1.2A3.7 3.7 0 0 0 8 20.5Z" fill="#FBF8F1" stroke="#3A2F2A" stroke-width="1.8"/></svg></button>
     <div class="trail" aria-hidden="true"><span class="trail-sheep"><img src="../assets/sheep_white_graze0.webp" alt=""></span></div>
   </div>
   <nav class="menu-sheet" id="menuSheet" aria-label="Меню">
     <span class="sheet-label">Сторінки</span><a href="./"><img src="../assets/sheep_white_happy.webp" alt="">Головна</a><a href="guide" aria-current="page"><img src="../assets/house_barn_summer.webp" alt="">Посібник</a><a href="questions"><img src="../assets/sheep_lamb_happy.webp" alt="">Питання</a><a href="support"><img src="../assets/house_logCabin_summer.webp" alt="">Підтримка</a>
     <a class="btn sheet-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-menu">Завантажити для Mac</a>
-    <button class="win-ask sheet-win" type="button" data-win-ask data-win-src="menu" data-done="Дякуємо! Запит враховано."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>Маєте Windows? Попросіть версію</span></button>
+    <a class="btn sheet-cta win-btn" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg>Завантажити для Windows</a>
   </nav>
 </header>
 <!--/HEADER-->
@@ -108,17 +110,18 @@
         <section class="doc-sec" id="start" data-reveal>
           <h2><img src="../assets/sheep_white_happy.png" alt="">Початок</h2>
           <p>WoollyDesk — це застосунок у рядку меню для macOS 14 Sonoma або новішої. У нього немає значка в Dock і великого вікна. Ферма живе <b>на шпалерах робочого столу</b>, за всіма вікнами застосунків. Закрийте або посуньте вікно, щоб побачити овечок.</p>
+          <p>WoollyDesk для Windows працює на Windows 10 (версія 1809 або новіша) і на Windows 11. Він живе в області сповіщень на панелі завдань.</p>
           <ol>
-            <li>Відкрийте WoollyDesk. У рядку меню вгорі екрана з'явиться маленький значок хмаринки з сонцем.</li>
+            <li>Відкрийте WoollyDesk. У рядку меню вгорі екрана з'явиться маленький значок хмаринки з сонцем. У Windows маленький значок з овечкою з'явиться в області сповіщень, справа на панелі завдань.</li>
             <li>Ферма з'явиться на робочому столі разом із кількома вівцями.</li>
             <li>Клацніть вівцю, щоб познайомитися. Клацніть ще раз, щоб погладити.</li>
           </ol>
-          <div class="tip"><b>Не хвилюйтеся через насичений тиждень.</b> Поки Mac закритий або спить, нічого поганого не стається.</div>
+          <div class="tip"><b>Не хвилюйтеся через насичений тиждень.</b> Поки комп'ютер вимкнений або спить, нічого поганого не стається.</div>
         </section>
 
         <section class="doc-sec" id="menu" data-reveal>
           <h2><img src="../assets/cloud_0.png" alt="">Меню</h2>
-          <p>Клацніть значок хмаринки з сонцем у рядку меню. Меню — це головний пульт ферми. Тут можна:</p>
+          <p>Клацніть значок хмаринки з сонцем у рядку меню. У Windows клацніть правою кнопкою значок з овечкою в області сповіщень. Меню — це головний пульт ферми. Тут можна:</p>
           <ul>
             <li>відкрити <b>Ферму</b>, <b>Магазин</b> і <b>Торгівлю</b> або почати <b>Будівництво</b>;</li>
             <li>побачити свою отару і овець, яким потрібна допомога;</li>
@@ -137,7 +140,7 @@
           <h3>Клацання</h3>
           <ul>
             <li>Клацніть вівцю, будівлю або хвіртку, щоб побачити, що з ними можна зробити.</li>
-            <li>Усі інші клацання проходять до Finder, тож файли і значки працюють як завжди.</li>
+            <li>Усі інші клацання проходять до Finder (у Windows — до Провідника), тож файли і значки працюють як завжди.</li>
             <li>Хочете просто спокійні шпалери? Вимкніть <b>Вівці над іконками столу</b> у меню.</li>
           </ul>
           <div class="tip"><b>Вікна роз'їжджаються, коли ви клацаєте по фермі?</b> Так працює macOS: клацання по шпалерах показує робочий стіл. Щоб це вимкнути, відкрийте <b>Системні параметри</b> → <b>Робочий стіл і Dock</b>, знайдіть параметр про клацання по шпалерах для показу робочого столу і виберіть <b>Лише в Stage Manager</b>. Клацання по вівцях, будівлях і круглих кнопках працюють завжди. WoollyDesk теж показує цю підказку в <b>Налаштування</b> → <b>Робочий стіл</b>.</div>
@@ -154,14 +157,14 @@
             <figcaption>Вікно налаштувань. Прокрутіть його, щоб побачити всі налаштування.</figcaption>
           </figure>
           <div class="grid-2">
-            <div class="mini"><h4>Мова</h4><p>Англійська, українська чи японська, або мова вашого Mac.</p></div>
+            <div class="mini"><h4>Мова</h4><p>Англійська, українська чи японська, або мова вашого комп'ютера.</p></div>
             <div class="mini"><h4>Погода і час</h4><p>Справжня погода у вашій місцевості або погода, пора року і час доби на ваш вибір.</p></div>
             <div class="mini"><h4>Робочий стіл</h4><p>Круглі кнопки, імена овечок і бульбашки настрою, осіннє листя на значках, фермерські значки тек.</p></div>
             <div class="mini"><h4>Життя ферми</h4><p>Як швидко ростуть овечки, ягнята і розмір отари.</p></div>
             <div class="mini"><h4>Звук</h4><p>Тихий дощ, вітер і мекання, звуки інструментів і гучність. Звук спочатку вимкнений.</p></div>
             <div class="mini"><h4>Ферма</h4><p>Почніть нову ферму, коли захочете все спочатку.</p></div>
           </div>
-          <div class="tip"><b>Справжня погода — від Apple.</b> WoollyDesk бере погоду з Apple WeatherKit — сервісу, на якому працює застосунок «Погода» на вашому Mac. Щоб показати погоду там, де ви живете, застосунку потрібне ваше приблизне місцезнаходження, тож macOS один раз попросить дозвіл. Застосунок округлює місцезнаходження приблизно до 10 км і ніде його не зберігає. Не хочете ділитися місцезнаходженням? Увімкніть <b>Справжня погода в моїй місцевості</b>, введіть будь-яке місто в полі <b>Місто (необов'язково)</b> і натисніть <b>Застосувати</b>. Тоді ферма показуватиме погоду в цьому місті.</div>
+          <div class="tip"><b>Справжня погода — від Apple.</b> WoollyDesk бере погоду з Apple WeatherKit — сервісу, на якому працює застосунок «Погода» на вашому Mac. Щоб показати погоду там, де ви живете, застосунку потрібне ваше приблизне місцезнаходження, тож macOS один раз попросить дозвіл. Застосунок округлює місцезнаходження приблизно до 10 км і ніде його не зберігає. Не хочете ділитися місцезнаходженням? Увімкніть <b>Справжня погода в моїй місцевості</b>, введіть будь-яке місто в полі <b>Місто (необов'язково)</b> і натисніть <b>Застосувати</b>. Тоді ферма показуватиме погоду в цьому місті. <b>У Windows</b> погода надходить від MET Norway, норвезької метеослужби, а місце — з розташування Windows або введеного вами міста.</div>
         </section>
 
         <section class="doc-sec" id="keys" data-reveal>
@@ -189,7 +192,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="name" href="./"><img src="/brand/logo.svg" alt="" width="48" height="48"><span>Woolly<b>Desk</b></span></a>
-        <p>Затишна ферма з вівцями, яка живе на робочому столі вашого Mac, за всіма вікнами.</p>
+        <p>Затишна ферма з вівцями, яка живе на робочому столі вашого Mac або ПК з Windows, за всіма вікнами.</p>
       </div>
       <div>
         <h4>Дізнатися</h4>
@@ -208,6 +211,6 @@
   </div>
 </footer>
 <!--/FOOTER-->
-<script src="../site.js?v=0295eefcbd"></script>
+<script src="../site.js?v=c694c301ad"></script>
 </body>
 </html>

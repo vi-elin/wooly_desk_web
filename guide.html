@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap">
-<link rel="stylesheet" href="site.css?v=40f857e3ba">
+<link rel="stylesheet" href="site.css?v=015680f025">
 <!--BOOT-->
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
@@ -21,6 +21,7 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://woollydesk.com/zh-Hant/guide">
 <link rel="alternate" hreflang="x-default" href="https://woollydesk.com/guide">
 <script>try{var q=new URLSearchParams(location.search);if(q.has("notrack"))localStorage.setItem("umami.disabled","1");else if(q.has("track"))localStorage.removeItem("umami.disabled")}catch(e){}</script>
+<script>if(/Windows/.test(navigator.userAgent))document.documentElement.classList.add("on-win")</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c4cd17dc-7bdd-45ed-8f7d-eefc8e028185" data-domains="woollydesk.com"></script>
 <script>try{if(sessionStorage.getItem("wd-curtain")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("wd-enter")}catch(e){}</script>
 <!--/BOOT-->
@@ -51,14 +52,15 @@
       <a href="./">Home</a><span class="sep" aria-hidden="true"></span><a href="guide" aria-current="page">Guide</a><a href="questions">FAQ</a><a href="support">Support</a>
     </nav>
     <div class="lang-menu"><button class="lang-switch" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langList" title="Language: English"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lang-word">Language</span><svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lang-list" id="langList" role="menu" aria-label="Language"><span class="lang-item on" role="menuitemradio" aria-checked="true" lang="en"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>English</span><a class="lang-item" role="menuitemradio" aria-checked="false" href="uk/guide" hreflang="uk" lang="uk"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Українська</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="ja/guide" hreflang="ja" lang="ja"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>日本語</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="ko/guide" hreflang="ko" lang="ko"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>한국어</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="zh-Hant/guide" hreflang="zh-Hant" lang="zh-Hant"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>繁體中文</a></div></div>
-    <a class="btn bar-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">Get for Mac</a>
+    <a class="btn bar-cta for-mac" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">Get for Mac</a>
+    <a class="btn bar-cta for-win" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-header">Get for Windows</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menuSheet" aria-label="Menu"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="9" cy="8" r="4.6" fill="#F6CF6A" stroke="#3A2F2A" stroke-width="1.8"/><path d="M8 20.5h15a4.3 4.3 0 0 0 .4-8.6 6 6 0 0 0-11.5 1.2A3.7 3.7 0 0 0 8 20.5Z" fill="#FBF8F1" stroke="#3A2F2A" stroke-width="1.8"/></svg></button>
     <div class="trail" aria-hidden="true"><span class="trail-sheep"><img src="assets/sheep_white_graze0.webp" alt=""></span></div>
   </div>
   <nav class="menu-sheet" id="menuSheet" aria-label="Menu">
     <span class="sheet-label">Pages</span><a href="./"><img src="assets/sheep_white_happy.webp" alt="">Home</a><a href="guide" aria-current="page"><img src="assets/house_barn_summer.webp" alt="">Guide</a><a href="questions"><img src="assets/sheep_lamb_happy.webp" alt="">FAQ</a><a href="support"><img src="assets/house_logCabin_summer.webp" alt="">Support</a>
     <a class="btn sheet-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-menu">Get for Mac</a>
-    <button class="win-ask sheet-win" type="button" data-win-ask data-win-src="menu" data-done="Thanks! Your request is counted."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>On Windows? Ask for a version</span></button>
+    <a class="btn sheet-cta win-btn" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg>Get for Windows</a>
   </nav>
 </header>
 <!--/HEADER-->
@@ -108,17 +110,18 @@
         <section class="doc-sec" id="start" data-reveal>
           <h2><img src="assets/sheep_white_happy.png" alt="">Getting started</h2>
           <p>WoollyDesk is a menu bar app for macOS 14 Sonoma or later. It has no Dock icon and no big window. The farm lives <b>on your desktop wallpaper</b>, behind all your app windows. Close or move a window to see your sheep.</p>
+          <p>WoollyDesk for Windows runs on Windows 10 (version 1809) or later and on Windows 11. It lives in the notification area of the taskbar.</p>
           <ol>
-            <li>Open WoollyDesk. A small cloud-and-sun icon appears in the menu bar at the top of the screen.</li>
+            <li>Open WoollyDesk. A small cloud-and-sun icon appears in the menu bar at the top of the screen. On Windows, a small sheep icon appears in the notification area, at the right end of the taskbar.</li>
             <li>Your farm appears on the desktop with a few sheep.</li>
             <li>Click a sheep to meet it. Click it again to pet it.</li>
           </ol>
-          <div class="tip"><b>Do not worry about a busy week.</b> Nothing bad happens while your Mac is closed or asleep.</div>
+          <div class="tip"><b>Do not worry about a busy week.</b> Nothing bad happens while your computer is off or asleep.</div>
         </section>
 
         <section class="doc-sec" id="menu" data-reveal>
           <h2><img src="assets/cloud_0.png" alt="">The menu bar</h2>
-          <p>Click the cloud-and-sun icon in the menu bar. The menu is the main control panel of the farm. From it you can:</p>
+          <p>Click the cloud-and-sun icon in the menu bar. On Windows, right-click the sheep icon in the notification area. The menu is the main control panel of the farm. From it you can:</p>
           <ul>
             <li>open the <b>Farm</b>, the <b>Shop</b> and <b>Trade</b>, or start to <b>Build</b>;</li>
             <li>see your flock and the sheep that need attention;</li>
@@ -137,7 +140,7 @@
           <h3>Clicking things</h3>
           <ul>
             <li>Click a sheep, a building or a gate to see what it can do.</li>
-            <li>All other clicks go through to Finder, so your files and icons work as usual.</li>
+            <li>All other clicks go through to Finder (File Explorer on Windows), so your files and icons work as usual.</li>
             <li>Want a calm wallpaper only? Turn off <b>Sheep above desktop icons</b> in the menu.</li>
           </ul>
           <div class="tip"><b>Windows move aside when you click the grass?</b> This is a macOS feature: a click on the wallpaper shows the desktop. To turn it off, open <b>System Settings</b> → <b>Desktop &amp; Dock</b> and set <b>Click wallpaper to reveal desktop</b> to <b>Only in Stage Manager</b>. Clicks on sheep, buildings and the round buttons always work. WoollyDesk also shows this tip in <b>Settings</b> → <b>Desktop</b>.</div>
@@ -154,14 +157,14 @@
             <figcaption>The Settings window. Scroll inside it to see all the settings.</figcaption>
           </figure>
           <div class="grid-2">
-            <div class="mini"><h4>Language</h4><p>English, Ukrainian or Japanese, or the language of your Mac.</p></div>
+            <div class="mini"><h4>Language</h4><p>English, Ukrainian or Japanese, or the language of your computer.</p></div>
             <div class="mini"><h4>Weather and time</h4><p>Real weather for your area, or a weather, season and time of day that you choose.</p></div>
             <div class="mini"><h4>Desktop</h4><p>The round buttons, sheep names and mood bubbles, autumn leaves on your icons, farm-style folder icons.</p></div>
             <div class="mini"><h4>Farm life</h4><p>How fast the sheep grow up, lambs, and the size of the flock.</p></div>
             <div class="mini"><h4>Sound</h4><p>Soft rain, wind and bleats, tool sounds, and the volume. Sound is off by default.</p></div>
             <div class="mini"><h4>Farm</h4><p>Start a new farm when you want a fresh beginning.</p></div>
           </div>
-          <div class="tip"><b>Real weather comes from Apple.</b> WoollyDesk gets the weather from Apple WeatherKit, the service behind the Weather app on your Mac. To show the weather where you live, the app needs your approximate location, so macOS asks for your permission once. The app rounds the location to about 10 km and does not save it. Do not want to share your location? Turn on <b>Real weather for my area</b>, type any city in <b>City (optional)</b> and click <b>Apply</b>. The farm then shows the weather in that city.</div>
+          <div class="tip"><b>Real weather comes from Apple.</b> WoollyDesk gets the weather from Apple WeatherKit, the service behind the Weather app on your Mac. To show the weather where you live, the app needs your approximate location, so macOS asks for your permission once. The app rounds the location to about 10 km and does not save it. Do not want to share your location? Turn on <b>Real weather for my area</b>, type any city in <b>City (optional)</b> and click <b>Apply</b>. The farm then shows the weather in that city. <b>On Windows</b>, the weather comes from MET Norway, the Norwegian weather service, and the place comes from the Windows location or the city you type.</div>
         </section>
 
         <section class="doc-sec" id="keys" data-reveal>
@@ -174,7 +177,7 @@
         <section class="doc-sec" id="full" data-reveal>
           <h2><img src="assets/heart.png" alt="">The full guide</h2>
           <p>The full farmer's guide tells you everything about sheep care, wool, the shop, buildings, seasons and holidays. It comes with the game.</p>
-          <div class="tip"><b>Already have WoollyDesk?</b> Click the cloud-and-sun icon in the menu bar and choose <b>Farmer's guide</b>.</div>
+          <div class="tip"><b>Already have WoollyDesk?</b> Open the app's menu and choose <b>Farmer's guide</b>.</div>
           <p>Still have a question? Look at the <a href="questions">FAQ</a> or <a href="support">write to us</a>.</p>
         </section>
       </article>
@@ -189,7 +192,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="name" href="./"><img src="/brand/logo.svg" alt="" width="48" height="48"><span>Woolly<b>Desk</b></span></a>
-        <p>A cozy sheep farm that lives on your Mac desktop, behind every window.</p>
+        <p>A cozy sheep farm that lives on your Mac or Windows desktop, behind every window.</p>
       </div>
       <div>
         <h4>Learn</h4>
@@ -208,6 +211,6 @@
   </div>
 </footer>
 <!--/FOOTER-->
-<script src="site.js?v=0295eefcbd"></script>
+<script src="site.js?v=c694c301ad"></script>
 </body>
 </html>

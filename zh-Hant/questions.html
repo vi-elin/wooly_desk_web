@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&family=Huninn&family=LXGW+WenKai+TC:wght@700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap">
-<link rel="stylesheet" href="../site.css?v=40f857e3ba">
+<link rel="stylesheet" href="../site.css?v=015680f025">
 <!--BOOT-->
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
@@ -21,6 +21,7 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://woollydesk.com/zh-Hant/questions">
 <link rel="alternate" hreflang="x-default" href="https://woollydesk.com/questions">
 <script>try{var q=new URLSearchParams(location.search);if(q.has("notrack"))localStorage.setItem("umami.disabled","1");else if(q.has("track"))localStorage.removeItem("umami.disabled")}catch(e){}</script>
+<script>if(/Windows/.test(navigator.userAgent))document.documentElement.classList.add("on-win")</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c4cd17dc-7bdd-45ed-8f7d-eefc8e028185" data-domains="woollydesk.com"></script>
 <script>try{if(sessionStorage.getItem("wd-curtain")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("wd-enter")}catch(e){}</script>
 <!--/BOOT-->
@@ -51,14 +52,15 @@
       <a href="./">首頁</a><span class="sep" aria-hidden="true"></span><a href="guide">指南</a><a href="questions" aria-current="page">常見問題</a><a href="support">支援</a>
     </nav>
     <div class="lang-menu"><button class="lang-switch" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langList" title="語言: 繁體中文"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lang-word">語言</span><svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lang-list" id="langList" role="menu" aria-label="語言"><a class="lang-item" role="menuitemradio" aria-checked="false" href="../questions" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>English</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="../uk/questions" hreflang="uk" lang="uk"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Українська</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="../ja/questions" hreflang="ja" lang="ja"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>日本語</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="../ko/questions" hreflang="ko" lang="ko"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>한국어</a><span class="lang-item on" role="menuitemradio" aria-checked="true" lang="zh-Hant"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>繁體中文</span></div></div>
-    <a class="btn bar-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">下載 Mac 版</a>
+    <a class="btn bar-cta for-mac" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">下載 Mac 版</a>
+    <a class="btn bar-cta for-win" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-header">下載 Windows 版</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menuSheet" aria-label="選單"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="9" cy="8" r="4.6" fill="#F6CF6A" stroke="#3A2F2A" stroke-width="1.8"/><path d="M8 20.5h15a4.3 4.3 0 0 0 .4-8.6 6 6 0 0 0-11.5 1.2A3.7 3.7 0 0 0 8 20.5Z" fill="#FBF8F1" stroke="#3A2F2A" stroke-width="1.8"/></svg></button>
     <div class="trail" aria-hidden="true"><span class="trail-sheep"><img src="../assets/sheep_white_graze0.webp" alt=""></span></div>
   </div>
   <nav class="menu-sheet" id="menuSheet" aria-label="選單">
     <span class="sheet-label">頁面</span><a href="./"><img src="../assets/sheep_white_happy.webp" alt="">首頁</a><a href="guide"><img src="../assets/house_barn_summer.webp" alt="">指南</a><a href="questions" aria-current="page"><img src="../assets/sheep_lamb_happy.webp" alt="">常見問題</a><a href="support"><img src="../assets/house_logCabin_summer.webp" alt="">支援</a>
     <a class="btn sheet-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-menu">下載 Mac 版</a>
-    <button class="win-ask sheet-win" type="button" data-win-ask data-win-src="menu" data-done="謝謝！已收到你的意見。"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>使用 Windows？告訴我們你想要 Windows 版</span></button>
+    <a class="btn sheet-cta win-btn" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg>下載 Windows 版</a>
   </nav>
 </header>
 <!--/HEADER-->
@@ -91,20 +93,20 @@
       <div class="faq-group" data-reveal>
         <h2><img src="../assets/sheep_white_happy.png" alt="">關於 App</h2>
         <details class="qa" id="mac"><summary>哪些 Mac 可以使用 WoollyDesk？</summary><div class="a">
-          <p>只要是 macOS 14 Sonoma 或以上版本的 Mac 都可以，Apple 晶片和 Intel 機型都支援。</p></div></details>
+          <p>只要是 macOS 14 Sonoma 或以上版本的 Mac 都可以，Apple 晶片和 Intel 機型都支援。Mac 版目前還沒有中文介面，會以英文顯示。</p></div></details>
         <details class="qa" id="windows"><summary>有 Windows 版嗎？</summary><div class="a">
-          <p>目前還沒有，WoollyDesk 是為 macOS 製作的。如果你想在 Windows 上玩，請按下方按鈕。每一個意見我們都會計入，幫助我們決定接下來要做什麼。</p>
-          <p><button class="win-ask" type="button" data-win-ask data-win-src="faq" data-done="謝謝！已收到你的意見。"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>我想要 Windows 版</span></button></p></div></details>
+          <p>有。Windows 版 WoollyDesk 已在 Microsoft Store 推出，適用於 Windows 10（版本 1809）或以上版本，以及 Windows 11，電腦需配備 64 位元 Intel 或 AMD 處理器（x64）。Windows 版目前還沒有中文介面，會以英文顯示。</p>
+          <p><a class="btn win-btn" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-faq"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg>下載 Windows 版</a></p></div></details>
         <details class="qa" id="where"><summary>我打開了 App，但它在哪裡？</summary><div class="a">
-          <p>WoollyDesk 不會出現在 Dock 上，也沒有主視窗。請在螢幕上方的選單列尋找雲朵與太陽的小圖像。農場就在你的桌面上，位於 App 視窗的後方：移開或隱藏視窗就能看到。</p></div></details>
+          <p>WoollyDesk 不會出現在 Dock 上，也沒有主視窗。請在螢幕上方的選單列尋找雲朵與太陽的小圖像。在 Windows 上，請在工作列右側的通知區域尋找小小的羊圖示。如果沒看到，請按那裡的 <b>^</b> 箭頭。農場就在你的桌面上，位於 App 視窗的後方：移開或隱藏視窗就能看到。</p></div></details>
         <details class="qa" id="clicks"><summary>農場會妨礙我使用檔案和圖像嗎？</summary><div class="a">
-          <p>不會。農場位於視窗的下層。除了羊、柵門、建築和兩個圓形按鈕，點其他地方都會直接操作 Finder。如果只想把農場當成背景圖片，請在選單中關閉<b>「羊顯示在桌面圖像上方」</b>。</p></div></details>
+          <p>不會。農場位於視窗的下層。除了羊、柵門、建築和兩個圓形按鈕，點其他地方都會直接操作 Finder（在 Windows 上是檔案總管）。如果只想把農場當成背景圖片，請在選單中關閉<b>「羊顯示在桌面圖像上方」</b>。</p></div></details>
         <details class="qa" id="reveal"><summary>為什麼點農場時，我的視窗會滑到旁邊？</summary><div class="a">
           <p>這是 macOS 的功能（從 Sonoma 開始）：點背景圖片時，所有視窗都會移到旁邊，顯示桌面。農場就在背景圖片上，所以點空曠的草地或小徑也會觸發這個功能。點羊、建築和圓形按鈕則不受影響。</p>
           <p>若要關閉，請打開<b>「系統設定」</b>→<b>「桌面與Dock」</b>，把<b>「按一下背景圖片來顯示桌面」</b>設為<b>「僅在『幕前調度』」</b>。WoollyDesk 的<b>「設定」</b>→<b>「桌面」</b>裡也有這個提示，按一下按鈕就能打開正確的位置。</p>
           <p>你也可以在「終端機」中執行這個指令： <code>defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false</code></p></div></details>
         <details class="qa" id="battery"><summary>會很耗電池電力或 CPU 嗎？</summary><div class="a">
-          <p>不會。有 8 隻羊和 12 座建築時，大約使用一個 CPU 核心的 6–10%。農場暫停、Mac 睡眠或螢幕鎖定時，完全不會使用 CPU。</p></div></details>
+          <p>不會。有 8 隻羊和 12 座建築時，大約使用一個 CPU 核心的 6–10%。農場暫停、電腦睡眠或螢幕鎖定時，完全不會使用 CPU。</p></div></details>
         <details class="qa" id="monitors"><summary>可以搭配多台顯示器使用嗎？</summary><div class="a">
           <p>可以。農場會出現在主顯示器上，其他顯示器則會顯示風格相同的草地。</p></div></details>
         <details class="qa" id="offline"><summary>可以離線使用嗎？</summary><div class="a">
@@ -117,7 +119,7 @@
 
       <div class="faq-group" data-reveal>
         <h2><img src="../assets/sheep_cream_graze0.png" alt="">羊與照顧</h2>
-        <details class="qa" id="away"><summary>Mac 闔上時，我的羊會怎麼樣？</summary><div class="a">
+        <details class="qa" id="away"><summary>電腦關機時，我的羊會怎麼樣？</summary><div class="a">
           <p>不會有壞事發生。你離開的期間（最多計算 12 小時），草和羊毛會生長，羊也會長大，但飢餓和口渴最多只到 70%，健康絕不會下降，也不會有羊死去。飲水槽和乾草架也會留有一些存量。</p></div></details>
         <details class="qa" id="sick"><summary>我的羊會生病或死去嗎？</summary><div class="a">
           <p>只有當羊非常餓、非常渴或非常累超過 15 分鐘，健康才會下降，而且降得很慢。羊只會因為年老（大約 13–15 歲），或很長一段時間沒有人照顧而離世。牠會化作一朵柔軟的雲飄向天空，名字則會留在「回憶」裡。</p>
@@ -137,13 +139,13 @@
         <details class="qa" id="coins"><summary>怎麼在商店買到新東西？</summary><div class="a">
           <p>羊毛長到中長毛或蓬鬆長毛時，就能幫羊剪毛，再到<b>「交易」</b>分頁賣掉羊毛。深色羊毛更值錢，蓋一座<b>交易站</b>還能賣到更好的價錢。</p></div></details>
         <details class="qa" id="unlock"><summary>為什麼商店裡有些物品鎖住了？</summary><div class="a">
-          <p>物品會依照你累計收集的羊毛數量解鎖。<b>「農場」</b>分頁會顯示下一個目標。完整的<b>「農場指南」</b>列出了所有解鎖條件，可以從選單列上的圖像打開。</p></div></details>
+          <p>物品會依照你累計收集的羊毛數量解鎖。<b>「農場」</b>分頁會顯示下一個目標。完整的<b>「農場指南」</b>列出了所有解鎖條件，可以從 App 的選單打開。</p></div></details>
         <details class="qa" id="sell"><summary>賣掉羊毛會失去進度嗎？</summary><div class="a">
           <p>不會。解鎖看的是累計收集的羊毛，所以賣掉羊毛絕不會讓進度倒退。</p></div></details>
         <details class="qa" id="real-money"><summary>有 App 內購買嗎？</summary><div class="a">
           <p>沒有。商店裡的一切，都是在遊戲中照顧羊群賺來的。</p></div></details>
         <details class="qa" id="holidays"><summary>有節慶裝飾嗎？</summary><div class="a">
-          <p>有。商店的「節慶」分頁有聖誕樹、燈串、聖誕襪掛繩、三種門上花環、六款羊穿的針織毛衣，還有掛在選單列下方、裝飾整個桌面的星星吊飾。任何季節都能購買，夜裡還會發光。<b>「農場指南」</b>會說明使用方式。</p></div></details>
+          <p>有。商店的「節慶」分頁有聖誕樹、燈串、聖誕襪掛繩、三種門上花環、六款羊穿的針織毛衣，還有掛在螢幕頂端、裝飾整個桌面的星星吊飾。任何季節都能購買，夜裡還會發光。<b>「農場指南」</b>會說明使用方式。</p></div></details>
         <details class="qa" id="folders"><summary>桌面檔案夾也能換成農場風格嗎？</summary><div class="a">
           <p>可以。在「設定 → 桌面檔案夾」中開啟<b>「檔案夾使用農場配色」</b>。檔案夾可以隨季節換色、混合多種農場配色，或全部使用 11 種顏色中的一種。已有自訂圖像的檔案夾不會改變。</p></div></details>
         <details class="qa" id="colour"><summary>哪種顏色的羊最好？</summary><div class="a">
@@ -153,7 +155,7 @@
       <div class="faq-group" data-reveal>
         <h2><img src="../assets/decor_tree_winter.png" alt="">天氣、季節與夜晚</h2>
         <details class="qa" id="weather"><summary>真實天氣是怎麼運作的？</summary><div class="a">
-          <p>這是可自行選擇的功能。第一次打開 App 時，macOS 會詢問是否允許 App 使用你的位置。如果允許，就會開啟真實天氣；如果不允許，農場會使用季節天氣。你可以隨時在「設定」中開啟或關閉真實天氣。開啟時，App 會使用你的大略位置（約 10 公里範圍）或你輸入的城市，並從 Apple WeatherKit 取得目前的天氣。詳情請見<a href="privacy">隱私權政策</a>。</p></div></details>
+          <p>這是可自行選擇的功能。第一次打開 App 時，macOS 會詢問是否允許 App 使用你的位置。如果允許，就會開啟真實天氣；如果不允許，農場會使用季節天氣。你可以隨時在「設定」中開啟或關閉真實天氣。開啟時，App 會使用你的大略位置（約 10 公里範圍）或你輸入的城市，並從 Apple WeatherKit 取得目前的天氣。在 Windows 上，天氣資料來自挪威氣象局 MET Norway，位置則來自 Windows 的位置資訊或你輸入的城市。詳情請見<a href="privacy">隱私權政策</a>。</p></div></details>
         <details class="qa" id="night"><summary>為什麼我的農場暗暗的？</summary><div class="a">
           <p>因為你那裡現在是夜晚。農場會依照你的時鐘和真實的日落時間變化。如果比較喜歡白天，請在選單中把<b>「時段」</b>設為<b>「永遠白天」</b>。</p></div></details>
         <details class="qa" id="leaves"><summary>桌面圖像上有落葉，怎麼讓它不再出現？</summary><div class="a">
@@ -165,7 +167,7 @@
       <div class="faq-group" data-reveal>
         <h2><img src="../assets/house_woolStorage_summer.png" alt="">你的農場與資料</h2>
         <details class="qa" id="save"><summary>我的農場儲存在哪裡？</summary><div class="a">
-          <p>只儲存在你的 Mac 上，位置是 <code>~/Library/Application Support/SheepFarm/</code>。不需要帳號，也不會上傳到雲端。</p></div></details>
+          <p>只儲存在你的電腦上。在 Mac 上，位置是 <code>~/Library/Application Support/SheepFarm/</code>。在 Windows 上，Microsoft Store 版會把農場和 App 的資料存放在一起，所以解除安裝 App 時，Windows 也會刪除農場。不需要帳號，也不會上傳到雲端。</p></div></details>
         <details class="qa" id="restart"><summary>怎麼重新開始？</summary><div class="a">
           <p>在「設定 → 農場」中按<b>「重新開始…」</b>。目前的羊、名字和圍欄都會被取代，所以 App 會先請你確認。</p></div></details>
         <details class="qa" id="move"><summary>可以把農場搬到另一台 Mac 嗎？</summary><div class="a">
@@ -190,7 +192,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="name" href="./"><img src="/brand/logo.svg" alt="" width="48" height="48"><span>Woolly<b>Desk</b></span></a>
-        <p>一座溫馨的綿羊農場，就住在你的 Mac 桌面上、所有視窗的後方。</p>
+        <p>一座溫馨的綿羊農場，就住在你的 Mac 或 Windows 桌面上、所有視窗的後方。</p>
       </div>
       <div>
         <h4>認識農場</h4>
@@ -209,6 +211,6 @@
   </div>
 </footer>
 <!--/FOOTER-->
-<script src="../site.js?v=0295eefcbd"></script>
+<script src="../site.js?v=c694c301ad"></script>
 </body>
 </html>

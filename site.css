@@ -403,6 +403,7 @@ details.qa summary:hover { color: var(--barn-deep); }
 details.qa .a { padding: 0 18px 16px; color: var(--ink-soft); }
 details.qa .a p + p { margin-top: 10px; }
 details.qa .a a { color: var(--ink); text-decoration: underline wavy var(--barn) 1.5px; text-underline-offset: 4px; font-weight: 700; }
+details.qa .a a.btn { text-decoration: none; }
 .faq-search { display: flex; align-items: center; gap: 10px; background: var(--window); border: 2.5px solid var(--ink); border-radius: 16px; padding: 4px 14px; box-shadow: 4px 5px 0 var(--ink); max-width: 560px; }
 .faq-search svg { width: 22px; height: 22px; flex: none; }
 .faq-search input { flex: 1; min-width: 0; border: 0; background: transparent; font: 600 1.05rem var(--body); color: var(--ink); padding: .65em 0; outline: none; }
@@ -653,32 +654,15 @@ a.lang-item:hover, a.lang-item:focus-visible { background: var(--lamp-soft); out
 .swipe-fade.at-end { -webkit-mask-image: none; mask-image: none; }
 @media (prefers-reduced-motion: reduce) { .swipe-hint svg { animation: none; } }
 
-/* "ask for a Windows version": a light text link, counted in Umami once per browser (site.js) */
-.win-ask {
-  display: inline-flex; align-items: center; gap: 7px; margin: 0; padding: .35em .15em; cursor: pointer;
-  border: 0; background: none; color: var(--ink-soft); white-space: nowrap;
-  font: 700 .95rem var(--body); transition: color .2s;
-}
-.win-ask span { text-decoration: underline dotted 1.5px; text-underline-offset: 4px; }
-.win-ask svg { width: 15px; height: 15px; flex: none; transition: transform .3s cubic-bezier(.3,.7,.4,1.6); }
-.win-ask:hover { color: var(--ink); }
-.win-ask:hover span { text-decoration: underline wavy var(--barn) 1.5px; }
-.win-ask:hover svg { transform: rotate(-8deg) scale(1.1); }
-.win-ask:focus-visible { outline: 3px solid var(--barn); outline-offset: 3px; border-radius: 8px; }
-.win-ask.done { color: var(--sage); }
-.win-ask.done span { text-decoration: none; }
-.final .win-ask { color: var(--night-soft); }
-.final .win-ask:hover { color: var(--on-night); }
-.final .win-ask:hover span { text-decoration-color: var(--lamp); }
-.final .win-ask.done { color: var(--lamp-soft); }
-.topbar .menu-sheet .sheet-win { align-self: center; justify-content: center; max-width: 100%; margin: 2px 0; font-size: .8rem; white-space: normal; text-align: center; gap: 6px; }
-/* the grey twin of the "Get" button: ask for a Windows version */
-.btn.win-btn { background: #DEDAD2; font: inherit; font-family: var(--display); font-weight: 700; font-size: 1.08rem; text-align: left; }
+/* the Windows twin of the "Get for Mac" button: the Microsoft Store */
+.btn.win-btn { background: var(--window); }
 .btn.win-btn svg { width: 1.15em; height: 1.15em; }
-.btn.win-btn:hover { background: #E8E4DC; }
-.btn.win-btn.done { background: #D6E2C8; }
+.btn.win-btn:hover { background: #fff; }
+/* the header has room for one button: visitors on Windows (html.on-win, scripts/layout.py) get the Windows one */
+.topbar .bar-cta.for-win, html.on-win .topbar .bar-cta.for-mac { display: none; }
+@media (min-width: 521px) { html.on-win .topbar .bar-cta.for-win { display: inline-flex; } }
 
-/* the waitlist dialogs: the Mac release and "WoollyDesk for Windows" (site.js) */
+/* the waitlist dialog of the Mac release (site.js); no button opens it now */
 .win-dialog {
   width: min(470px, calc(100vw - 32px)); padding: 26px 26px 22px; color: var(--ink);
   border: 2.5px solid var(--ink); border-radius: 22px 24px 21px 25px / 24px 21px 25px 22px; background: var(--window);

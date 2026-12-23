@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap">
-<link rel="stylesheet" href="site.css?v=40f857e3ba">
+<link rel="stylesheet" href="site.css?v=015680f025">
 <!--BOOT-->
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
@@ -21,6 +21,7 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://woollydesk.com/zh-Hant/questions">
 <link rel="alternate" hreflang="x-default" href="https://woollydesk.com/questions">
 <script>try{var q=new URLSearchParams(location.search);if(q.has("notrack"))localStorage.setItem("umami.disabled","1");else if(q.has("track"))localStorage.removeItem("umami.disabled")}catch(e){}</script>
+<script>if(/Windows/.test(navigator.userAgent))document.documentElement.classList.add("on-win")</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c4cd17dc-7bdd-45ed-8f7d-eefc8e028185" data-domains="woollydesk.com"></script>
 <script>try{if(sessionStorage.getItem("wd-curtain")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("wd-enter")}catch(e){}</script>
 <!--/BOOT-->
@@ -51,14 +52,15 @@
       <a href="./">Home</a><span class="sep" aria-hidden="true"></span><a href="guide">Guide</a><a href="questions" aria-current="page">FAQ</a><a href="support">Support</a>
     </nav>
     <div class="lang-menu"><button class="lang-switch" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langList" title="Language: English"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lang-word">Language</span><svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lang-list" id="langList" role="menu" aria-label="Language"><span class="lang-item on" role="menuitemradio" aria-checked="true" lang="en"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>English</span><a class="lang-item" role="menuitemradio" aria-checked="false" href="uk/questions" hreflang="uk" lang="uk"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Українська</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="ja/questions" hreflang="ja" lang="ja"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>日本語</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="ko/questions" hreflang="ko" lang="ko"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>한국어</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="zh-Hant/questions" hreflang="zh-Hant" lang="zh-Hant"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>繁體中文</a></div></div>
-    <a class="btn bar-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">Get for Mac</a>
+    <a class="btn bar-cta for-mac" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">Get for Mac</a>
+    <a class="btn bar-cta for-win" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-header">Get for Windows</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menuSheet" aria-label="Menu"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="9" cy="8" r="4.6" fill="#F6CF6A" stroke="#3A2F2A" stroke-width="1.8"/><path d="M8 20.5h15a4.3 4.3 0 0 0 .4-8.6 6 6 0 0 0-11.5 1.2A3.7 3.7 0 0 0 8 20.5Z" fill="#FBF8F1" stroke="#3A2F2A" stroke-width="1.8"/></svg></button>
     <div class="trail" aria-hidden="true"><span class="trail-sheep"><img src="assets/sheep_white_graze0.webp" alt=""></span></div>
   </div>
   <nav class="menu-sheet" id="menuSheet" aria-label="Menu">
     <span class="sheet-label">Pages</span><a href="./"><img src="assets/sheep_white_happy.webp" alt="">Home</a><a href="guide"><img src="assets/house_barn_summer.webp" alt="">Guide</a><a href="questions" aria-current="page"><img src="assets/sheep_lamb_happy.webp" alt="">FAQ</a><a href="support"><img src="assets/house_logCabin_summer.webp" alt="">Support</a>
     <a class="btn sheet-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-menu">Get for Mac</a>
-    <button class="win-ask sheet-win" type="button" data-win-ask data-win-src="menu" data-done="Thanks! Your request is counted."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>On Windows? Ask for a version</span></button>
+    <a class="btn sheet-cta win-btn" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg>Get for Windows</a>
   </nav>
 </header>
 <!--/HEADER-->
@@ -93,18 +95,18 @@
         <details class="qa" id="mac"><summary>Which Macs can run WoollyDesk?</summary><div class="a">
           <p>Any Mac with macOS 14 Sonoma or later, with Apple silicon or Intel.</p></div></details>
         <details class="qa" id="windows"><summary>Is there a Windows version?</summary><div class="a">
-          <p>Not yet: WoollyDesk is made for macOS. If you want to play it on Windows, press the button. We count every request, and it helps us decide what to make next.</p>
-          <p><button class="win-ask" type="button" data-win-ask data-win-src="faq" data-done="Thanks! Your request is counted."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>Ask for a Windows version</span></button></p></div></details>
+          <p>Yes. WoollyDesk for Windows is in the Microsoft Store. It runs on Windows 10 (version 1809) or later and on Windows 11, on PCs with a 64-bit Intel or AMD processor (x64).</p>
+          <p><a class="btn win-btn" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-faq"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg>Get for Windows</a></p></div></details>
         <details class="qa" id="where"><summary>I opened the app. Where is it?</summary><div class="a">
-          <p>WoollyDesk has no Dock icon and no main window. Look for the small cloud-and-sun icon in the menu bar at the top of the screen. The farm itself is on your desktop, behind your app windows: move or hide your windows to see it.</p></div></details>
+          <p>WoollyDesk has no Dock icon and no main window. Look for the small cloud-and-sun icon in the menu bar at the top of the screen. On Windows, look for the small sheep icon in the notification area, at the right end of the taskbar. If you do not see it, click the <b>^</b> arrow there. The farm itself is on your desktop, behind your app windows: move or hide your windows to see it.</p></div></details>
         <details class="qa" id="clicks"><summary>Does the farm get in the way of my files and icons?</summary><div class="a">
-          <p>No. The farm sits under your windows. Clicks go through to Finder, except on sheep, gates, buildings and the two round buttons. If you want the farm to be only a wallpaper, turn off <b>Sheep above desktop icons</b> in the menu.</p></div></details>
+          <p>No. The farm sits under your windows. Clicks go through to Finder (File Explorer on Windows), except on sheep, gates, buildings and the two round buttons. If you want the farm to be only a wallpaper, turn off <b>Sheep above desktop icons</b> in the menu.</p></div></details>
         <details class="qa" id="reveal"><summary>My windows move aside when I click the farm. Why?</summary><div class="a">
           <p>This is a macOS feature (since Sonoma): a click on the wallpaper moves all windows aside and shows the desktop. The farm lives on the wallpaper, so a click on empty grass or a path starts it. Clicks on sheep, buildings and the round buttons are not affected.</p>
           <p>To turn it off, open <b>System Settings</b> → <b>Desktop &amp; Dock</b> and set <b>Click wallpaper to reveal desktop</b> to <b>Only in Stage Manager</b>. WoollyDesk shows this tip, with a button that opens the right place, in <b>Settings</b> → <b>Desktop</b>.</p>
           <p>You can also run this command in Terminal: <code>defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false</code></p></div></details>
         <details class="qa" id="battery"><summary>Does it use a lot of battery or CPU?</summary><div class="a">
-          <p>Not much. With 8 sheep and 12 buildings it uses about 6–10 % of one CPU core. It uses nothing while the farm is paused, while your Mac sleeps, or while the screen is locked.</p></div></details>
+          <p>Not much. With 8 sheep and 12 buildings it uses about 6–10 % of one CPU core. It uses nothing while the farm is paused, while your computer sleeps, or while the screen is locked.</p></div></details>
         <details class="qa" id="monitors"><summary>Does it work with several monitors?</summary><div class="a">
           <p>Yes. The living farm is on your main display. Other displays show a matching meadow.</p></div></details>
         <details class="qa" id="offline"><summary>Does it work offline?</summary><div class="a">
@@ -117,7 +119,7 @@
 
       <div class="faq-group" data-reveal>
         <h2><img src="assets/sheep_cream_graze0.png" alt="">Sheep and care</h2>
-        <details class="qa" id="away"><summary>What happens to my sheep when my Mac is closed?</summary><div class="a">
+        <details class="qa" id="away"><summary>What happens to my sheep when my computer is off?</summary><div class="a">
           <p>Nothing bad. While you are away (up to 12 hours are counted), grass and wool grow and the sheep get older, but hunger and thirst stop at 70 %, health never falls, and no sheep dies. Troughs and feeders keep some supply.</p></div></details>
         <details class="qa" id="sick"><summary>Can my sheep get sick or die?</summary><div class="a">
           <p>Health falls only when a sheep stays very hungry, thirsty or tired for more than 15 minutes, and then only slowly. A sheep can pass away only from old age (at about 13–15 sheep years) or after very long neglect. It then becomes a soft cloud that floats up, and its name stays in Memories.</p>
@@ -137,13 +139,13 @@
         <details class="qa" id="coins"><summary>How do I get new things in the shop?</summary><div class="a">
           <p>Shear sheep when their wool is medium or full, then sell the wool on the <b>Trade</b> tab. Dark wool is worth more, and a <b>Trading Post</b> gives you a better price.</p></div></details>
         <details class="qa" id="unlock"><summary>Why is an item in the shop locked?</summary><div class="a">
-          <p>Items unlock by the total wool you have ever collected. The <b>Farm</b> tab shows your next goal. The full <b>Farmer's guide</b> lists every unlock: open it from the menu bar icon.</p></div></details>
+          <p>Items unlock by the total wool you have ever collected. The <b>Farm</b> tab shows your next goal. The full <b>Farmer's guide</b> lists every unlock: open it from the app's menu.</p></div></details>
         <details class="qa" id="sell"><summary>If I sell my wool, do I lose progress?</summary><div class="a">
           <p>No. Unlocks count all the wool you ever collected, so selling never takes progress away.</p></div></details>
         <details class="qa" id="real-money"><summary>Are there in-app purchases?</summary><div class="a">
           <p>No. Everything in the shop is earned inside the game, by looking after your flock.</p></div></details>
         <details class="qa" id="holidays"><summary>Are there holiday decorations?</summary><div class="a">
-          <p>Yes. The shop has a Holiday tab with a Christmas tree, light garlands, a stocking line, three door wreaths, six knitted sweaters for your sheep and hanging stars that decorate your whole desktop under the menu bar. You can buy them in any season, and they glow at night. The <b>Farmer's guide</b> shows how to use them.</p></div></details>
+          <p>Yes. The shop has a Holiday tab with a Christmas tree, light garlands, a stocking line, three door wreaths, six knitted sweaters for your sheep and hanging stars that decorate your whole desktop from the top of the screen. You can buy them in any season, and they glow at night. The <b>Farmer's guide</b> shows how to use them.</p></div></details>
         <details class="qa" id="folders"><summary>Can my desktop folders look like the farm?</summary><div class="a">
           <p>Yes. Turn on <b>Farm colours on folders</b> in Settings → Desktop folders. The folders can change colour with the season, get mixed farm colours, or all take one of 11 colours. Folders with their own icon stay as they are.</p></div></details>
         <details class="qa" id="colour"><summary>Which sheep colour is best?</summary><div class="a">
@@ -153,7 +155,7 @@
       <div class="faq-group" data-reveal>
         <h2><img src="assets/decor_tree_winter.png" alt="">Weather, seasons and night</h2>
         <details class="qa" id="weather"><summary>How does real weather work?</summary><div class="a">
-          <p>It is optional. When you open the app for the first time, macOS asks if the app may use your location. If you allow it, real weather turns on. If not, the farm uses seasonal weather. You can turn real weather on or off at any time in Settings. When it is on, the app uses your approximate location (rounded to about 10 km) or a city you type, and gets the current weather from Apple WeatherKit. Read more in the <a href="privacy">privacy policy</a>.</p></div></details>
+          <p>It is optional. When you open the app for the first time, macOS asks if the app may use your location. If you allow it, real weather turns on. If not, the farm uses seasonal weather. You can turn real weather on or off at any time in Settings. When it is on, the app uses your approximate location (rounded to about 10 km) or a city you type, and gets the current weather from Apple WeatherKit. On Windows, the weather comes from MET Norway, the Norwegian weather service, and the place comes from the Windows location or a city you type. Read more in the <a href="privacy">privacy policy</a>.</p></div></details>
         <details class="qa" id="night"><summary>Why is my farm dark?</summary><div class="a">
           <p>It is night where you are. The farm follows your clock and real sunset. If you prefer daylight, set <b>Time of day</b> to <b>Always day</b> in the menu.</p></div></details>
         <details class="qa" id="leaves"><summary>Leaves are on my desktop icons. How do I stop that?</summary><div class="a">
@@ -165,7 +167,7 @@
       <div class="faq-group" data-reveal>
         <h2><img src="assets/house_woolStorage_summer.png" alt="">Your farm and data</h2>
         <details class="qa" id="save"><summary>Where is my farm saved?</summary><div class="a">
-          <p>On your Mac only, in <code>~/Library/Application Support/SheepFarm/</code>. There is no account and no cloud.</p></div></details>
+          <p>Only on your computer. On a Mac, it is in <code>~/Library/Application Support/SheepFarm/</code>. On Windows, the Microsoft Store version keeps it with the app's data, so Windows deletes the farm when you uninstall the app. There is no account and no cloud.</p></div></details>
         <details class="qa" id="restart"><summary>How do I start over?</summary><div class="a">
           <p>Click <b>Start over…</b> in Settings → Farm. This replaces your sheep, names and fences, so the app asks you to confirm first.</p></div></details>
         <details class="qa" id="move"><summary>Can I move my farm to another Mac?</summary><div class="a">
@@ -190,7 +192,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="name" href="./"><img src="/brand/logo.svg" alt="" width="48" height="48"><span>Woolly<b>Desk</b></span></a>
-        <p>A cozy sheep farm that lives on your Mac desktop, behind every window.</p>
+        <p>A cozy sheep farm that lives on your Mac or Windows desktop, behind every window.</p>
       </div>
       <div>
         <h4>Learn</h4>
@@ -209,6 +211,6 @@
   </div>
 </footer>
 <!--/FOOTER-->
-<script src="site.js?v=0295eefcbd"></script>
+<script src="site.js?v=c694c301ad"></script>
 </body>
 </html>

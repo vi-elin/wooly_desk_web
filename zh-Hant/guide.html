@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&family=Huninn&family=LXGW+WenKai+TC:wght@700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap">
-<link rel="stylesheet" href="../site.css?v=40f857e3ba">
+<link rel="stylesheet" href="../site.css?v=015680f025">
 <!--BOOT-->
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
@@ -21,6 +21,7 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://woollydesk.com/zh-Hant/guide">
 <link rel="alternate" hreflang="x-default" href="https://woollydesk.com/guide">
 <script>try{var q=new URLSearchParams(location.search);if(q.has("notrack"))localStorage.setItem("umami.disabled","1");else if(q.has("track"))localStorage.removeItem("umami.disabled")}catch(e){}</script>
+<script>if(/Windows/.test(navigator.userAgent))document.documentElement.classList.add("on-win")</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c4cd17dc-7bdd-45ed-8f7d-eefc8e028185" data-domains="woollydesk.com"></script>
 <script>try{if(sessionStorage.getItem("wd-curtain")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("wd-enter")}catch(e){}</script>
 <!--/BOOT-->
@@ -51,14 +52,15 @@
       <a href="./">首頁</a><span class="sep" aria-hidden="true"></span><a href="guide" aria-current="page">指南</a><a href="questions">常見問題</a><a href="support">支援</a>
     </nav>
     <div class="lang-menu"><button class="lang-switch" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langList" title="語言: 繁體中文"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lang-word">語言</span><svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lang-list" id="langList" role="menu" aria-label="語言"><a class="lang-item" role="menuitemradio" aria-checked="false" href="../guide" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>English</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="../uk/guide" hreflang="uk" lang="uk"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Українська</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="../ja/guide" hreflang="ja" lang="ja"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>日本語</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="../ko/guide" hreflang="ko" lang="ko"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>한국어</a><span class="lang-item on" role="menuitemradio" aria-checked="true" lang="zh-Hant"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>繁體中文</span></div></div>
-    <a class="btn bar-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">下載 Mac 版</a>
+    <a class="btn bar-cta for-mac" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">下載 Mac 版</a>
+    <a class="btn bar-cta for-win" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-header">下載 Windows 版</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menuSheet" aria-label="選單"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="9" cy="8" r="4.6" fill="#F6CF6A" stroke="#3A2F2A" stroke-width="1.8"/><path d="M8 20.5h15a4.3 4.3 0 0 0 .4-8.6 6 6 0 0 0-11.5 1.2A3.7 3.7 0 0 0 8 20.5Z" fill="#FBF8F1" stroke="#3A2F2A" stroke-width="1.8"/></svg></button>
     <div class="trail" aria-hidden="true"><span class="trail-sheep"><img src="../assets/sheep_white_graze0.webp" alt=""></span></div>
   </div>
   <nav class="menu-sheet" id="menuSheet" aria-label="選單">
     <span class="sheet-label">頁面</span><a href="./"><img src="../assets/sheep_white_happy.webp" alt="">首頁</a><a href="guide" aria-current="page"><img src="../assets/house_barn_summer.webp" alt="">指南</a><a href="questions"><img src="../assets/sheep_lamb_happy.webp" alt="">常見問題</a><a href="support"><img src="../assets/house_logCabin_summer.webp" alt="">支援</a>
     <a class="btn sheet-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-menu">下載 Mac 版</a>
-    <button class="win-ask sheet-win" type="button" data-win-ask data-win-src="menu" data-done="謝謝！已收到你的意見。"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>使用 Windows？告訴我們你想要 Windows 版</span></button>
+    <a class="btn sheet-cta win-btn" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg>下載 Windows 版</a>
   </nav>
 </header>
 <!--/HEADER-->
@@ -108,17 +110,18 @@
         <section class="doc-sec" id="一開始就有" data-reveal>
           <h2><img src="../assets/sheep_white_happy.png" alt="">開始遊玩</h2>
           <p>WoollyDesk 是一款選單列 App，適用於 macOS 14 Sonoma 或以上版本。它不會出現在 Dock 上，也沒有大視窗。農場就在<b>桌面的背景圖片上</b>，位於所有 App 視窗的後方。關閉或移開視窗，就能看到你的羊。</p>
+          <p>Windows 版 WoollyDesk 適用於 Windows 10（版本 1809）或以上版本，以及 Windows 11。它位於工作列的通知區域。</p>
           <ol>
-            <li>打開 WoollyDesk。螢幕上方的選單列會出現一個雲朵與太陽的小圖像。</li>
+            <li>打開 WoollyDesk。螢幕上方的選單列會出現一個雲朵與太陽的小圖像。在 Windows 上，工作列右側的通知區域會出現一個小小的羊圖示。</li>
             <li>你的農場會出現在桌面上，裡面有幾隻羊。</li>
             <li>點一下羊，認識牠。再點一下，就能摸摸牠。</li>
           </ol>
-          <div class="tip"><b>忙了一整個星期也別擔心。</b>Mac 闔上或睡眠時，不會發生任何壞事。</div>
+          <div class="tip"><b>忙了一整個星期也別擔心。</b>電腦關機或睡眠時，不會發生任何壞事。</div>
         </section>
 
         <section class="doc-sec" id="menu" data-reveal>
           <h2><img src="../assets/cloud_0.png" alt="">選單列</h2>
-          <p>按一下選單列上的雲朵與太陽圖像。選單就是農場的控制中心，你可以在這裡：</p>
+          <p>按一下選單列上的雲朵與太陽圖像。在 Windows 上，請在通知區域的羊圖示上按右鍵。選單就是農場的控制中心，你可以在這裡：</p>
           <ul>
             <li>打開<b>「農場」</b>、<b>「商店」</b>和<b>「交易」</b>，或開始<b>「建造」</b>；</li>
             <li>查看你的羊群和需要照顧的羊；</li>
@@ -137,7 +140,7 @@
           <h3>點一下會怎樣</h3>
           <ul>
             <li>點一下羊、建築或柵門，看看會發生什麼事。</li>
-            <li>點其他地方時，會直接操作 Finder，所以你的檔案和圖像都能照常使用。</li>
+            <li>點其他地方時，會直接操作 Finder（在 Windows 上是檔案總管），所以你的檔案和圖像都能照常使用。</li>
             <li>只想要一張寧靜的背景圖片嗎？在選單中關閉<b>「羊顯示在桌面圖像上方」</b>。</li>
           </ul>
           <div class="tip"><b>點草地時，視窗都滑走了嗎？</b>這是 macOS 的功能：點背景圖片就會顯示桌面。若要關閉，請打開<b>「系統設定」</b>→<b>「桌面與Dock」</b>，把<b>「按一下背景圖片來顯示桌面」</b>設為<b>「僅在『幕前調度』」</b>。不管怎麼設定，羊、建築和圓形按鈕都能正常點選。WoollyDesk 的<b>「設定」</b>→<b>「桌面」</b>裡也有這個提示。</div>
@@ -154,14 +157,14 @@
             <figcaption>設定視窗。在視窗內捲動，就能看到所有設定。</figcaption>
           </figure>
           <div class="grid-2">
-            <div class="mini"><h4>語言</h4><p>英文、烏克蘭文、日文、韓文或繁體中文，也可以使用 Mac 的系統語言。</p></div>
+            <div class="mini"><h4>語言</h4><p>英文、烏克蘭文、日文或韓文，也可以使用電腦的系統語言。Mac 版和 Windows 版目前都還沒有中文介面，會以英文顯示。</p></div>
             <div class="mini"><h4>天氣與時間</h4><p>使用所在地的真實天氣，或自己選擇天氣、季節和時段。</p></div>
             <div class="mini"><h4>桌面</h4><p>圓形按鈕、羊的名字和心情泡泡、圖像上的秋天落葉，以及農場風格的檔案夾圖像。</p></div>
             <div class="mini"><h4>農場生活</h4><p>羊長大的速度、會不會生小羊，以及羊群的數量。</p></div>
             <div class="mini"><h4>聲音</h4><p>輕柔的雨聲、風聲和羊叫聲、工具音效，以及音量。環境音預設為關閉。</p></div>
             <div class="mini"><h4>農場</h4><p>想重新來過時，可以建立新農場。</p></div>
           </div>
-          <div class="tip"><b>真實天氣來自 Apple。</b>WoollyDesk 的天氣資料來自 Apple WeatherKit，也就是 Mac 上「天氣」App 所使用的服務。為了顯示你所在地的天氣，App 需要你的大略位置，因此 macOS 會詢問一次是否允許。App 只使用約 10 公里範圍的大略位置，而且不會儲存。不想分享位置嗎？開啟<b>「使用所在地的真實天氣」</b>，在<b>「城市（選填）」</b>輸入任何城市，再按<b>「套用」</b>，農場就會顯示那個城市的天氣。</div>
+          <div class="tip"><b>真實天氣來自 Apple。</b>WoollyDesk 的天氣資料來自 Apple WeatherKit，也就是 Mac 上「天氣」App 所使用的服務。為了顯示你所在地的天氣，App 需要你的大略位置，因此 macOS 會詢問一次是否允許。App 只使用約 10 公里範圍的大略位置，而且不會儲存。不想分享位置嗎？開啟<b>「使用所在地的真實天氣」</b>，在<b>「城市（選填）」</b>輸入任何城市，再按<b>「套用」</b>，農場就會顯示那個城市的天氣。<b>在 Windows 上</b>，天氣資料來自挪威氣象局 MET Norway，位置則來自 Windows 的位置資訊或你輸入的城市。</div>
         </section>
 
         <section class="doc-sec" id="keys" data-reveal>
@@ -174,7 +177,7 @@
         <section class="doc-sec" id="蓬鬆長毛" data-reveal>
           <h2><img src="../assets/heart.png" alt="">完整指南</h2>
           <p>完整的農場指南會告訴你關於照顧羊、羊毛、商店、建築、季節和節慶的一切。購買遊戲就能閱讀。</p>
-          <div class="tip"><b>已經有 WoollyDesk 了嗎？</b>按一下選單列上的雲朵與太陽圖像，再選<b>「農場指南」</b>。</div>
+          <div class="tip"><b>已經有 WoollyDesk 了嗎？</b>打開 App 的選單，再選<b>「農場指南」</b>。</div>
           <p>還有問題嗎？可以看看<a href="questions">常見問題</a>，或<a href="support">寫信給我們</a>。</p>
         </section>
       </article>
@@ -189,7 +192,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="name" href="./"><img src="/brand/logo.svg" alt="" width="48" height="48"><span>Woolly<b>Desk</b></span></a>
-        <p>一座溫馨的綿羊農場，就住在你的 Mac 桌面上、所有視窗的後方。</p>
+        <p>一座溫馨的綿羊農場，就住在你的 Mac 或 Windows 桌面上、所有視窗的後方。</p>
       </div>
       <div>
         <h4>認識農場</h4>
@@ -208,6 +211,6 @@
   </div>
 </footer>
 <!--/FOOTER-->
-<script src="../site.js?v=0295eefcbd"></script>
+<script src="../site.js?v=c694c301ad"></script>
 </body>
 </html>

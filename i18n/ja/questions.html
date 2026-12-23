@@ -1,4 +1,4 @@
-<!-- en-sha256: 9287c05cf6b889b1b56bc7d893dc4d823a6cdd921307b7eb77989427b856dcca -->
+<!-- en-sha256: 86d2dbed2a38f19fbf6a84bf390fb49f190e54e3db6b7aa9bda9b40d36e25070 -->
 
 
 <main>
@@ -31,18 +31,18 @@
         <details class="qa" id="mac"><summary>どの Mac で使えますか？</summary><div class="a">
           <p>macOS 14 Sonoma 以降の Mac なら、Apple silicon でも Intel でも使えます。</p></div></details>
         <details class="qa" id="windows"><summary>Windows 版はありますか？</summary><div class="a">
-          <p>まだありません。WoollyDesk は macOS 向けにつくられています。Windows で遊びたい方は、ボタンを押してください。リクエストはすべて数えていて、次に何をつくるかを決める参考にしています。</p>
-          <p><button class="win-ask" type="button" data-win-ask data-win-src="faq" data-done="ありがとうございます！ リクエストを受け付けました。"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>Windows 版をリクエスト</span></button></p></div></details>
+          <p>はい。Windows 版の WoollyDesk は Microsoft Store にあります。Windows 10（バージョン 1809 以降）と Windows 11 で、64ビットの Intel または AMD プロセッサ（x64）を搭載した PC で動きます。</p>
+          <p><a class="btn win-btn" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-faq"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg>Windows 版を入手</a></p></div></details>
         <details class="qa" id="where"><summary>アプリを開きました。どこにありますか？</summary><div class="a">
-          <p>WoollyDesk には Dock のアイコンもメインウインドウもありません。画面上部のメニューバーで、雲と太陽の小さなアイコンを探してください。農場そのものはデスクトップの上、アプリのウインドウの後ろにあります。ウインドウを動かすか隠すと見えます。</p></div></details>
+          <p>WoollyDesk には Dock のアイコンもメインウインドウもありません。画面上部のメニューバーで、雲と太陽の小さなアイコンを探してください。Windows では、タスクバーの右はし、通知領域にある小さな羊のアイコンを探してください。見つからないときは、そこにある <b>^</b> の矢印をクリックします。農場そのものはデスクトップの上、アプリのウインドウの後ろにあります。ウインドウを動かすか隠すと見えます。</p></div></details>
         <details class="qa" id="clicks"><summary>農場がファイルやアイコンのじゃまになりませんか？</summary><div class="a">
-          <p>なりません。農場はウインドウの後ろにあります。羊、ゲート、建物、ふたつの丸ボタン以外のクリックは、そのまま Finder に届きます。農場を壁紙としてだけ使いたいときは、メニューの「<b>羊をデスクトップアイコンの上に表示</b>」をオフにします。</p></div></details>
+          <p>なりません。農場はウインドウの後ろにあります。羊、ゲート、建物、ふたつの丸ボタン以外のクリックは、そのまま Finder（Windows ではエクスプローラー）に届きます。農場を壁紙としてだけ使いたいときは、メニューの「<b>羊をデスクトップアイコンの上に表示</b>」をオフにします。</p></div></details>
         <details class="qa" id="reveal"><summary>農場をクリックするとウインドウがよけてしまいます。なぜですか？</summary><div class="a">
           <p>これは macOS の機能です（Sonoma から）。壁紙をクリックすると、すべてのウインドウがよけてデスクトップが表示されます。農場は壁紙の上にあるので、何もない草や小道をクリックするとこの機能が動きます。羊、建物、丸ボタンのクリックには影響しません。</p>
           <p>オフにするには、「<b>システム設定</b>」 → 「<b>デスクトップとDock</b>」を開き、「<b>壁紙をクリックしてデスクトップを表示</b>」を「<b>ステージマネージャ使用時のみ</b>」にします。WoollyDesk の「<b>設定</b>」 → 「<b>デスクトップ</b>」にも、この案内と、その場所を開くボタンがあります。</p>
           <p>「ターミナル」で次のコマンドを実行することもできます：<code>defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false</code></p></div></details>
         <details class="qa" id="battery"><summary>バッテリーや CPU をたくさん使いますか？</summary><div class="a">
-          <p>それほど使いません。羊8匹と建物12軒で、CPU コア1つの約6〜10%です。農場の一時停止中、Mac のスリープ中、画面のロック中は何も使いません。</p></div></details>
+          <p>それほど使いません。羊8匹と建物12軒で、CPU コア1つの約6〜10%です。農場の一時停止中、パソコンのスリープ中、画面のロック中は何も使いません。</p></div></details>
         <details class="qa" id="monitors"><summary>複数のディスプレイで使えますか？</summary><div class="a">
           <p>はい。動く農場はメインディスプレイにあります。ほかのディスプレイには、おそろいの牧草地が表示されます。</p></div></details>
         <details class="qa" id="offline"><summary>オフラインでも動きますか？</summary><div class="a">
@@ -55,7 +55,7 @@
 
       <div class="faq-group" data-reveal>
         <h2><img src="assets/sheep_cream_graze0.png" alt="">羊とお世話</h2>
-        <details class="qa" id="away"><summary>Mac を閉じているあいだ、羊はどうなりますか？</summary><div class="a">
+        <details class="qa" id="away"><summary>パソコンの電源を切っているあいだ、羊はどうなりますか？</summary><div class="a">
           <p>悪いことは何も起きません。留守のあいだ（最大12時間まで数えます）、草と毛は伸び、羊は年をとりますが、空腹とのどのかわきは70%で止まり、健康は下がらず、羊が亡くなることもありません。水飲み桶と餌箱にも少し残ります。</p></div></details>
         <details class="qa" id="sick"><summary>羊は病気になったり、亡くなったりしますか？</summary><div class="a">
           <p>健康が下がるのは、羊がとてもおなかをすかせたり、のどがかわいたり、疲れたりした状態が15分より長く続いたときだけで、それもゆっくりです。羊が亡くなるのは、老衰（羊の年齢で13〜15歳ごろ）か、とても長くお世話をしなかったときだけです。そのときは、ふんわりした雲になって空へのぼり、名前は「思い出」に残ります。</p>
@@ -75,13 +75,13 @@
         <details class="qa" id="coins"><summary>ショップの新しいアイテムはどうやって手に入れますか？</summary><div class="a">
           <p>毛がほどほど、またはふさふさに伸びたら毛を刈り、「<b>取引</b>」で羊毛を売ります。濃色の羊毛は高く売れ、「<b>交易所</b>」があるとさらに高く売れます。</p></div></details>
         <details class="qa" id="unlock"><summary>ショップのアイテムにカギがかかっているのはなぜですか？</summary><div class="a">
-          <p>アイテムは、これまでに集めた羊毛の合計で解放されます。次の目標は「<b>農場</b>」で見られます。くわしい「<b>農場ガイド</b>」には、解放されるものがすべてのっています。メニューバーのアイコンから開いてください。</p></div></details>
+          <p>アイテムは、これまでに集めた羊毛の合計で解放されます。次の目標は「<b>農場</b>」で見られます。くわしい「<b>農場ガイド</b>」には、解放されるものがすべてのっています。アプリのメニューから開いてください。</p></div></details>
         <details class="qa" id="sell"><summary>羊毛を売ると、進み具合がもどってしまいますか？</summary><div class="a">
           <p>いいえ。解放はこれまでに集めた羊毛をすべて数えるので、売っても進み具合は減りません。</p></div></details>
         <details class="qa" id="real-money"><summary>アプリ内課金はありますか？</summary><div class="a">
           <p>ありません。ショップのものはすべて、羊たちのお世話をしてゲームの中で手に入れます。</p></div></details>
         <details class="qa" id="holidays"><summary>ホリデーの飾りはありますか？</summary><div class="a">
-          <p>はい。ショップの「ホリデー」には、クリスマスツリー、ライトのガーランド、靴下のガーランド、3種類のドアのリース、羊のための6色のセーター、そしてメニューバーの下でデスクトップ全体を飾るつり下げスターがあります。どの季節でも買えて、夜は光ります。使いかたは「<b>農場ガイド</b>」にあります。</p></div></details>
+          <p>はい。ショップの「ホリデー」には、クリスマスツリー、ライトのガーランド、靴下のガーランド、3種類のドアのリース、羊のための6色のセーター、そして画面の上からデスクトップ全体を飾るつり下げスターがあります。どの季節でも買えて、夜は光ります。使いかたは「<b>農場ガイド</b>」にあります。</p></div></details>
         <details class="qa" id="folders"><summary>デスクトップのフォルダを農場風にできますか？</summary><div class="a">
           <p>はい。「設定」 → 「デスクトップのフォルダ」で「<b>フォルダを農場カラーに</b>」をオンにします。フォルダの色は季節に合わせて変えたり、農場カラーのミックスにしたり、11色から1色を選んでそろえたりできます。独自のアイコンがあるフォルダは変わりません。</p></div></details>
         <details class="qa" id="colour"><summary>どの色の羊がいちばんいいですか？</summary><div class="a">
@@ -91,7 +91,7 @@
       <div class="faq-group" data-reveal>
         <h2><img src="assets/decor_tree_winter.png" alt="">天気、季節、夜</h2>
         <details class="qa" id="weather"><summary>実際の天気はどのようなしくみですか？</summary><div class="a">
-          <p>実際の天気はオプションです。アプリをはじめて開くと、macOS が位置情報を使ってよいかたずねます。許可すると、実際の天気がオンになります。許可しないときは、季節に合わせた天気になります。実際の天気は「設定」でいつでもオン・オフできます。オンのときは、おおよその位置（約10 km に丸めます）か、入力した都市を使い、Apple WeatherKit から今の天気を受け取ります。くわしくは<a href="privacy">プライバシーポリシー</a>をご覧ください。</p></div></details>
+          <p>実際の天気はオプションです。アプリをはじめて開くと、macOS が位置情報を使ってよいかたずねます。許可すると、実際の天気がオンになります。許可しないときは、季節に合わせた天気になります。実際の天気は「設定」でいつでもオン・オフできます。オンのときは、おおよその位置（約10 km に丸めます）か、入力した都市を使い、Apple WeatherKit から今の天気を受け取ります。Windows では、ノルウェーの気象機関 MET Norway から天気を受け取り、場所には Windows の位置情報か、入力した都市を使います。くわしくは<a href="privacy">プライバシーポリシー</a>をご覧ください。</p></div></details>
         <details class="qa" id="night"><summary>農場が暗いのはなぜですか？</summary><div class="a">
           <p>あなたのところが夜だからです。農場はあなたの時計と実際の日の入りに合わせています。昼のほうがよければ、メニューで「<b>時間帯</b>」を「<b>いつも昼</b>」にします。</p></div></details>
         <details class="qa" id="leaves"><summary>デスクトップのアイコンに落ち葉がのっています。止めるには？</summary><div class="a">
@@ -103,7 +103,7 @@
       <div class="faq-group" data-reveal>
         <h2><img src="assets/house_woolStorage_summer.png" alt="">農場とデータ</h2>
         <details class="qa" id="save"><summary>農場はどこに保存されますか？</summary><div class="a">
-          <p>あなたの Mac の中だけ、<code>~/Library/Application Support/SheepFarm/</code> に保存されます。アカウントもクラウドもありません。</p></div></details>
+          <p>あなたのパソコンの中だけに保存されます。Mac では <code>~/Library/Application Support/SheepFarm/</code> にあります。Windows の Microsoft Store 版では、アプリのデータといっしょに保存されるので、アプリをアンインストールすると農場も削除されます。アカウントもクラウドもありません。</p></div></details>
         <details class="qa" id="restart"><summary>最初からやり直すには？</summary><div class="a">
           <p>「設定」 → 「農場」で「<b>最初からやり直す…</b>」をクリックします。羊、名前、柵が新しいものに置きかわるので、アプリは先に確認をします。</p></div></details>
         <details class="qa" id="move"><summary>農場を別の Mac に移せますか？</summary><div class="a">

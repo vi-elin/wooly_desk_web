@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WoollyDesk Privacy</title>
-<meta name="description" content="WoollyDesk privacy policy: no accounts, no ads. Your farm stays on your Mac.">
+<meta name="description" content="WoollyDesk privacy policy: no accounts, no ads. Your farm stays on your computer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap">
-<link rel="stylesheet" href="site.css?v=40f857e3ba">
+<link rel="stylesheet" href="site.css?v=015680f025">
 <!--BOOT-->
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
@@ -21,6 +21,7 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://woollydesk.com/zh-Hant/privacy">
 <link rel="alternate" hreflang="x-default" href="https://woollydesk.com/privacy">
 <script>try{var q=new URLSearchParams(location.search);if(q.has("notrack"))localStorage.setItem("umami.disabled","1");else if(q.has("track"))localStorage.removeItem("umami.disabled")}catch(e){}</script>
+<script>if(/Windows/.test(navigator.userAgent))document.documentElement.classList.add("on-win")</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c4cd17dc-7bdd-45ed-8f7d-eefc8e028185" data-domains="woollydesk.com"></script>
 <script>try{if(sessionStorage.getItem("wd-curtain")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("wd-enter")}catch(e){}</script>
 <!--/BOOT-->
@@ -34,7 +35,7 @@
 <meta property="og:locale:alternate" content="zh_TW">
 <meta property="og:url" content="https://woollydesk.com/privacy">
 <meta property="og:title" content="WoollyDesk Privacy">
-<meta property="og:description" content="WoollyDesk privacy policy: no accounts, no ads. Your farm stays on your Mac.">
+<meta property="og:description" content="WoollyDesk privacy policy: no accounts, no ads. Your farm stays on your computer.">
 <meta property="og:image" content="https://woollydesk.com/assets/farm_day.jpg">
 <meta property="og:image:width" content="2800">
 <meta property="og:image:height" content="1280">
@@ -51,14 +52,15 @@
       <a href="./">Home</a><span class="sep" aria-hidden="true"></span><a href="guide">Guide</a><a href="questions">FAQ</a><a href="support">Support</a>
     </nav>
     <div class="lang-menu"><button class="lang-switch" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langList" title="Language: English"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lang-word">Language</span><svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lang-list" id="langList" role="menu" aria-label="Language"><span class="lang-item on" role="menuitemradio" aria-checked="true" lang="en"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>English</span><a class="lang-item" role="menuitemradio" aria-checked="false" href="uk/privacy" hreflang="uk" lang="uk"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Українська</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="ja/privacy" hreflang="ja" lang="ja"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>日本語</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="ko/privacy" hreflang="ko" lang="ko"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>한국어</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="zh-Hant/privacy" hreflang="zh-Hant" lang="zh-Hant"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>繁體中文</a></div></div>
-    <a class="btn bar-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">Get for Mac</a>
+    <a class="btn bar-cta for-mac" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">Get for Mac</a>
+    <a class="btn bar-cta for-win" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-header">Get for Windows</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menuSheet" aria-label="Menu"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="9" cy="8" r="4.6" fill="#F6CF6A" stroke="#3A2F2A" stroke-width="1.8"/><path d="M8 20.5h15a4.3 4.3 0 0 0 .4-8.6 6 6 0 0 0-11.5 1.2A3.7 3.7 0 0 0 8 20.5Z" fill="#FBF8F1" stroke="#3A2F2A" stroke-width="1.8"/></svg></button>
     <div class="trail" aria-hidden="true"><span class="trail-sheep"><img src="assets/sheep_white_graze0.webp" alt=""></span></div>
   </div>
   <nav class="menu-sheet" id="menuSheet" aria-label="Menu">
     <span class="sheet-label">Pages</span><a href="./"><img src="assets/sheep_white_happy.webp" alt="">Home</a><a href="guide"><img src="assets/house_barn_summer.webp" alt="">Guide</a><a href="questions"><img src="assets/sheep_lamb_happy.webp" alt="">FAQ</a><a href="support"><img src="assets/house_logCabin_summer.webp" alt="">Support</a>
     <a class="btn sheet-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-menu">Get for Mac</a>
-    <button class="win-ask sheet-win" type="button" data-win-ask data-win-src="menu" data-done="Thanks! Your request is counted."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>On Windows? Ask for a version</span></button>
+    <a class="btn sheet-cta win-btn" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg>Get for Windows</a>
   </nav>
 </header>
 <!--/HEADER-->
@@ -69,7 +71,7 @@
       <div>
         <span class="eyebrow">the short version: your farm stays on your computer</span>
         <h1>Privacy policy</h1>
-        <p class="lede">Last updated: 19 December 2026</p>
+        <p class="lede">Last updated: 23 December 2026</p>
       </div>
       <div class="art" aria-hidden="true">
         <img src="assets/house_logCabin_summer.png" alt="" style="left:0; width:150px">
@@ -150,13 +152,13 @@
         <h2>7. When you write to support</h2>
         <p>If you email us, we receive your email address and what you write. We use it only to answer you and to fix problems. We do not add you to a mailing list. Ask us at any time and we delete your messages.</p>
 
-        <h2 id="waitlist">8. The waitlists (optional)</h2>
-        <p>The website has two waitlists: one for the first release of WoollyDesk for Mac, and one for a Windows version. If you leave your email in one of them, we keep it in a private Notion database, together with the page language and the button you used. A small Cloudflare Worker passes it from this website to Notion. We use your email only to send you one message: on release day, or when the Windows version is out. We do not share or sell it, and we do not add it to any other list. Write to <a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a> and we delete it. We also delete each list after its announcement. Notion and Cloudflare handle this data under their own privacy policies: <a href="https://www.notion.com/notion/privacy" rel="noopener">Notion</a>, <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>.</p>
+        <h2 id="waitlist">8. The waitlists (closed)</h2>
+        <p>The website had two waitlists: one for the first release of WoollyDesk for Mac, and one for the Windows version. Both versions are out, so the lists are closed and the website does not ask for your email any more. If you left your email in one of them, we keep it in a private Notion database, together with the page language and the button you used. A small Cloudflare Worker passed it from this website to Notion. We use your email only to send you one message: on release day, or when the Windows version is out. We do not share or sell it, and we do not add it to any other list. Write to <a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a> and we delete it. We also delete each list after its announcement. Notion and Cloudflare handle this data under their own privacy policies: <a href="https://www.notion.com/notion/privacy" rel="noopener">Notion</a>, <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>.</p>
 
         <h2>9. This website</h2>
         <ul>
           <li>The website uses no cookies.</li>
-          <li>The website counts visits with <a href="https://umami.is/" rel="noopener">Umami</a>, a privacy-friendly analytics service. It counts which pages people open, where they come from (for example, a search engine), how far they scroll and how many people open a waitlist or ask for a Windows version. It stores no cookies and collects no personal information. It does not follow you to other websites, and nobody can identify you from it. See the <a href="https://umami.is/privacy" rel="noopener">Umami privacy policy</a>.</li>
+          <li>The website counts visits with <a href="https://umami.is/" rel="noopener">Umami</a>, a privacy-friendly analytics service. It counts which pages people open, where they come from (for example, a search engine), how far they scroll and how many people open our pages in the Mac App Store and the Microsoft Store. It stores no cookies and collects no personal information. It does not follow you to other websites, and nobody can identify you from it. See the <a href="https://umami.is/privacy" rel="noopener">Umami privacy policy</a>.</li>
           <li>It is hosted on GitHub Pages. GitHub may log technical data such as your IP address for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>.</li>
           <li>The fonts come from Google Fonts, so your browser connects to Google to load them. See the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</li>
         </ul>
@@ -181,7 +183,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="name" href="./"><img src="/brand/logo.svg" alt="" width="48" height="48"><span>Woolly<b>Desk</b></span></a>
-        <p>A cozy sheep farm that lives on your Mac desktop, behind every window.</p>
+        <p>A cozy sheep farm that lives on your Mac or Windows desktop, behind every window.</p>
       </div>
       <div>
         <h4>Learn</h4>
@@ -200,6 +202,6 @@
   </div>
 </footer>
 <!--/FOOTER-->
-<script src="site.js?v=0295eefcbd"></script>
+<script src="site.js?v=c694c301ad"></script>
 </body>
 </html>

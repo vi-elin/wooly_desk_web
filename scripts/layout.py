@@ -12,6 +12,7 @@ import hashlib, json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://woollydesk.com"
 STORE_URL = "https://apps.apple.com/us/app/woollydesk/id6835623511"
+WIN_STORE_URL = "https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare"
 PAGES = ["index.html", "guide.html", "questions.html", "support.html", "privacy.html"]
 
 # The full farmer's guide is for players only. Its source lives in the private game repo (landing/guide/),
@@ -45,8 +46,8 @@ T = {
                      "#village": "Build", "#holidays": "Holidays"},
         "pages": {"index.html": "Home", "guide.html": "Guide", "questions.html": "FAQ", "support.html": "Support"},
         "get": "Get for Mac", "on_page": "On this page", "pages_label": "Pages", "menu": "Menu", "main": "Main",
-        "home_label": "WoollyDesk home", "switch": "УКР", "switch_label": "Українською", "lang": "Language", "win": "On Windows? Ask for a version", "win_done": "Thanks! Your request is counted.",
-        "about": "A cozy sheep farm that lives on your Mac desktop, behind every window.",
+        "home_label": "WoollyDesk home", "switch": "УКР", "switch_label": "Українською", "lang": "Language", "get_win": "Get for Windows",
+        "about": "A cozy sheep farm that lives on your Mac or Windows desktop, behind every window.",
         "learn": "Learn", "help": "Help", "legal": "Legal", "shop": "The shop", "settings": "Settings",
         "privacy": "Privacy policy", "copy": "© 2026 WoollyDesk. All rights reserved.",
         "sale": "Winter sale", "sale_until": "through Dec 16",
@@ -57,8 +58,8 @@ T = {
                      "#village": "Будівлі", "#holidays": "Свята"},
         "pages": {"index.html": "Головна", "guide.html": "Посібник", "questions.html": "Питання", "support.html": "Підтримка"},
         "get": "Завантажити для Mac", "on_page": "На цій сторінці", "pages_label": "Сторінки", "menu": "Меню", "main": "Головне меню",
-        "home_label": "WoollyDesk, головна", "switch": "EN", "switch_label": "English", "lang": "Мова", "win": "Маєте Windows? Попросіть версію", "win_done": "Дякуємо! Запит враховано.",
-        "about": "Затишна ферма з вівцями, яка живе на робочому столі вашого Mac, за всіма вікнами.",
+        "home_label": "WoollyDesk, головна", "switch": "EN", "switch_label": "English", "lang": "Мова", "get_win": "Завантажити для Windows",
+        "about": "Затишна ферма з вівцями, яка живе на робочому столі вашого Mac або ПК з Windows, за всіма вікнами.",
         "learn": "Дізнатися", "help": "Допомога", "legal": "Правове", "shop": "Магазин", "settings": "Налаштування",
         "privacy": "Політика конфіденційності", "copy": "© 2026 WoollyDesk. Усі права захищено.",
         "sale": "Зимова знижка", "sale_until": "до 16 грудня включно",
@@ -69,8 +70,8 @@ T = {
                      "#village": "建物", "#holidays": "ホリデー"},
         "pages": {"index.html": "ホーム", "guide.html": "ガイド", "questions.html": "よくある質問", "support.html": "サポート"},
         "get": "Mac 版を入手", "on_page": "このページ", "pages_label": "ページ", "menu": "メニュー", "main": "メインメニュー",
-        "home_label": "WoollyDesk ホーム", "switch": "JA", "switch_label": "日本語", "lang": "言語", "win": "Windows 版をリクエスト", "win_done": "ありがとうございます！ リクエストを受け付けました。",
-        "about": "Mac のデスクトップ、すべてのウインドウの後ろで暮らす、のんびりした羊の農場。",
+        "home_label": "WoollyDesk ホーム", "switch": "JA", "switch_label": "日本語", "lang": "言語", "get_win": "Windows 版を入手",
+        "about": "Mac と Windows のデスクトップ、すべてのウインドウの後ろで暮らす、のんびりした羊の農場。",
         "learn": "使いかた", "help": "ヘルプ", "legal": "法的情報", "shop": "ショップ", "settings": "設定",
         "privacy": "プライバシーポリシー", "copy": "© 2026 WoollyDesk. 無断転載・複製を禁じます。",
         "sale": "冬のセール", "sale_until": "12月16日まで",
@@ -81,8 +82,8 @@ T = {
                      "#village": "건물", "#holidays": "홀리데이"},
         "pages": {"index.html": "홈", "guide.html": "가이드", "questions.html": "자주 묻는 질문", "support.html": "문의하기"},
         "get": "Mac용 받기", "on_page": "이 페이지에서", "pages_label": "페이지", "menu": "메뉴", "main": "주 메뉴",
-        "home_label": "WoollyDesk 홈", "switch": "KO", "switch_label": "한국어", "lang": "언어", "win": "Windows를 쓰시나요? 버전 요청하기", "win_done": "고마워요! 요청을 받았어요.",
-        "about": "Mac 데스크탑, 모든 윈도우 뒤에서 살아가는 포근한 양 농장.",
+        "home_label": "WoollyDesk 홈", "switch": "KO", "switch_label": "한국어", "lang": "언어", "get_win": "Windows용 받기",
+        "about": "Mac과 Windows 데스크탑, 모든 윈도우 뒤에서 살아가는 포근한 양 농장.",
         "learn": "알아보기", "help": "도움말", "legal": "법적 고지", "shop": "상점", "settings": "설정",
         "privacy": "개인정보 처리방침", "copy": "© 2026 WoollyDesk. 모든 권리 보유.",
         "sale": "겨울 세일", "sale_until": "12월 16일까지",
@@ -94,8 +95,8 @@ T = {
                      "#village": "建造", "#holidays": "節慶"},
         "pages": {"index.html": "首頁", "guide.html": "指南", "questions.html": "常見問題", "support.html": "支援"},
         "get": "下載 Mac 版", "on_page": "本頁內容", "pages_label": "頁面", "menu": "選單", "main": "主選單",
-        "home_label": "WoollyDesk 首頁", "switch": "繁中", "switch_label": "繁體中文", "lang": "語言", "win": "使用 Windows？告訴我們你想要 Windows 版", "win_done": "謝謝！已收到你的意見。",
-        "about": "一座溫馨的綿羊農場，就住在你的 Mac 桌面上、所有視窗的後方。",
+        "home_label": "WoollyDesk 首頁", "switch": "繁中", "switch_label": "繁體中文", "lang": "語言", "get_win": "下載 Windows 版",
+        "about": "一座溫馨的綿羊農場，就住在你的 Mac 或 Windows 桌面上、所有視窗的後方。",
         "learn": "認識農場", "help": "協助", "legal": "法律資訊", "shop": "商店", "settings": "設定",
         "privacy": "隱私權政策", "copy": "© 2026 WoollyDesk。保留所有權利。",
         "sale": "冬季特賣", "sale_until": "至 12 月 16 日",
@@ -230,14 +231,15 @@ def header(page: str, lang: str = "en") -> str:
       {"".join(links)}
     </nav>
     {switch}
-    <a class="btn bar-cta" href="{STORE_URL}" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">{t["get"]}</a>
+    <a class="btn bar-cta for-mac" href="{STORE_URL}" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">{t["get"]}</a>
+    <a class="btn bar-cta for-win" href="{WIN_STORE_URL}" target="_blank" rel="noopener" data-umami-event="windows-store-open-header">{t["get_win"]}</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menuSheet" aria-label="{t["menu"]}">{CLOUD}</button>
     <div class="trail" aria-hidden="true"><span class="trail-sheep"><img src="assets/sheep_white_graze0.webp" alt=""></span></div>
   </div>
   <nav class="menu-sheet" id="menuSheet" aria-label="{t["menu"]}">
     {"".join(sheet)}
     <a class="btn sheet-cta" href="{STORE_URL}" target="_blank" rel="noopener" data-umami-event="mac-store-open-menu">{t["get"]}</a>
-    <button class="win-ask sheet-win" type="button" data-win-ask data-win-src="menu" data-done="{t["win_done"]}">{WIN_ICON}<span>{t["win"]}</span></button>
+    <a class="btn sheet-cta win-btn" href="{WIN_STORE_URL}" target="_blank" rel="noopener" data-umami-event="windows-store-open-menu">{WIN_ICON}{t["get_win"]}</a>
   </nav>
 </header>{sale_sign(page, lang)}
 <!--/HEADER-->"""
@@ -292,6 +294,7 @@ def boot(page: str, lang: str = "en") -> str:
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{url(page, "en")}">
 <script>try{{var q=new URLSearchParams(location.search);if(q.has("notrack"))localStorage.setItem("umami.disabled","1");else if(q.has("track"))localStorage.removeItem("umami.disabled")}}catch(e){{}}</script>
+<script>if(/Windows/.test(navigator.userAgent))document.documentElement.classList.add("on-win")</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c4cd17dc-7bdd-45ed-8f7d-eefc8e028185" data-domains="woollydesk.com"></script>
 <script>try{{if(sessionStorage.getItem("wd-curtain")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("wd-enter")}}catch(e){{}}</script>
 <!--/BOOT-->"""

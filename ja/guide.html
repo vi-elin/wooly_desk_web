@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700&family=Klee+One:wght@600&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap">
-<link rel="stylesheet" href="../site.css?v=40f857e3ba">
+<link rel="stylesheet" href="../site.css?v=015680f025">
 <!--BOOT-->
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
@@ -21,6 +21,7 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://woollydesk.com/zh-Hant/guide">
 <link rel="alternate" hreflang="x-default" href="https://woollydesk.com/guide">
 <script>try{var q=new URLSearchParams(location.search);if(q.has("notrack"))localStorage.setItem("umami.disabled","1");else if(q.has("track"))localStorage.removeItem("umami.disabled")}catch(e){}</script>
+<script>if(/Windows/.test(navigator.userAgent))document.documentElement.classList.add("on-win")</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c4cd17dc-7bdd-45ed-8f7d-eefc8e028185" data-domains="woollydesk.com"></script>
 <script>try{if(sessionStorage.getItem("wd-curtain")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("wd-enter")}catch(e){}</script>
 <!--/BOOT-->
@@ -51,14 +52,15 @@
       <a href="./">ホーム</a><span class="sep" aria-hidden="true"></span><a href="guide" aria-current="page">ガイド</a><a href="questions">よくある質問</a><a href="support">サポート</a>
     </nav>
     <div class="lang-menu"><button class="lang-switch" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langList" title="言語: 日本語"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lang-word">言語</span><svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lang-list" id="langList" role="menu" aria-label="言語"><a class="lang-item" role="menuitemradio" aria-checked="false" href="../guide" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>English</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="../uk/guide" hreflang="uk" lang="uk"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Українська</a><span class="lang-item on" role="menuitemradio" aria-checked="true" lang="ja"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>日本語</span><a class="lang-item" role="menuitemradio" aria-checked="false" href="../ko/guide" hreflang="ko" lang="ko"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>한국어</a><a class="lang-item" role="menuitemradio" aria-checked="false" href="../zh-Hant/guide" hreflang="zh-Hant" lang="zh-Hant"><svg class="check" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>繁體中文</a></div></div>
-    <a class="btn bar-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">Mac 版を入手</a>
+    <a class="btn bar-cta for-mac" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">Mac 版を入手</a>
+    <a class="btn bar-cta for-win" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-header">Windows 版を入手</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menuSheet" aria-label="メニュー"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="9" cy="8" r="4.6" fill="#F6CF6A" stroke="#3A2F2A" stroke-width="1.8"/><path d="M8 20.5h15a4.3 4.3 0 0 0 .4-8.6 6 6 0 0 0-11.5 1.2A3.7 3.7 0 0 0 8 20.5Z" fill="#FBF8F1" stroke="#3A2F2A" stroke-width="1.8"/></svg></button>
     <div class="trail" aria-hidden="true"><span class="trail-sheep"><img src="../assets/sheep_white_graze0.webp" alt=""></span></div>
   </div>
   <nav class="menu-sheet" id="menuSheet" aria-label="メニュー">
     <span class="sheet-label">ページ</span><a href="./"><img src="../assets/sheep_white_happy.webp" alt="">ホーム</a><a href="guide" aria-current="page"><img src="../assets/house_barn_summer.webp" alt="">ガイド</a><a href="questions"><img src="../assets/sheep_lamb_happy.webp" alt="">よくある質問</a><a href="support"><img src="../assets/house_logCabin_summer.webp" alt="">サポート</a>
     <a class="btn sheet-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-menu">Mac 版を入手</a>
-    <button class="win-ask sheet-win" type="button" data-win-ask data-win-src="menu" data-done="ありがとうございます！ リクエストを受け付けました。"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>Windows 版をリクエスト</span></button>
+    <a class="btn sheet-cta win-btn" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg>Windows 版を入手</a>
   </nav>
 </header>
 <!--/HEADER-->
@@ -108,17 +110,18 @@
         <section class="doc-sec" id="start" data-reveal>
           <h2><img src="../assets/sheep_white_happy.png" alt="">はじめに</h2>
           <p>WoollyDesk は macOS 14 Sonoma 以降で動くメニューバーアプリです。Dock のアイコンも、大きなウインドウもありません。農場は<b>デスクトップの壁紙の上</b>、すべてのアプリのウインドウの後ろにあります。ウインドウを閉じるか動かすと、羊たちが見えます。</p>
+          <p>Windows 版の WoollyDesk は、Windows 10（バージョン 1809 以降）と Windows 11 で動きます。タスクバーの通知領域にいます。</p>
           <ol>
-            <li>WoollyDesk を開きます。画面上部のメニューバーに、雲と太陽の小さなアイコンが表示されます。</li>
+            <li>WoollyDesk を開きます。画面上部のメニューバーに、雲と太陽の小さなアイコンが表示されます。Windows では、タスクバーの右はし、通知領域に小さな羊のアイコンが表示されます。</li>
             <li>デスクトップに農場があらわれ、何匹かの羊がいます。</li>
             <li>羊をクリックすると、その羊のことがわかります。もう一度クリックすると、なでてあげられます。</li>
           </ol>
-          <div class="tip"><b>忙しい一週間でも心配いりません。</b>Mac を閉じていても、スリープしていても、悪いことは何も起きません。</div>
+          <div class="tip"><b>忙しい一週間でも心配いりません。</b>パソコンの電源を切っていても、スリープしていても、悪いことは何も起きません。</div>
         </section>
 
         <section class="doc-sec" id="menu" data-reveal>
           <h2><img src="../assets/cloud_0.png" alt="">メニューバー</h2>
-          <p>メニューバーの雲と太陽のアイコンをクリックします。このメニューが、農場のメインのコントロールパネルです。ここでできること：</p>
+          <p>メニューバーの雲と太陽のアイコンをクリックします。Windows では、通知領域の羊のアイコンを右クリックします。このメニューが、農場のメインのコントロールパネルです。ここでできること：</p>
           <ul>
             <li>「<b>農場</b>」「<b>ショップ</b>」「<b>取引</b>」を開く、または「<b>建設</b>」をはじめる</li>
             <li>群れの様子と、お世話が必要な羊を見る</li>
@@ -137,7 +140,7 @@
           <h3>クリックについて</h3>
           <ul>
             <li>羊、建物、ゲートをクリックすると、できることが表示されます。</li>
-            <li>それ以外のクリックはすべて Finder に届くので、ファイルやアイコンはいつもどおり使えます。</li>
+            <li>それ以外のクリックはすべて Finder（Windows ではエクスプローラー）に届くので、ファイルやアイコンはいつもどおり使えます。</li>
             <li>静かな壁紙だけにしたいときは、メニューの「<b>羊をデスクトップアイコンの上に表示</b>」をオフにします。</li>
           </ul>
           <div class="tip"><b>草をクリックすると、ウインドウがよけてしまう？</b> これは macOS の機能で、壁紙をクリックするとデスクトップが表示されます。オフにするには、「<b>システム設定</b>」 → 「<b>デスクトップとDock</b>」を開き、「<b>壁紙をクリックしてデスクトップを表示</b>」を「<b>ステージマネージャ使用時のみ</b>」にします。羊、建物、丸ボタンのクリックはいつでも使えます。この案内は WoollyDesk の「<b>設定</b>」 → 「<b>デスクトップ</b>」にもあります。</div>
@@ -154,14 +157,14 @@
             <figcaption>設定ウインドウ。中をスクロールすると、すべての設定が見られます。</figcaption>
           </figure>
           <div class="grid-2">
-            <div class="mini"><h4>言語</h4><p>英語、ウクライナ語、日本語、または Mac の言語。</p></div>
+            <div class="mini"><h4>言語</h4><p>英語、ウクライナ語、日本語、またはパソコンの言語。</p></div>
             <div class="mini"><h4>天気と時間</h4><p>住んでいる地域の実際の天気、または好きな天気・季節・時間帯。</p></div>
             <div class="mini"><h4>デスクトップ</h4><p>丸ボタン、羊の名前と気分の吹き出し、アイコンに落ち葉、農場風のフォルダアイコン。</p></div>
             <div class="mini"><h4>農場の暮らし</h4><p>羊が大人になる速さ、子羊、群れの大きさ。</p></div>
             <div class="mini"><h4>サウンド</h4><p>やさしい雨や風、羊の鳴き声、道具の音、音量。最初はサウンドがオフになっています。</p></div>
             <div class="mini"><h4>農場</h4><p>一からやり直したいときは、新しい農場をはじめられます。</p></div>
           </div>
-          <div class="tip"><b>実際の天気は Apple から届きます。</b>WoollyDesk は、Mac の「天気」アプリと同じ Apple WeatherKit から天気を受け取ります。住んでいる場所の天気を表示するにはおおよその位置情報が必要なので、macOS が一度だけ許可を求めます。アプリは位置を約10 km に丸め、保存はしません。位置情報を共有したくないときは、「<b>住んでいる地域の実際の天気</b>」をオンにして「<b>都市（任意）</b>」に好きな都市名を入力し、「<b>適用</b>」をクリックします。農場にはその都市の天気が表示されます。</div>
+          <div class="tip"><b>実際の天気は Apple から届きます。</b>WoollyDesk は、Mac の「天気」アプリと同じ Apple WeatherKit から天気を受け取ります。住んでいる場所の天気を表示するにはおおよその位置情報が必要なので、macOS が一度だけ許可を求めます。アプリは位置を約10 km に丸め、保存はしません。位置情報を共有したくないときは、「<b>住んでいる地域の実際の天気</b>」をオンにして「<b>都市（任意）</b>」に好きな都市名を入力し、「<b>適用</b>」をクリックします。農場にはその都市の天気が表示されます。<b>Windows では</b>、ノルウェーの気象機関 MET Norway から天気を受け取り、場所には Windows の位置情報か、入力した都市を使います。</div>
         </section>
 
         <section class="doc-sec" id="keys" data-reveal>
@@ -189,7 +192,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="name" href="./"><img src="/brand/logo.svg" alt="" width="48" height="48"><span>Woolly<b>Desk</b></span></a>
-        <p>Mac のデスクトップ、すべてのウインドウの後ろで暮らす、のんびりした羊の農場。</p>
+        <p>Mac と Windows のデスクトップ、すべてのウインドウの後ろで暮らす、のんびりした羊の農場。</p>
       </div>
       <div>
         <h4>使いかた</h4>
@@ -208,6 +211,6 @@
   </div>
 </footer>
 <!--/FOOTER-->
-<script src="../site.js?v=0295eefcbd"></script>
+<script src="../site.js?v=c694c301ad"></script>
 </body>
 </html>

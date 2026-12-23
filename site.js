@@ -670,10 +670,8 @@
     }));
   }
 
-  /* ── waitlists (Notion, via a Cloudflare Worker: worker/README.md). Two lists:
-        "mac":     not in use since the release (the Mac buttons link to the App Store); opened by [data-mac-wait];
-        "windows": "ask for a Windows version" ([data-win-ask]) — counts one request per browser (Umami, no personal data),
-                   then the dialog explains the plan and can take an email for the Windows waitlist ── */
+  /* ── the waitlist (Notion, via a Cloudflare Worker: worker/README.md): "mac", opened by [data-mac-wait].
+        Not in use since the releases: the buttons link to the Mac App Store and the Microsoft Store ── */
   {
     const WAITLIST_URL = "https://woolly-waitlist.woollydesk.workers.dev/";   // the Worker address; without it the email form is hidden
     const COMMON = pick({
@@ -729,49 +727,7 @@
           },
         }),
       },
-      windows: {
-        joined: "wd-windows-joined", event: "windows-waitlist",
-        icon: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg>',
-        ...pick({
-          uk: {
-            title: "WoollyDesk для Windows", counted: "Ваш запит враховано.",
-            body: "Поки що WoollyDesk є лише для Mac. Якщо запитів буде достатньо, ми зробимо версію для Windows і повідомимо про це.",
-            label: "Хочете дізнатися, коли вона вийде? Залиште свою пошту.",
-            fine: "Лише один лист, коли вийде версія для Windows. Без спаму. Ви можете будь-коли попросити видалити адресу.",
-            thanks: "Дякуємо! Ми напишемо вам, коли WoollyDesk для Windows буде готовий.",
-          },
-          ja: {
-            title: "WoollyDesk の Windows 版", counted: "リクエストを受け付けました。",
-            body: "WoollyDesk は今のところ Mac 版だけです。リクエストが十分に集まったら、Windows 版をつくってお知らせします。",
-            label: "完成したら知りたいですか？ メールアドレスを登録してください。",
-            fine: "お送りするのは Windows 版が登場したときの1通だけ。迷惑メールは送りません。アドレスの削除はいつでもご依頼いただけます。",
-            thanks: "ありがとうございます！ WoollyDesk の Windows 版が完成したらお知らせします。",
-          },
-          ko: {
-            title: "Windows용 WoollyDesk", counted: "요청을 받았어요.",
-            body: "WoollyDesk는 지금은 Mac용만 있어요. 요청이 충분히 모이면 Windows 버전을 만들고 소식을 알려 드릴게요.",
-            label: "나오면 알고 싶으세요? 이메일을 남겨 주세요.",
-            fine: "Windows 버전이 나왔을 때 메일 한 통만 보내요. 스팸은 없어요. 언제든 주소 삭제를 요청할 수 있어요.",
-            thanks: "고마워요! Windows용 WoollyDesk가 준비되면 메일을 보내 드릴게요.",
-          },
-          "zh-Hant": {
-            title: "Windows 版 WoollyDesk", counted: "已收到你的意見。",
-            body: "WoollyDesk 目前只有 Mac 版。如果有夠多人想要，我們就會製作 Windows 版並公布消息。",
-            label: "想在推出時收到通知嗎？請留下電子郵件。",
-            fine: "只會在 Windows 版推出時寄一封信，不會寄垃圾郵件。你可以隨時要求刪除地址。",
-            thanks: "謝謝！Windows 版 WoollyDesk 準備好時，我們會寫信通知你。",
-          },
-          en: {
-            title: "WoollyDesk for Windows", counted: "Your request is counted.",
-            body: "WoollyDesk is only for Mac for now. If enough people ask, we will make a Windows version and announce it.",
-            label: "Want to know when it is ready? Leave your email.",
-            fine: "Only one email, when the Windows version is out. No spam. You can ask us to delete your address at any time.",
-            thanks: "Thank you! We will write to you when WoollyDesk for Windows is ready.",
-          },
-        }),
-      },
     };
-    const ASKED = "wd-windows-asked";
     const get = k => { try { return localStorage.getItem(k) === "1"; } catch { return false; } };
     const set = k => { try { localStorage.setItem(k, "1"); } catch {} };
     const dialogs = {};
@@ -843,25 +799,6 @@
       e.preventDefault();
       open("mac", b.dataset.waitSrc);
     }));
-
-    // the Windows version: the first click counts the request, then the dialog opens
-    let asked = get(ASKED);
-    const markAsked = b => {
-      b.classList.add("done");
-      const span = b.querySelector("[data-label]") || b.querySelector("span");
-      if (span && b.dataset.done) span.textContent = b.dataset.done;
-    };
-    document.querySelectorAll("[data-win-ask]").forEach(b => {
-      if (asked) markAsked(b);
-      b.addEventListener("click", () => {
-        if (!asked) {
-          asked = true; set(ASKED);
-          if (window.umami) umami.track("request-windows");
-          document.querySelectorAll("[data-win-ask]").forEach(markAsked);
-        }
-        open("windows", b.dataset.winSrc);
-      });
-    });
   }
 
   /* ── support: copy the address ── */

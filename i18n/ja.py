@@ -11,6 +11,7 @@
 
 # Words that may stay in English on the Japanese pages.
 KEEP_ENGLISH = """
+Microsoft Store MET Norway
 WoollyDesk Woolly Desk Mac macOS App Store Apple silicon Intel Finder Dock Sonoma WeatherKit Stage Manager GitHub Pages Google Fonts
 IP cookie txt English Firebase Analytics Crashlytics Umami Windows Cloudflare Notion Worker CPU nbsp NEW
 """.split()
@@ -48,15 +49,15 @@ PAGES = {
     ],
     "privacy.html": [
         ("<title>WoollyDesk Privacy</title>", "<title>WoollyDesk — プライバシー</title>"),
-        ('content="WoollyDesk privacy policy: no accounts, no ads. Your farm stays on your Mac."',
-         'content="WoollyDesk のプライバシーポリシー：アカウントも広告もありません。農場はあなたの Mac の中だけにあります。"'),
+        ('content="WoollyDesk privacy policy: no accounts, no ads. Your farm stays on your computer."',
+         'content="WoollyDesk のプライバシーポリシー：アカウントも広告もありません。農場はあなたのパソコンの中だけにあります。"'),
     ],
     "index.html": [
         ("</svg>todo.txt</div>", "</svg>やること.txt</div>"),
         # head
-        ("<title>WoollyDesk — a sheep farm on your Mac desktop</title>", "<title>WoollyDesk — Mac のデスクトップに羊の農場</title>"),
-        ('content="WoollyDesk is a cozy desktop game for macOS: sheep live on your desktop behind your windows. Shear them, trade wool and build a tiny village."',
-         'content="WoollyDesk は macOS 向けのほっこりデスクトップゲーム。ウインドウの後ろのデスクトップで羊たちが暮らします。毛を刈って羊毛を売り、小さな村をつくりましょう。"'),
+        ("<title>WoollyDesk — a sheep farm on your desktop, for Mac and Windows</title>", "<title>WoollyDesk — デスクトップに羊の農場（Mac・Windows 対応）</title>"),
+        ('content="WoollyDesk is a cozy desktop game for Mac and Windows: sheep live on your desktop behind your windows. Shear them, trade wool and build a tiny village."',
+         'content="WoollyDesk は Mac と Windows 向けのほっこりデスクトップゲーム。ウインドウの後ろのデスクトップで羊たちが暮らします。毛を刈って羊毛を売り、小さな村をつくりましょう。"'),
 
         # hero
         ('<span class="eyebrow">a cozy desktop game</span>', '<span class="eyebrow">ほっこり<wbr>デスクトップゲーム</span>'),
@@ -66,10 +67,9 @@ PAGES = {
         ("Sheep graze, play, sleep and grow wool behind your app windows. You look after them between emails, shear them, trade the wool and build a tiny village.",
          "アプリのウインドウの後ろで、羊たちが草を食べ、遊び、眠り、毛を伸ばします。メールの合間にお世話をして、毛を刈り、羊毛を売って、小さな村をつくりましょう。"),
         ("<span><small>Mac App Store</small>Get for Mac</span>", "<span><small>Mac App Store</small>Mac 版を入手</span>"),
-        ('data-done="Thanks, counted!"', 'data-done="ありがとうございます！"'),
-        ("<span data-label>Ask for a version</span>", "<span data-label>対応版をリクエスト</span>"),
-        ("<span>macOS 14 or later</span><span>Lives in the menu bar</span><span>Real weather &amp; seasons</span>",
-         "<span>macOS 14 以降</span><span>メニューバーに常駐</span><span>実際の天気と季節</span>"),
+        ("<span><small>Microsoft Store</small>Get for Windows</span>", "<span><small>Microsoft Store</small>Windows 版を入手</span>"),
+        ("<span>macOS 14 or later</span><span>Windows 10 and 11</span><span>Real weather &amp; seasons</span>",
+         "<span>macOS 14 以降</span><span>Windows 10・11</span><span>実際の天気と季節</span>"),
         ('<div class="note note-a">click the cloud for night', '<div class="note note-a">雲をクリックすると夜に'),
         ('aria-label="A Mac desktop: the farm is the wallpaper, sheep walk behind open windows"',
          'aria-label="Mac のデスクトップ：農場が壁紙になり、開いたウインドウの後ろを羊が歩いています"'),
@@ -217,8 +217,8 @@ PAGES = {
         # holidays
         ('<span class="eyebrow">winter holidays</span>', '<span class="eyebrow">冬のホリデー</span>'),
         ("<h2>Deck the farm</h2>", "<h2>農場を飾りつけよう</h2>"),
-        ("The shop has a Holiday tab: a Christmas tree with presents, light garlands, knitted stockings, door wreaths, cosy sweaters for your sheep, stars that hang under your menu bar, two Ukrainian didukhs (wheat sheaves on three straw legs) and two Ukrainian carol stars on poles. Almost everything glows at night. Turn the lights on.",
-         "ショップには「ホリデー」のタブがあります。プレゼントつきのクリスマスツリー、ライトのガーランド、編み靴下のガーランド、ドアのリース、羊のためのあったかセーター、メニューバーの下につるす星。さらに、わらの3本脚で立つウクライナの麦の束「ディドゥフ」2種類と、棒にかかげたウクライナのキャロルの星2種類もあります。夜はほとんどの飾りが光ります。明かりをつけてみましょう。"),
+        ("The shop has a Holiday tab: a Christmas tree with presents, light garlands, knitted stockings, door wreaths, cosy sweaters for your sheep, stars that hang at the top of your screen, two Ukrainian didukhs (wheat sheaves on three straw legs) and two Ukrainian carol stars on poles. Almost everything glows at night. Turn the lights on.",
+         "ショップには「ホリデー」のタブがあります。プレゼントつきのクリスマスツリー、ライトのガーランド、編み靴下のガーランド、ドアのリース、羊のためのあったかセーター、画面の上につるす星。さらに、わらの3本脚で立つウクライナの麦の束「ディドゥフ」2種類と、棒にかかげたウクライナのキャロルの星2種類もあります。夜はほとんどの飾りが光ります。明かりをつけてみましょう。"),
         ('<span id="holidayLabel">Lights off</span>', '<span id="holidayLabel">ライト：オフ</span>'),
         ('on ? "Lights on" : "Lights off";', 'on ? "ライト：オン" : "ライト：オフ";'),
         ('aria-label="A snowy yard with a Christmas tree, two didukhs, two carol stars on poles, light garlands, a stocking line and three houses with wreaths on their doors"',
@@ -235,8 +235,8 @@ PAGES = {
 
         # decorate your desktop
         ("<h3>Decorate your desktop too</h3>", "<h3>デスクトップも飾りつけ</h3>"),
-        ("Two touches that live outside the farm: stars on threads under your menu bar, and farm-style icons for the folders on your desktop.",
-         "農場の外にも、ふたつのお楽しみ。メニューバーの下に糸でつるした星と、デスクトップのフォルダを彩る農場風のアイコンです。"),
+        ("Two touches that live outside the farm: stars on threads at the top of your screen, and farm-style icons for the folders on your desktop.",
+         "農場の外にも、ふたつのお楽しみ。画面の上に糸でつるした星と、デスクトップのフォルダを彩る農場風のアイコンです。"),
         ('aria-label="A Mac desktop with hanging stars under the menu bar and farm-style folder icons"',
          'aria-label="メニューバーの下につり下げスターと、農場風のフォルダアイコンがある Mac のデスクトップ"'),
         ("<b>Finder</b><span>File</span><span>Edit</span><span>View</span>", "<b>Finder</b><span>ファイル</span><span>編集</span><span>表示</span>"),
@@ -264,9 +264,6 @@ PAGES = {
         ('["Lavender", "#BBA9D6"], ["Hay yellow", "#F2D27A"], ["Pumpkin", "#D98A5E"], ["Barn red", "#C9645B"], ["Kraft brown", "#C9A47A"], ["Snow grey", "#D9DFE6"]]',
          '["ラベンダー", "#BBA9D6"], ["干し草のイエロー", "#F2D27A"], ["パンプキン", "#D98A5E"], ["納屋のレッド", "#C9645B"], ["クラフトブラウン", "#C9A47A"], ["雪のグレー", "#D9DFE6"]]'),
         ('[["spring", "Spring"], ["summer", "Summer"], ["autumn", "Autumn"], ["winter", "Winter"]]', '[["spring", "春"], ["summer", "夏"], ["autumn", "秋"], ["winter", "冬"]]'),
-        # Windows request
-        ('data-done="Thanks! Your request is counted."', 'data-done="ありがとうございます！ リクエストを受け付けました。"'),
-        ("<span>On Windows? Ask for a version</span>", "<span>Windows 版をリクエスト</span>"),
         # a whole life
         ('<span class="eyebrow">a whole life</span>', '<span class="eyebrow">羊の一生</span>'),
         ("<h2>From a wobbly lamb to an old friend</h2>", "<h2>よちよちの子羊から、長年の友だちへ</h2>"),
@@ -283,17 +280,17 @@ PAGES = {
         ("<h3>A long, calm old age</h3>", "<h3>長く、おだやかな老後</h3>"),
         ("<p>Old sheep rest more. When a very old sheep's time comes, it becomes a soft little cloud that floats up over the farm. Its name stays in your Memories.</p>",
          "<p>年をとった羊は、休む時間が長くなります。とても年をとった羊にその時が来ると、ふんわりした小さな雲になって、農場の空へのぼっていきます。名前は「思い出」に残ります。</p>"),
-        ("<p><b>Gentle by design.</b> Sheep never fall ill while your Mac is closed, and health drops only after long neglect, so a busy week is fine. In Settings you choose: lambs on or off, the size of the flock, and whether sheep can pass away at all.</p>",
-         "<p><b>やさしいゲームです。</b>Mac を閉じているあいだに羊が病気になることはありません。健康が下がるのは長くお世話をしなかったときだけなので、忙しい一週間でも大丈夫。「設定」では「子羊が生まれる」「群れの上限」「動物が亡くなることがある」を選べます。</p>"),
+        ("<p><b>Gentle by design.</b> Sheep never fall ill while your computer is off, and health drops only after long neglect, so a busy week is fine. In Settings you choose: lambs on or off, the size of the flock, and whether sheep can pass away at all.</p>",
+         "<p><b>やさしいゲームです。</b>パソコンの電源を切っているあいだに羊が病気になることはありません。健康が下がるのは長くお世話をしなかったときだけなので、忙しい一週間でも大丈夫。「設定」では「子羊が生まれる」「群れの上限」「動物が亡くなることがある」を選べます。</p>"),
 
         # final
         ('aria-label="The farm at night with glowing windows"', 'aria-label="窓に明かりが灯る夜の農場"'),
         ('>ready when you are</span>', '>準備ができたら</span>'),
         ("<h2>Bring the flock home</h2>", "<h2>羊たちをお迎えしよう</h2>"),
-        ("WoollyDesk is a menu bar app for macOS. Install it, close your work windows for a second, and say hello.",
-         "WoollyDesk は macOS のメニューバーアプリです。インストールしたら、作業中のウインドウを少しだけ閉じて、あいさつしてみましょう。"),
-        ("<span>macOS 14 Sonoma or later</span><span>Apple silicon and Intel</span><span>Works offline</span>",
-         "<span>macOS 14 Sonoma 以降</span><span>Apple silicon と Intel に対応</span><span>オフラインでも動作</span>"),
+        ("WoollyDesk is ready for Mac and Windows. Install it, close your work windows for a second, and say hello.",
+         "WoollyDesk は Mac でも Windows でも楽しめます。インストールしたら、作業中のウインドウを少しだけ閉じて、あいさつしてみましょう。"),
+        ("<span>macOS 14 Sonoma or later</span><span>Windows 10 and 11</span><span>Works offline</span>",
+         "<span>macOS 14 Sonoma 以降</span><span>Windows 10・11</span><span>オフラインでも動作</span>"),
         ('<span class="hint" id="hint">pet me!</span>', '<span class="hint" id="hint">なでて！</span>'),
     ],
 }

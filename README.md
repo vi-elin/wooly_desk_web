@@ -1,6 +1,6 @@
 # WoollyDesk — website
 
-The landing page for **WoollyDesk**, a cozy sheep farm that lives on your Mac desktop.
+The landing page for **WoollyDesk**, a cozy sheep farm that lives on your Mac or Windows desktop.
 
 ## Run locally
 
@@ -28,7 +28,10 @@ Then open http://localhost:8791.
 
 The Mac buttons link to the Mac App Store: https://apps.apple.com/us/app/woollydesk/id6835623511.
 The address is in `STORE_URL` in `scripts/layout.py` (header and menu) and near the top of the script in `index.html` (hero and final buttons).
-The Mac waitlist dialog code is still in `site.js`, but no button opens it now. The Windows waitlist still works.
+The Windows buttons link to the Microsoft Store: https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare.
+The address is in `WIN_STORE_URL` in `scripts/layout.py` (header and menu), in `index.html` (hero and final buttons) and in the FAQ of every language
+(`questions.html`, `i18n/<lang>/questions.html`). The header shows one button: visitors on Windows get the Windows one (`html.on-win`).
+The Mac waitlist dialog code is still in `site.js`, but no button opens it now. The Windows waitlist is closed.
 
 ## Ukrainian and Japanese versions
 
