@@ -34,7 +34,7 @@ def langs_for(page: str) -> list[str]:
     if not is_private(page):
         return LANGS
     return [code for code in LANGS + GUIDE_LANGS if code == "en" or (PRIVATE / f"{code}-body.html").exists()]
-LANGS = ["en", "uk", "ja", "ko"]
+LANGS = ["en", "uk", "ja", "ko", "zh-Hant"]   # zh-Hant: Traditional Chinese, for Taiwan
 # Languages that have only the full farmer's guide (in <lang>/), not the public pages.
 # Their header and footer link to the English public pages. None at the moment.
 GUIDE_LANGS: list[str] = []
@@ -88,6 +88,19 @@ T = {
         "sale": "겨울 세일", "sale_until": "12월 16일까지",
         "sale_days": {"last": "오늘이 마지막 날!", "other": "{n}일 남음"},
     },
+    # Traditional Chinese (Taiwan): the words follow docs/localization/zh-Hant-style.md in the game repo.
+    "zh-Hant": {
+        "sections": {"#watch": "即時畫面", "#flock": "羊群", "#seasons": "季節", "#tidy": "打掃",
+                     "#village": "建造", "#holidays": "節慶"},
+        "pages": {"index.html": "首頁", "guide.html": "指南", "questions.html": "常見問題", "support.html": "支援"},
+        "get": "下載 Mac 版", "on_page": "本頁內容", "pages_label": "頁面", "menu": "選單", "main": "主選單",
+        "home_label": "WoollyDesk 首頁", "switch": "繁中", "switch_label": "繁體中文", "lang": "語言", "win": "使用 Windows？告訴我們你想要 Windows 版", "win_done": "謝謝！已收到你的意見。",
+        "about": "一座溫馨的綿羊農場，就住在你的 Mac 桌面上、所有視窗的後方。",
+        "learn": "認識農場", "help": "協助", "legal": "法律資訊", "shop": "商店", "settings": "設定",
+        "privacy": "隱私權政策", "copy": "© 2026 WoollyDesk。保留所有權利。",
+        "sale": "冬季特賣", "sale_until": "至 12 月 16 日",
+        "sale_days": {"last": "最後一天！", "other": "還剩 {n} 天"},
+    },
 }
 
 SECTION_ICONS = {"#watch": "cloud_0", "#flock": "sheep_cream_idle", "#seasons": "decor_tree_autumn",
@@ -96,9 +109,9 @@ PAGES_NAV = ["guide.html", "questions.html", "support.html"]
 SHEET_ICONS = {"index.html": "sheep_white_happy", "guide.html": "house_barn_summer",
                "questions.html": "sheep_lamb_happy", "support.html": "house_logCabin_summer"}
 
-LANG_NAMES = {"en": "English", "uk": "Українська", "ja": "日本語", "ko": "한국어"}
+LANG_NAMES = {"en": "English", "uk": "Українська", "ja": "日本語", "ko": "한국어", "zh-Hant": "繁體中文"}
 # the footer link to a language, in that language
-FOOT_NAMES = {"en": "English", "uk": "Українською", "ja": "日本語", "ko": "한국어"}
+FOOT_NAMES = {"en": "English", "uk": "Українською", "ja": "日本語", "ko": "한국어", "zh-Hant": "繁體中文"}
 GLOBE = ('<svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>'
          '<path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>')
 CARET = '<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -305,7 +318,7 @@ def stamp(text: str) -> str:
 
 
 # Links to our own pages, written as "guide.html", "../index.html#get", "uk/questions.html", "https://woollydesk.com/faq.html"…
-OWN_LINK = re.compile(r'(href|content)="((?:https://woollydesk\.com/)?(?:\.\./)?(?:(?:uk|ja|ko)/)?)([a-z0-9-]+)\.html(#[^"]*)?"')
+OWN_LINK = re.compile(r'(href|content)="((?:https://woollydesk\.com/)?(?:\.\./)?(?:(?:uk|ja|ko|zh-Hant)/)?)([a-z0-9-]+)\.html(#[^"]*)?"')
 
 
 def clean_links(text: str) -> str:
@@ -320,7 +333,7 @@ def clean_links(text: str) -> str:
     return OWN_LINK.sub(fix, text)
 
 
-OG_LOCALE = {"en": "en_US", "uk": "uk_UA", "ja": "ja_JP", "ko": "ko_KR"}
+OG_LOCALE = {"en": "en_US", "uk": "uk_UA", "ja": "ja_JP", "ko": "ko_KR", "zh-Hant": "zh_TW"}
 OG_IMAGE = f"{SITE}/assets/farm_day.jpg"
 
 

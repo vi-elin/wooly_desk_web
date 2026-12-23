@@ -137,8 +137,7 @@ def main() -> int:
             (out / "faq.html").write_text(redirect(lang))
         for page in (layout.PAGES if public else []):
             t, missing, left = build(page, lang)
-            (out / page).write_text(t)
-            print(f"{lang}/{page}: written")
+            save(out / page, t, f"{lang}/{page}", missing)
             report(page, missing, left)
             problems += len(missing)
         for page in layout.private_pages():
@@ -147,13 +146,22 @@ def main() -> int:
                 continue
             t, missing, left = build(page, lang)
             (layout.PRIVATE / lang).mkdir(exist_ok=True)
-            (layout.PRIVATE / lang / page).write_text(t)
-            print(f"{lang}/{page} (private): written")
+            save(layout.PRIVATE / lang / page, t, f"{lang}/{page} (private)", missing)
             report(page, missing, left)
             problems += len(missing)
     if problems:
         print(f"\n{problems} translation(s) need an update in i18n/<lang>.py or i18n/<lang>/")
     return 1 if problems else 0
+
+
+def save(path: pathlib.Path, text: str, name: str, missing: list[str]) -> None:
+    """Writes a built page. A page whose translated body is older than the English one is NOT written:
+    the old text must never replace a newer page (this happened to the privacy policy)."""
+    if any(m.startswith("the English body") for m in missing):
+        print(f"{name}: NOT written, its translation is out of date")
+        return
+    path.write_text(text)
+    print(f"{name}: written")
 
 
 def report(page: str, missing: list[str], left: list[str]) -> None:

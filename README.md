@@ -32,7 +32,8 @@ The Mac waitlist dialog code is still in `site.js`, but no button opens it now. 
 
 ## Ukrainian and Japanese versions
 
-The Ukrainian site is in `uk/` (https://woollydesk.com/uk/), the Japanese site in `ja/` (https://woollydesk.com/ja/).
+The Ukrainian site is in `uk/` (https://woollydesk.com/uk/), the Japanese site in `ja/` (https://woollydesk.com/ja/),
+the Korean site in `ko/` and the Traditional Chinese (Taiwan) site in `zh-Hant/`.
 Do not edit `uk/*.html` or `ja/*.html` by hand: they are built.
 
 - `i18n/uk.py`, `i18n/ja.py` — phrase pairs (English → translation) for the home page and the page titles.
@@ -44,10 +45,11 @@ After you change an English page:
 
 ```bash
 python3 scripts/layout.py   # if the header or footer changed
-python3 scripts/i18n.py     # rebuilds uk/, ja/ and ko/ and lists what needs a new translation
+python3 scripts/i18n.py     # rebuilds uk/, ja/, ko/ and zh-Hant/ and lists what needs a new translation
 ```
 
-If the script says that the English body of a page changed, update `i18n/<lang>/<page>`, then save the new fingerprint:
+If the English body of a page changed, the script does not write the translated page, so an old text cannot replace a newer one.
+In that case, update `i18n/<lang>/<page>`, then save the new fingerprint:
 
 ```bash
 python3 scripts/i18n.py --stamp guide.html      # Ukrainian

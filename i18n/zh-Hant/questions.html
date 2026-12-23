@@ -1,0 +1,123 @@
+<!-- en-sha256: 9287c05cf6b889b1b56bc7d893dc4d823a6cdd921307b7eb77989427b856dcca -->
+
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">來自草地的提問</span>
+        <h1>常見問題</h1>
+        <p class="lede">大家最常問的問題，這裡都有簡短的回答。想了解更多，請看<a href="guide" style="font-weight:700">指南</a>。</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <img src="assets/sheep_brown_happy.png" alt="" data-walk="brown" data-min="0" data-max="50" style="left:6%; width:110px">
+        <img src="assets/sheep_lamb_idle.png" alt="" data-walk="lamb" data-min="10" data-max="60" style="left:46%; width:70px">
+        <img src="assets/decor_bush_summer.png" alt="" style="left:66%; width:90px">
+      </div>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap prose" style="max-width:860px">
+      <label class="faq-search" data-reveal>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#3A2F2A" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="#3A2F2A" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <input id="faqSearch" type="search" placeholder="搜尋問題……例如：羊毛、電池、夜晚" aria-label="搜尋問題">
+      </label>
+      <p class="faq-empty" id="faqEmpty" hidden style="margin-top:30px">這題連羊也不知道。<a href="support">問問我們吧！</a></p>
+      <div style="height:40px"></div>
+
+      <div class="faq-group" data-reveal>
+        <h2><img src="assets/sheep_white_happy.png" alt="">關於 App</h2>
+        <details class="qa" id="mac"><summary>哪些 Mac 可以使用 WoollyDesk？</summary><div class="a">
+          <p>只要是 macOS 14 Sonoma 或以上版本的 Mac 都可以，Apple 晶片和 Intel 機型都支援。</p></div></details>
+        <details class="qa" id="windows"><summary>有 Windows 版嗎？</summary><div class="a">
+          <p>目前還沒有，WoollyDesk 是為 macOS 製作的。如果你想在 Windows 上玩，請按下方按鈕。每一個意見我們都會計入，幫助我們決定接下來要做什麼。</p>
+          <p><button class="win-ask" type="button" data-win-ask data-win-src="faq" data-done="謝謝！已收到你的意見。"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg><span>我想要 Windows 版</span></button></p></div></details>
+        <details class="qa" id="where"><summary>我打開了 App，但它在哪裡？</summary><div class="a">
+          <p>WoollyDesk 不會出現在 Dock 上，也沒有主視窗。請在螢幕上方的選單列尋找雲朵與太陽的小圖像。農場就在你的桌面上，位於 App 視窗的後方：移開或隱藏視窗就能看到。</p></div></details>
+        <details class="qa" id="clicks"><summary>農場會妨礙我使用檔案和圖像嗎？</summary><div class="a">
+          <p>不會。農場位於視窗的下層。除了羊、柵門、建築和兩個圓形按鈕，點其他地方都會直接操作 Finder。如果只想把農場當成背景圖片，請在選單中關閉<b>「羊顯示在桌面圖像上方」</b>。</p></div></details>
+        <details class="qa" id="reveal"><summary>為什麼點農場時，我的視窗會滑到旁邊？</summary><div class="a">
+          <p>這是 macOS 的功能（從 Sonoma 開始）：點背景圖片時，所有視窗都會移到旁邊，顯示桌面。農場就在背景圖片上，所以點空曠的草地或小徑也會觸發這個功能。點羊、建築和圓形按鈕則不受影響。</p>
+          <p>若要關閉，請打開<b>「系統設定」</b>→<b>「桌面與Dock」</b>，把<b>「按一下背景圖片來顯示桌面」</b>設為<b>「僅在『幕前調度』」</b>。WoollyDesk 的<b>「設定」</b>→<b>「桌面」</b>裡也有這個提示，按一下按鈕就能打開正確的位置。</p>
+          <p>你也可以在「終端機」中執行這個指令： <code>defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false</code></p></div></details>
+        <details class="qa" id="battery"><summary>會很耗電池電力或 CPU 嗎？</summary><div class="a">
+          <p>不會。有 8 隻羊和 12 座建築時，大約使用一個 CPU 核心的 6–10%。農場暫停、Mac 睡眠或螢幕鎖定時，完全不會使用 CPU。</p></div></details>
+        <details class="qa" id="monitors"><summary>可以搭配多台顯示器使用嗎？</summary><div class="a">
+          <p>可以。農場會出現在主顯示器上，其他顯示器則會顯示風格相同的草地。</p></div></details>
+        <details class="qa" id="offline"><summary>可以離線使用嗎？</summary><div class="a">
+          <p>可以。只有可自行選擇的真實天氣功能需要網路。沒有連線時，農場會使用上次儲存的天氣。</p></div></details>
+        <details class="qa" id="sound"><summary>會發出聲音嗎？</summary><div class="a">
+          <p>環境音（雨聲、風聲、輕柔的羊叫聲）預設為關閉，可以在「設定 → 聲音」中開啟。掃帚和雪鏟會發出短音效，關閉<b>「工具音效」</b>就不會再出現。</p></div></details>
+        <details class="qa" id="hide"><summary>怎麼暫時停下農場？</summary><div class="a">
+          <p>打開選單，按一下上方的暫停按鈕。若要完全關閉 App，請按<b>「結束 WoollyDesk」</b>。農場會自動儲存，等你回來。</p></div></details>
+      </div>
+
+      <div class="faq-group" data-reveal>
+        <h2><img src="assets/sheep_cream_graze0.png" alt="">羊與照顧</h2>
+        <details class="qa" id="away"><summary>Mac 闔上時，我的羊會怎麼樣？</summary><div class="a">
+          <p>不會有壞事發生。你離開的期間（最多計算 12 小時），草和羊毛會生長，羊也會長大，但飢餓和口渴最多只到 70%，健康絕不會下降，也不會有羊死去。飲水槽和乾草架也會留有一些存量。</p></div></details>
+        <details class="qa" id="sick"><summary>我的羊會生病或死去嗎？</summary><div class="a">
+          <p>只有當羊非常餓、非常渴或非常累超過 15 分鐘，健康才會下降，而且降得很慢。羊只會因為年老（大約 13–15 歲），或很長一段時間沒有人照顧而離世。牠會化作一朵柔軟的雲飄向天空，名字則會留在「回憶」裡。</p>
+          <p>如果不希望任何一隻羊離開，請在「設定 → 農場生活」中關閉<b>「動物會離世」</b>。</p></div></details>
+        <details class="qa" id="alert"><summary>羊頭上的橘色「!」是什麼意思？</summary><div class="a">
+          <p>這隻羊需要照顧：可能非常餓、非常渴，或是身體虛弱。點一下牠就能看到卡片。請在乾草架補乾草、為飲水槽加水，或給牠香草點心。</p></div></details>
+        <details class="qa" id="fast"><summary>我的羊長得太快（或太慢），可以調整嗎？</summary><div class="a">
+          <p>可以。在「設定 → 農場生活」中選擇<b>「生活步調」</b>：悠閒（羊的 1 年 = 48 小時）、一般（24 小時）或快速（8 小時）。</p></div></details>
+        <details class="qa" id="many"><summary>小羊太多了！</summary><div class="a">
+          <p>在「設定 → 農場生活」中調低<b>「羊群數量上限」</b>（3–60），或關閉<b>「會生小羊」</b>。農場能容納的羊，也不會超過草地能養活的數量。</p></div></details>
+        <details class="qa" id="names"><summary>可以幫羊取名字嗎？</summary><div class="a">
+          <p>可以。點一下羊，再按卡片上的<b>「名字」</b>。</p></div></details>
+      </div>
+
+      <div class="faq-group" data-reveal>
+        <h2><img src="assets/house_tradingPost_summer.png" alt="">羊毛與商店</h2>
+        <details class="qa" id="coins"><summary>怎麼在商店買到新東西？</summary><div class="a">
+          <p>羊毛長到中長毛或蓬鬆長毛時，就能幫羊剪毛，再到<b>「交易」</b>分頁賣掉羊毛。深色羊毛更值錢，蓋一座<b>交易站</b>還能賣到更好的價錢。</p></div></details>
+        <details class="qa" id="unlock"><summary>為什麼商店裡有些物品鎖住了？</summary><div class="a">
+          <p>物品會依照你累計收集的羊毛數量解鎖。<b>「農場」</b>分頁會顯示下一個目標。完整的<b>「農場指南」</b>列出了所有解鎖條件，可以從選單列上的圖像打開。</p></div></details>
+        <details class="qa" id="sell"><summary>賣掉羊毛會失去進度嗎？</summary><div class="a">
+          <p>不會。解鎖看的是累計收集的羊毛，所以賣掉羊毛絕不會讓進度倒退。</p></div></details>
+        <details class="qa" id="real-money"><summary>有 App 內購買嗎？</summary><div class="a">
+          <p>沒有。商店裡的一切，都是在遊戲中照顧羊群賺來的。</p></div></details>
+        <details class="qa" id="holidays"><summary>有節慶裝飾嗎？</summary><div class="a">
+          <p>有。商店的「節慶」分頁有聖誕樹、燈串、聖誕襪掛繩、三種門上花環、六款羊穿的針織毛衣，還有掛在選單列下方、裝飾整個桌面的星星吊飾。任何季節都能購買，夜裡還會發光。<b>「農場指南」</b>會說明使用方式。</p></div></details>
+        <details class="qa" id="folders"><summary>桌面檔案夾也能換成農場風格嗎？</summary><div class="a">
+          <p>可以。在「設定 → 桌面檔案夾」中開啟<b>「檔案夾使用農場配色」</b>。檔案夾可以隨季節換色、混合多種農場配色，或全部使用 11 種顏色中的一種。已有自訂圖像的檔案夾不會改變。</p></div></details>
+        <details class="qa" id="colour"><summary>哪種顏色的羊最好？</summary><div class="a">
+          <p>灰色、棕色和黑色的羊產深色羊毛，比較值錢。白色和奶油色的羊產淺色羊毛。選你最喜歡的顏色就好。</p></div></details>
+      </div>
+
+      <div class="faq-group" data-reveal>
+        <h2><img src="assets/decor_tree_winter.png" alt="">天氣、季節與夜晚</h2>
+        <details class="qa" id="weather"><summary>真實天氣是怎麼運作的？</summary><div class="a">
+          <p>這是可自行選擇的功能。第一次打開 App 時，macOS 會詢問是否允許 App 使用你的位置。如果允許，就會開啟真實天氣；如果不允許，農場會使用季節天氣。你可以隨時在「設定」中開啟或關閉真實天氣。開啟時，App 會使用你的大略位置（約 10 公里範圍）或你輸入的城市，並從 Apple WeatherKit 取得目前的天氣。詳情請見<a href="privacy">隱私權政策</a>。</p></div></details>
+        <details class="qa" id="night"><summary>為什麼我的農場暗暗的？</summary><div class="a">
+          <p>因為你那裡現在是夜晚。農場會依照你的時鐘和真實的日落時間變化。如果比較喜歡白天，請在選單中把<b>「時段」</b>設為<b>「永遠白天」</b>。</p></div></details>
+        <details class="qa" id="leaves"><summary>桌面圖像上有落葉，怎麼讓它不再出現？</summary><div class="a">
+          <p>把指標移到落葉上，就能把落葉吹走。如果不想要，請在「設定 → 桌面」中關閉<b>「圖像上的秋天落葉」</b>。</p></div></details>
+        <details class="qa" id="finder"><summary>為什麼 macOS 會詢問是否允許控制 Finder？</summary><div class="a">
+          <p>App 只會向 Finder 查詢桌面圖像的位置，讓秋天的落葉能落在上面，不會讀取或更改你的檔案。就算不允許，其他功能也都能照常使用。</p></div></details>
+      </div>
+
+      <div class="faq-group" data-reveal>
+        <h2><img src="assets/house_woolStorage_summer.png" alt="">你的農場與資料</h2>
+        <details class="qa" id="save"><summary>我的農場儲存在哪裡？</summary><div class="a">
+          <p>只儲存在你的 Mac 上，位置是 <code>~/Library/Application Support/SheepFarm/</code>。不需要帳號，也不會上傳到雲端。</p></div></details>
+        <details class="qa" id="restart"><summary>怎麼重新開始？</summary><div class="a">
+          <p>在「設定 → 農場」中按<b>「重新開始…」</b>。目前的羊、名字和圍欄都會被取代，所以 App 會先請你確認。</p></div></details>
+        <details class="qa" id="move"><summary>可以把農場搬到另一台 Mac 嗎？</summary><div class="a">
+          <p>可以。先在兩台 Mac 上都結束 WoollyDesk，再把 <code>~/Library/Application Support/SheepFarm/</code> 檔案夾拷貝到新 Mac 的相同位置，然後在新 Mac 上打開 App。</p></div></details>
+      </div>
+
+      <div class="win-card" data-reveal style="margin-top:60px">
+        <div class="bar"><i></i><i></i><i></i>還有疑問嗎？</div>
+        <div class="body" style="display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between">
+          <p style="margin:0">沒找到答案嗎？寫信給我們吧。每封信都有真人閱讀。</p>
+          <a class="btn" href="support">聯絡支援</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+

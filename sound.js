@@ -198,6 +198,7 @@
   const T = ({
     uk: { label: "Звуки ферми", on: "Звук увімкнено. Натисніть, щоб вимкнути", off: "Звук вимкнено. Натисніть, щоб увімкнути" },
     ja: { label: "農場の音", on: "サウンドはオンです。クリックでオフにします", off: "サウンドはオフです。クリックでオンにします" },
+    "zh-Hant": { label: "農場聲音", on: "聲音已開啟。按一下即可關閉", off: "聲音已關閉。按一下即可開啟" },
     ko: { label: "농장 소리", on: "소리가 켜져 있어요. 클릭하면 꺼져요", off: "소리가 꺼져 있어요. 클릭하면 켜져요" },
   })[pageLang] || { label: "Farm sounds", on: "Sound is on. Click to turn it off", off: "Sound is off. Click to turn it on" };
   const btn = document.createElement("button");
