@@ -231,8 +231,7 @@ def header(page: str, lang: str = "en") -> str:
       {"".join(links)}
     </nav>
     {switch}
-    <a class="btn bar-cta for-mac" href="{STORE_URL}" target="_blank" rel="noopener" data-umami-event="mac-store-open-header">{t["get"]}</a>
-    <a class="btn bar-cta for-win" href="{WIN_STORE_URL}" target="_blank" rel="noopener" data-umami-event="windows-store-open-header">{t["get_win"]}</a>
+    <div class="bar-cta"><a href="{STORE_URL}" target="_blank" rel="noopener" title="{t["get"]}" aria-label="{t["get"]}" data-umami-event="mac-store-open-header">Mac</a><a href="{WIN_STORE_URL}" target="_blank" rel="noopener" title="{t["get_win"]}" aria-label="{t["get_win"]}" data-umami-event="windows-store-open-header">{WIN_ICON}Windows</a></div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menuSheet" aria-label="{t["menu"]}">{CLOUD}</button>
     <div class="trail" aria-hidden="true"><span class="trail-sheep"><img src="assets/sheep_white_graze0.webp" alt=""></span></div>
   </div>
@@ -294,7 +293,6 @@ def boot(page: str, lang: str = "en") -> str:
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{url(page, "en")}">
 <script>try{{var q=new URLSearchParams(location.search);if(q.has("notrack"))localStorage.setItem("umami.disabled","1");else if(q.has("track"))localStorage.removeItem("umami.disabled")}}catch(e){{}}</script>
-<script>if(/Windows/.test(navigator.userAgent))document.documentElement.classList.add("on-win")</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c4cd17dc-7bdd-45ed-8f7d-eefc8e028185" data-domains="woollydesk.com"></script>
 <script>try{{if(sessionStorage.getItem("wd-curtain")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("wd-enter")}}catch(e){{}}</script>
 <!--/BOOT-->"""
