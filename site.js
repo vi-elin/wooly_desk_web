@@ -676,7 +676,7 @@
     const REQUEST_URL = "https://woolly-waitlist.woollydesk.workers.dev/";
     const T = pick({
       uk: {
-        title: "WoollyDesk на телефоні чи планшеті", body: "Поки що WoollyDesk є для Mac і Windows. Скажіть, де ще ви хочете бачити своїх овець. Кожен запит допомагає нам вирішити, що робити далі.",
+        title: "WoollyDesk на телефоні чи планшеті", body: "Поки що WoollyDesk є для Mac і Windows. Підкажіть, де б ви хотіли бачити своїх овечок. Кожен запит допомагає нам вирішити, що розробляти далі.",
         device: "Пристрій", phone: "Телефон", tablet: "Планшет", system: "Система", email: "Ваша пошта", optional: "(за бажанням)",
         button: "Надіслати запит", sending: "Надсилаємо…", privacy: "Політика конфіденційності", close: "Закрити",
         fine: "Якщо залишите пошту, ми надішлемо один лист, коли вийде ця версія. Без спаму.",
@@ -684,7 +684,7 @@
         thanks: "Дякуємо! Ваш запит враховано.", thanksMail: "Дякуємо! Ваш запит враховано. Ми напишемо вам, коли ця версія вийде.",
       },
       ja: {
-        title: "スマホ・タブレット版の WoollyDesk", body: "WoollyDesk は今のところ Mac 版と Windows 版だけです。ほかにどこで羊たちと過ごしたいか教えてください。いただいたリクエストは、次に何をつくるかを決める参考にします。",
+        title: "スマホ・タブレット版の WoollyDesk", body: "WoollyDesk は今のところ Mac 版と Windows 版だけです。ほかにどこで羊たちに会いたいか、ぜひ教えてください。いただいたリクエストは、次に何をつくるかを決める参考にします。",
         device: "端末", phone: "スマホ", tablet: "タブレット", system: "システム", email: "メールアドレス", optional: "（任意）",
         button: "リクエストを送る", sending: "送信中…", privacy: "プライバシーポリシー", close: "閉じる",
         fine: "メールアドレスを入力すると、その版が登場したときに1通だけお知らせします。迷惑メールは送りません。",
@@ -692,7 +692,7 @@
         thanks: "ありがとうございます！ リクエストを受け付けました。", thanksMail: "ありがとうございます！ リクエストを受け付けました。その版が登場したらお知らせします。",
       },
       ko: {
-        title: "휴대폰·태블릿용 WoollyDesk", body: "WoollyDesk는 지금은 Mac용과 Windows용만 있어요. 또 어디에서 양들을 만나고 싶은지 알려 주세요. 요청 하나하나가 다음에 무엇을 만들지 정하는 데 도움이 돼요.",
+        title: "휴대폰·태블릿용 WoollyDesk", body: "WoollyDesk는 지금은 Mac용과 Windows용만 있어요. 또 어디에서 귀여운 양들을 만나고 싶은지 살짝 알려 주세요. 요청 하나하나가 다음에 무엇을 만들지 정하는 데 도움이 돼요.",
         device: "기기", phone: "휴대폰", tablet: "태블릿", system: "시스템", email: "이메일 주소", optional: "(선택 사항)",
         button: "요청 보내기", sending: "보내는 중…", privacy: "개인정보 처리방침", close: "닫기",
         fine: "이메일을 남기면 그 버전이 나왔을 때 메일 한 통만 보내요. 스팸은 없어요.",
@@ -700,7 +700,7 @@
         thanks: "고마워요! 요청을 받았어요.", thanksMail: "고마워요! 요청을 받았어요. 그 버전이 나오면 메일을 보내 드릴게요.",
       },
       "zh-Hant": {
-        title: "手機版和平板版 WoollyDesk", body: "WoollyDesk 目前有 Mac 版和 Windows 版。告訴我們你還想在哪裡看到你的羊。每一個意見都能幫助我們決定接下來要做什麼。",
+        title: "手機版和平板版 WoollyDesk", body: "WoollyDesk 目前有 Mac 版和 Windows 版。歡迎告訴我們，你還想在哪裡看到你的小羊。每一個意見都能幫助我們決定接下來要開發什麼。",
         device: "裝置", phone: "手機", tablet: "平板", system: "系統", email: "電子郵件", optional: "（選填）",
         button: "送出", sending: "傳送中…", privacy: "隱私權政策", close: "關閉",
         fine: "如果留下電子郵件，我們只會在該版本推出時寄一封信給你，不會寄垃圾郵件。",
@@ -708,7 +708,7 @@
         thanks: "謝謝！已收到你的意見。", thanksMail: "謝謝！已收到你的意見。該版本推出時，我們會寫信通知你。",
       },
       en: {
-        title: "WoollyDesk on a phone or tablet", body: "WoollyDesk is for Mac and Windows for now. Tell us where else you want your sheep. Every request helps us decide what to make next.",
+        title: "WoollyDesk on a phone or tablet", body: "WoollyDesk is for Mac and Windows for now. Let us know where else you would like to see your little sheep. Every request helps us decide what to make next.",
         device: "Device", phone: "Phone", tablet: "Tablet", system: "System", email: "Your email", optional: "(optional)",
         button: "Send request", sending: "Sending…", privacy: "Privacy policy", close: "Close",
         fine: "If you leave your email, we send one message when that version is out. No spam.",
