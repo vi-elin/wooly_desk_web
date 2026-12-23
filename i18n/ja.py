@@ -67,6 +67,7 @@ PAGES = {
         ("Sheep graze, play, sleep and grow wool behind your app windows. You look after them between emails, shear them, trade the wool and build a tiny village.",
          "アプリのウインドウの後ろで、羊たちが草を食べ、遊び、眠り、毛を伸ばします。メールの合間にお世話をして、毛を刈り、羊毛を売って、小さな村をつくりましょう。"),
         ("<span><small>Mac App Store</small>Get for Mac</span>", "<span><small>Mac App Store</small>Mac 版を入手</span>"),
+        ("<span>Want it on a phone or tablet?</span>", "<span>スマホ・タブレット版をリクエスト</span>"),
         ("<span><small>Microsoft Store</small>Get for Windows</span>", "<span><small>Microsoft Store</small>Windows 版を入手</span>"),
         ("<span>macOS 14 or later</span><span>Windows 10 and 11</span><span>Real weather &amp; seasons</span>",
          "<span>macOS 14 以降</span><span>Windows 10・11</span><span>実際の天気と季節</span>"),

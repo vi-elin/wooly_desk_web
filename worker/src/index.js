@@ -1,10 +1,14 @@
-// Waitlists: takes { email, list, lang, source } from woollydesk.com and adds one row to that list's Notion database.
+// Waitlists and requests: takes a form from woollydesk.com and adds one row to its Notion database.
+// { list: "mobile", device, system, email?, lang, source } = a request for a phone or tablet version (env.NOTION_DB_MOBILE).
+// { list, email, lang, source } = the two old waitlists, closed on the site:
 // list "mac" = the first release (env.NOTION_DB_MAC), list "windows" = the Windows version (env.NOTION_DB).
 // Only the site's own pages may call it; the Notion key stays in the Worker (env.NOTION_TOKEN).
 
 const ORIGINS = ["https://woollydesk.com", "https://www.woollydesk.com", "https://vi-elin.github.io", "http://localhost:8791"];
-const LANGS = ["en", "uk", "ja"];
+const LANGS = ["en", "uk", "ja", "ko", "zh-Hant"];
 const SOURCES = ["hero", "final", "menu", "faq", "header"];
+const DEVICES = { phone: "Phone", tablet: "Tablet" };
+const SYSTEMS = { ios: "iOS", android: "Android" };
 const EMAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;
 
 const reply = (status, data, cors) =>
@@ -50,13 +54,42 @@ export default {
     if (body.website) return reply(200, { ok: true }, cors);
 
     const email = String(body.email || "").trim().toLowerCase();
-    if (email.length > 254 || !EMAIL.test(email)) return reply(400, { ok: false, error: "email" }, cors);
+    const mobile = body.list === "mobile";
+    // the email is optional in a phone or tablet request
+    if ((email || !mobile) && (email.length > 254 || !EMAIL.test(email))) return reply(400, { ok: false, error: "email" }, cors);
     const lang = LANGS.includes(body.lang) ? body.lang : "en";
     const source = SOURCES.includes(body.source) ? body.source : null;
-    const db = body.list === "mac" ? env.NOTION_DB_MAC : env.NOTION_DB;
+    const device = Object.hasOwn(DEVICES, body.device) && DEVICES[body.device];
+    const system = Object.hasOwn(SYSTEMS, body.system) && SYSTEMS[body.system];
+    if (mobile && !(device && system)) return reply(400, { ok: false, error: "choice" }, cors);
+    const db = mobile ? env.NOTION_DB_MOBILE : body.list === "mac" ? env.NOTION_DB_MAC : env.NOTION_DB;
     if (!db) return reply(503, { ok: false, error: "store" }, cors);
 
     try {
+      if (mobile) {
+        // one row for each email, device and system; a request without an email always adds a row
+        if (email) {
+          const same = await notion(env, `databases/${db}/query`, {
+            filter: { and: [
+              { property: "Email", email: { equals: email } },
+              { property: "Device", select: { equals: device } },
+              { property: "System", select: { equals: system } },
+            ] }, page_size: 1,
+          });
+          if (same.results && same.results.length) return reply(200, { ok: true, already: true }, cors);
+        }
+        const properties = {
+          Request: { title: [{ text: { content: `${device} · ${system}` } }] },
+          Device: { select: { name: device } },
+          System: { select: { name: system } },
+          Language: { select: { name: lang } },
+        };
+        if (email) properties.Email = { email };
+        if (source) properties.Source = { select: { name: source } };
+        await notion(env, "pages", { parent: { database_id: db }, properties });
+        return reply(200, { ok: true }, cors);
+      }
+
       // one row for each email
       const found = await notion(env, `databases/${db}/query`, {
         filter: { property: "Email", title: { equals: email } }, page_size: 1,

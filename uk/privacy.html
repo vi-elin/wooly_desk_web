@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&family=Balsamiq+Sans:wght@400;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap">
-<link rel="stylesheet" href="../site.css?v=ed87afa848">
+<link rel="stylesheet" href="../site.css?v=db3afc3483">
 <!--BOOT-->
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
@@ -59,6 +59,7 @@
     <span class="sheet-label">Сторінки</span><a href="./"><img src="../assets/sheep_white_happy.webp" alt="">Головна</a><a href="guide"><img src="../assets/house_barn_summer.webp" alt="">Посібник</a><a href="questions"><img src="../assets/sheep_lamb_happy.webp" alt="">Питання</a><a href="support"><img src="../assets/house_logCabin_summer.webp" alt="">Підтримка</a>
     <a class="btn sheet-cta" href="https://apps.apple.com/us/app/woollydesk/id6835623511" target="_blank" rel="noopener" data-umami-event="mac-store-open-menu">Завантажити для Mac</a>
     <a class="btn sheet-cta win-btn" href="https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare" target="_blank" rel="noopener" data-umami-event="windows-store-open-menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg>Завантажити для Windows</a>
+    <button class="ask-link sheet-ask" type="button" data-mobile-ask="menu"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M3 1h10a2 2 0 0 1 2 2v2.2h-2V3.6H3v11h7V18H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm11.6 6h5.8A1.6 1.6 0 0 1 22 8.6v8.8a1.6 1.6 0 0 1-1.6 1.6h-5.8a1.6 1.6 0 0 1-1.6-1.6V8.6A1.6 1.6 0 0 1 14.6 7Zm.4 2v7h5V9Z" fill="currentColor" fill-rule="evenodd"/></svg><span>Хочете на телефон чи планшет?</span></button>
   </nav>
 </header>
 <!--/HEADER-->
@@ -149,13 +150,14 @@
         <h2>7. Коли ви пишете в підтримку</h2>
         <p>Якщо ви напишете нам, ми отримаємо вашу адресу пошти і те, що ви написали. Ми використовуємо це лише для відповіді та виправлення проблем. Ми не додаємо вас до розсилок. Попросіть будь-коли — і ми видалимо ваші листи.</p>
 
-        <h2 id="waitlist">8. Списки очікування (закриті)</h2>
-        <p>На сайті було два списки очікування: один для першого релізу WoollyDesk для Mac, другий для версії для Windows. Обидві версії вже вийшли, тож списки закриті, і сайт більше не просить вашу пошту. Якщо ви залишили свою пошту в одному з них, ми зберігаємо її в приватній базі даних Notion разом із мовою сторінки і кнопкою, яку ви натиснули. Невеликий Cloudflare Worker передав її з цього сайту до Notion. Ми використовуємо вашу пошту лише для того, щоб надіслати один лист: у день релізу або коли вийде версія для Windows. Ми не передаємо і не продаємо її та не додаємо до інших списків. Напишіть на <a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a> — і ми її видалимо. Після оголошення ми видаляємо відповідний список. Notion і Cloudflare обробляють ці дані відповідно до власних політик конфіденційності: <a href="https://www.notion.com/notion/privacy" rel="noopener">Notion</a>, <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>.</p>
+        <h2 id="waitlist">8. Списки очікування і запити (необов'язково)</h2>
+        <p>На сайті було два списки очікування: один для першого релізу WoollyDesk для Mac, другий для версії для Windows. Обидві версії вже вийшли, тож списки закриті, і сайт більше не просить для них вашу пошту. Якщо ви залишили свою пошту в одному з них, ми зберігаємо її в приватній базі даних Notion разом із мовою сторінки і кнопкою, яку ви натиснули. Невеликий Cloudflare Worker передав її з цього сайту до Notion. Ми використовуємо вашу пошту лише для того, щоб надіслати один лист: у день релізу або коли вийде версія для Windows. Ми не передаємо і не продаємо її та не додаємо до інших списків. Напишіть на <a href="mailto:vielindevelopment@gmail.com">vielindevelopment@gmail.com</a> — і ми її видалимо. Після оголошення ми видаляємо відповідний список. Notion і Cloudflare обробляють ці дані відповідно до власних політик конфіденційності: <a href="https://www.notion.com/notion/privacy" rel="noopener">Notion</a>, <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>.</p>
+        <p><b>Запити на версію для телефона або планшета.</b> На сайті є маленька форма, де можна попросити WoollyDesk для телефона або планшета. Коли ви її надсилаєте, ми зберігаємо ваш вибір (пристрій і систему), мову сторінки і кнопку, яку ви натиснули, у приватній базі даних Notion через той самий Cloudflare Worker. Пошту вказувати необов'язково. Якщо ви її залишите, ми використаємо її лише для того, щоб надіслати один лист, коли вийде ця версія. Ми не передаємо і не продаємо її. Напишіть нам — і ми її видалимо.</p>
 
         <h2>9. Цей сайт</h2>
         <ul>
           <li>Сайт не використовує файлів cookie.</li>
-          <li>Сайт рахує відвідування за допомогою <a href="https://umami.is/" rel="noopener">Umami</a> — сервісу аналітики, який поважає приватність. Він рахує, які сторінки відкривають, звідки приходять відвідувачі (наприклад, з пошуковика), наскільки далеко гортають сторінку і скільки людей відкриває наші сторінки в Mac App Store і Microsoft Store. Він не зберігає файлів cookie і не збирає особисту інформацію. Він не стежить за вами на інших сайтах, і ніхто не може вас за ним упізнати. Див. <a href="https://umami.is/privacy" rel="noopener">політику конфіденційності Umami</a>.</li>
+          <li>Сайт рахує відвідування за допомогою <a href="https://umami.is/" rel="noopener">Umami</a> — сервісу аналітики, який поважає приватність. Він рахує, які сторінки відкривають, звідки приходять відвідувачі (наприклад, з пошуковика), наскільки далеко гортають сторінку і скільки людей відкриває наші сторінки в Mac App Store і Microsoft Store або просить версію для телефона чи планшета. Він не зберігає файлів cookie і не збирає особисту інформацію. Він не стежить за вами на інших сайтах, і ніхто не може вас за ним упізнати. Див. <a href="https://umami.is/privacy" rel="noopener">політику конфіденційності Umami</a>.</li>
           <li>Сайт розміщено на GitHub Pages. GitHub може записувати технічні дані, як-от вашу IP-адресу, для безпеки. Див. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">заяву GitHub про конфіденційність</a>.</li>
           <li>Шрифти завантажуються з Google Fonts, тож ваш браузер звертається до Google. Див. <a href="https://policies.google.com/privacy" rel="noopener">політику конфіденційності Google</a>.</li>
         </ul>
@@ -199,6 +201,6 @@
   </div>
 </footer>
 <!--/FOOTER-->
-<script src="../site.js?v=c694c301ad"></script>
+<script src="../site.js?v=c5a1848057"></script>
 </body>
 </html>

@@ -31,7 +31,8 @@ The address is in `STORE_URL` in `scripts/layout.py` (header and menu) and near 
 The Windows buttons link to the Microsoft Store: https://apps.microsoft.com/detail/9nftsjcnkpp3?ocid=webpdpshare.
 The address is in `WIN_STORE_URL` in `scripts/layout.py` (header and menu), in `index.html` (hero and final buttons) and in the FAQ of every language
 (`questions.html`, `i18n/<lang>/questions.html`). The header has one button in two halves: Mac and Windows.
-The Mac waitlist dialog code is still in `site.js`, but no button opens it now. The Windows waitlist is closed.
+The Mac and Windows waitlists are closed. The button "Want it on a phone or tablet?" (`data-mobile-ask`: home page, menu, FAQ) opens a request form
+(`site.js`), and the Worker in `worker/` writes each request to Notion.
 
 ## Ukrainian and Japanese versions
 

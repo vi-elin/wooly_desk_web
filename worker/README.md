@@ -3,6 +3,11 @@
 The waitlist dialogs on woollydesk.com send `{ email, list, lang, source }` here.
 The Worker adds one row to a Notion database (Side projects / Woolly Desk):
 
+- `list: "mobile"` ("Want it on a phone or tablet?") → **Phone and tablet requests**, ID in `NOTION_DB_MOBILE`. Device, system and an optional email.
+  The integration must have access to it: open the database → ··· → Connections → add the integration.
+
+The two old waitlists are closed: no button on the site opens them now.
+
 - `list: "mac"` (the "Join the waitlist" buttons) → **Mac waitlist**, ID in `NOTION_DB_MAC`. One email on release day.
 - `list: "windows"` ("Ask for a Windows version") → **Windows waitlist**, ID in `NOTION_DB`.
 
@@ -19,7 +24,7 @@ The Worker adds one row to a Notion database (Side projects / Woolly Desk):
    Copy its ID from its link (the 32 characters before `?v=`) into `NOTION_DB_MAC` in `wrangler.toml`.
 2. `npx wrangler@3 login`
 3. `npx wrangler@3 secret put NOTION_TOKEN` and paste the key.
-4. `npx wrangler@3 deploy` prints the address. Put it in `WAITLIST_URL` in `site.js`.
+4. `npx wrangler@3 deploy` prints the address. Put it in `REQUEST_URL` in `site.js`.
    Now: https://woolly-waitlist.woollydesk.workers.dev
 
 `npx wrangler@3 tail` shows the Worker's log.

@@ -69,6 +69,7 @@ PAGES = {
          '앱 윈도우 뒤에서 양들이 풀을 뜯고, 놀고, 자고, 털을 키워요. 메일 사이사이에 양들을 돌보고, 털을 깎고, 양털을 팔아서 작은 마을을 지어 보세요.'),
         ('<span><small>Mac App Store</small>Get for Mac</span>',
          '<span><small>Mac App Store</small>Mac용 받기</span>'),
+        ("<span>Want it on a phone or tablet?</span>", "<span>휴대폰·태블릿 버전 요청하기</span>"),
         ("<span><small>Microsoft Store</small>Get for Windows</span>", "<span><small>Microsoft Store</small>Windows용 받기</span>"),
         ('<span>macOS 14 or later</span><span>Windows 10 and 11</span><span>Real weather &amp; seasons</span>',
          '<span>macOS 14 이상</span><span>Windows 10 및 11</span><span>실제 날씨와 계절</span>'),

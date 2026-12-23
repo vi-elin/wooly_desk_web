@@ -60,6 +60,7 @@ PAGES = {
          '羊在你的 App 視窗後方吃草、玩耍、睡覺，慢慢長出羊毛。回信的空檔照顧一下牠們，幫羊剪毛、賣羊毛，蓋一座小小的村莊。'),
         ('<span><small>Mac App Store</small>Get for Mac</span>',
          '<span><small>Mac App Store</small>下載 Mac 版</span>'),
+        ("<span>Want it on a phone or tablet?</span>", "<span>想要手機或平板版？告訴我們</span>"),
         ("<span><small>Microsoft Store</small>Get for Windows</span>", "<span><small>Microsoft Store</small>下載 Windows 版</span>"),
         ('<span>macOS 14 or later</span><span>Windows 10 and 11</span><span>Real weather &amp; seasons</span>',
          '<span>macOS 14 或以上版本</span><span>Windows 10 和 11</span><span>真實天氣與季節</span><span>目前為英文介面</span>'),

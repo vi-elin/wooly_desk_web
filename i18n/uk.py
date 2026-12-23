@@ -62,6 +62,7 @@ PAGES = {
         ("Sheep graze, play, sleep and grow wool behind your app windows. You look after them between emails, shear them, trade the wool and build a tiny village.",
          "Вівці пасуться, граються, сплять і обростають вовною за вікнами ваших застосунків. Ви доглядаєте за ними між листами, стрижете їх, продаєте вовну і будуєте маленьке село."),
         ("<span><small>Mac App Store</small>Get for Mac</span>", "<span><small>Mac App Store</small>Завантажити для Mac</span>"),
+        ("<span>Want it on a phone or tablet?</span>", "<span>Хочете на телефон чи планшет?</span>"),
         ("<span><small>Microsoft Store</small>Get for Windows</span>", "<span><small>Microsoft Store</small>Завантажити для Windows</span>"),
         ("<span>macOS 14 or later</span><span>Windows 10 and 11</span><span>Real weather &amp; seasons</span>",
          "<span>macOS 14 або новіша</span><span>Windows 10 і 11</span><span>Справжня погода і пори року</span>"),

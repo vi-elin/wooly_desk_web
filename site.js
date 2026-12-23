@@ -670,134 +670,110 @@
     }));
   }
 
-  /* ── the waitlist (Notion, via a Cloudflare Worker: worker/README.md): "mac", opened by [data-mac-wait].
-        Not in use since the releases: the buttons link to the Mac App Store and the Microsoft Store ── */
+  /* ── "Want it on a phone or tablet?" ([data-mobile-ask]): a form with the device, the system and an optional email.
+        A Cloudflare Worker (worker/README.md) writes each request to the Notion database "Phone and tablet requests" ── */
   {
-    const WAITLIST_URL = "https://woolly-waitlist.woollydesk.workers.dev/";   // the Worker address; without it the email form is hidden
-    const COMMON = pick({
+    const REQUEST_URL = "https://woolly-waitlist.woollydesk.workers.dev/";
+    const T = pick({
       uk: {
-        button: "Повідомити мене", sending: "Надсилаємо…", privacy: "Політика конфіденційності",
-        bad: "Перевірте адресу пошти.", fail: "Не вдалося надіслати. Спробуйте ще раз або напишіть на vielindevelopment@gmail.com.", close: "Закрити",
+        title: "WoollyDesk на телефоні чи планшеті", body: "Поки що WoollyDesk є для Mac і Windows. Скажіть, де ще ви хочете бачити своїх овець. Кожен запит допомагає нам вирішити, що робити далі.",
+        device: "Пристрій", phone: "Телефон", tablet: "Планшет", system: "Система", email: "Ваша пошта", optional: "(за бажанням)",
+        button: "Надіслати запит", sending: "Надсилаємо…", privacy: "Політика конфіденційності", close: "Закрити",
+        fine: "Якщо залишите пошту, ми надішлемо один лист, коли вийде ця версія. Без спаму.",
+        choose: "Виберіть пристрій і систему.", bad: "Перевірте адресу пошти.", fail: "Не вдалося надіслати. Спробуйте ще раз або напишіть на vielindevelopment@gmail.com.",
+        thanks: "Дякуємо! Ваш запит враховано.", thanksMail: "Дякуємо! Ваш запит враховано. Ми напишемо вам, коли ця версія вийде.",
       },
       ja: {
-        button: "お知らせを受け取る", sending: "送信中…", privacy: "プライバシーポリシー",
-        bad: "メールアドレスを確認してください。", fail: "送信できませんでした。もう一度お試しいただくか、vielindevelopment@gmail.com までご連絡ください。", close: "閉じる",
+        title: "スマホ・タブレット版の WoollyDesk", body: "WoollyDesk は今のところ Mac 版と Windows 版だけです。ほかにどこで羊たちと過ごしたいか教えてください。いただいたリクエストは、次に何をつくるかを決める参考にします。",
+        device: "端末", phone: "スマホ", tablet: "タブレット", system: "システム", email: "メールアドレス", optional: "（任意）",
+        button: "リクエストを送る", sending: "送信中…", privacy: "プライバシーポリシー", close: "閉じる",
+        fine: "メールアドレスを入力すると、その版が登場したときに1通だけお知らせします。迷惑メールは送りません。",
+        choose: "端末とシステムを選んでください。", bad: "メールアドレスを確認してください。", fail: "送信できませんでした。もう一度お試しいただくか、vielindevelopment@gmail.com までご連絡ください。",
+        thanks: "ありがとうございます！ リクエストを受け付けました。", thanksMail: "ありがとうございます！ リクエストを受け付けました。その版が登場したらお知らせします。",
       },
       ko: {
-        button: "알림 받기", sending: "보내는 중…", privacy: "개인정보 처리방침",
-        bad: "이메일 주소를 확인해 주세요.", fail: "보내지 못했어요. 다시 해 보거나 vielindevelopment@gmail.com으로 메일을 보내 주세요.", close: "닫기",
+        title: "휴대폰·태블릿용 WoollyDesk", body: "WoollyDesk는 지금은 Mac용과 Windows용만 있어요. 또 어디에서 양들을 만나고 싶은지 알려 주세요. 요청 하나하나가 다음에 무엇을 만들지 정하는 데 도움이 돼요.",
+        device: "기기", phone: "휴대폰", tablet: "태블릿", system: "시스템", email: "이메일 주소", optional: "(선택 사항)",
+        button: "요청 보내기", sending: "보내는 중…", privacy: "개인정보 처리방침", close: "닫기",
+        fine: "이메일을 남기면 그 버전이 나왔을 때 메일 한 통만 보내요. 스팸은 없어요.",
+        choose: "기기와 시스템을 골라 주세요.", bad: "이메일 주소를 확인해 주세요.", fail: "보내지 못했어요. 다시 해 보거나 vielindevelopment@gmail.com으로 메일을 보내 주세요.",
+        thanks: "고마워요! 요청을 받았어요.", thanksMail: "고마워요! 요청을 받았어요. 그 버전이 나오면 메일을 보내 드릴게요.",
       },
       "zh-Hant": {
-        button: "通知我", sending: "傳送中…", privacy: "隱私權政策",
-        bad: "請檢查電子郵件地址。", fail: "無法傳送。請再試一次，或寫信到 vielindevelopment@gmail.com。", close: "關閉",
+        title: "手機版和平板版 WoollyDesk", body: "WoollyDesk 目前有 Mac 版和 Windows 版。告訴我們你還想在哪裡看到你的羊。每一個意見都能幫助我們決定接下來要做什麼。",
+        device: "裝置", phone: "手機", tablet: "平板", system: "系統", email: "電子郵件", optional: "（選填）",
+        button: "送出", sending: "傳送中…", privacy: "隱私權政策", close: "關閉",
+        fine: "如果留下電子郵件，我們只會在該版本推出時寄一封信給你，不會寄垃圾郵件。",
+        choose: "請選擇裝置和系統。", bad: "請檢查電子郵件地址。", fail: "無法傳送。請再試一次，或寫信到 vielindevelopment@gmail.com。",
+        thanks: "謝謝！已收到你的意見。", thanksMail: "謝謝！已收到你的意見。該版本推出時，我們會寫信通知你。",
       },
       en: {
-        button: "Notify me", sending: "Sending…", privacy: "Privacy policy",
-        bad: "Please check the email address.", fail: "Something went wrong. Please try again, or write to vielindevelopment@gmail.com.", close: "Close",
+        title: "WoollyDesk on a phone or tablet", body: "WoollyDesk is for Mac and Windows for now. Tell us where else you want your sheep. Every request helps us decide what to make next.",
+        device: "Device", phone: "Phone", tablet: "Tablet", system: "System", email: "Your email", optional: "(optional)",
+        button: "Send request", sending: "Sending…", privacy: "Privacy policy", close: "Close",
+        fine: "If you leave your email, we send one message when that version is out. No spam.",
+        choose: "Please choose a device and a system.", bad: "Please check the email address.", fail: "Something went wrong. Please try again, or write to vielindevelopment@gmail.com.",
+        thanks: "Thank you! Your request is counted.", thanksMail: "Thank you! Your request is counted. We will write to you when that version is out.",
       },
     });
-    const LISTS = {
-      mac: {
-        joined: "wd-mac-joined", event: "mac-waitlist",
-        icon: `<img src="${AS}sheep_white_happy.webp" alt="">`,
-        ...pick({
-          uk: {
-            title: "WoollyDesk майже готовий",
-            body: "Перша версія для Mac скоро вийде. Залиште свою пошту, і в день релізу ми надішлемо вам лист.",
-            label: "Ваша пошта", fine: "Лише один лист, у день релізу. Без спаму. Ви можете будь-коли попросити видалити адресу.",
-            thanks: "Дякуємо! Ми напишемо вам, щойно WoollyDesk вийде.",
-          },
-          ja: {
-            title: "WoollyDesk はもうすぐ完成",
-            body: "Mac 版の最初のバージョンがまもなく登場します。メールアドレスを登録していただければ、リリース日にお知らせします。",
-            label: "メールアドレス", fine: "お送りするのはリリース日の1通だけ。迷惑メールは送りません。アドレスの削除はいつでもご依頼いただけます。",
-            thanks: "ありがとうございます！ WoollyDesk が登場したらお知らせします。",
-          },
-          ko: {
-            title: "WoollyDesk가 거의 완성됐어요",
-            body: "Mac용 첫 버전이 곧 나와요. 이메일을 남겨 주시면 출시일에 메일을 보내 드릴게요.",
-            label: "이메일 주소", fine: "출시일에 메일 한 통만 보내요. 스팸은 없어요. 언제든 주소 삭제를 요청할 수 있어요.",
-            thanks: "고마워요! WoollyDesk가 나오면 메일을 보내 드릴게요.",
-          },
-          en: {
-            title: "WoollyDesk is almost ready",
-            body: "The first version for Mac comes out soon. Leave your email, and we will write to you on release day.",
-            label: "Your email", fine: "Only one email, on release day. No spam. You can ask us to delete your address at any time.",
-            thanks: "Thank you! We will write to you when WoollyDesk is out.",
-          },
-        }),
-      },
-    };
-    const get = k => { try { return localStorage.getItem(k) === "1"; } catch { return false; } };
-    const set = k => { try { localStorage.setItem(k, "1"); } catch {} };
-    const dialogs = {};
-    let source = "";
-
-    const build = list => {
-      const T = { ...COMMON, ...LISTS[list] };
-      const dlg = document.createElement("dialog");
-      dlg.className = `win-dialog wd-${list}`;
-      dlg.setAttribute("aria-labelledby", `wdTitle-${list}`);
+    let dlg, source = "";
+    const build = () => {
+      dlg = document.createElement("dialog");
+      dlg.className = "win-dialog";
+      dlg.setAttribute("aria-labelledby", "wdTitle");
+      const option = (name, value, label) => `<label><input type="radio" name="${name}" value="${value}"><span>${label}</span></label>`;
       dlg.innerHTML = `
         <button class="wd-x" type="button" aria-label="${T.close}">×</button>
-        <div class="wd-head">${T.icon}<h2 id="wdTitle-${list}">${T.title}</h2></div>
-        ${T.counted ? `<p class="wd-counted"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5 6 10.5 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${T.counted}</p>` : ""}
-        <p class="wd-body">${T.body}</p>
+        <div class="wd-head"><h2 id="wdTitle">${T.title}</h2></div>
         <form class="wd-form" novalidate>
-          <label for="wdEmail-${list}">${T.label}</label>
-          <div class="wd-row">
-            <input id="wdEmail-${list}" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" placeholder="name@example.com">
-            <button class="btn" type="submit">${T.button}</button>
+          <p class="wd-body">${T.body}</p>
+          <fieldset class="wd-pick"><legend>${T.device}</legend><div class="opts">${option("device", "phone", T.phone)}${option("device", "tablet", T.tablet)}</div></fieldset>
+          <fieldset class="wd-pick"><legend>${T.system}</legend><div class="opts">${option("system", "ios", "iOS")}${option("system", "android", "Android")}</div></fieldset>
+          <div class="wd-email">
+            <label for="wdEmail">${T.email} <span class="opt">${T.optional}</span></label>
+            <input id="wdEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="name@example.com">
           </div>
           <input class="wd-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">${T.button}</button>
           <p class="wd-msg" role="status" aria-live="polite"></p>
           <p class="wd-fine">${T.fine} <a href="privacy#waitlist">${T.privacy}</a></p>
         </form>
-        <p class="wd-thanks" hidden>${T.thanks}</p>`;
+        <p class="wd-thanks" role="status" hidden></p>`;
       document.body.append(dlg);
-      const form = dlg.querySelector(".wd-form"), input = form.querySelector("input[type=email]"), msg = form.querySelector(".wd-msg"), btn = form.querySelector("button[type=submit]");
-      if (!WAITLIST_URL) form.hidden = true;
-      dlg.showThanks = () => { form.hidden = true; dlg.querySelector(".wd-thanks").hidden = false; };
-      dlg.input = input;
+      const form = dlg.querySelector("form"), msg = dlg.querySelector(".wd-msg"), btn = form.querySelector("button[type=submit]"), thanks = dlg.querySelector(".wd-thanks");
+      const error = text => { msg.textContent = text; msg.classList.add("err"); };
+      // the next time it opens: a new form, for one more device
+      dlg.fresh = () => { if (form.hidden) { form.reset(); form.hidden = false; thanks.hidden = true; } };
       dlg.querySelector(".wd-x").addEventListener("click", () => dlg.close());
       dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });   // a click on the dark backdrop
       form.addEventListener("submit", async e => {
         e.preventDefault();
-        const email = input.value.trim();
+        const { device, system } = form.elements, email = form.elements.email.value.trim();
         msg.textContent = ""; msg.classList.remove("err");
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = T.bad; msg.classList.add("err"); input.focus(); return; }
-        btn.disabled = true; const label = btn.textContent; btn.textContent = T.sending;
+        if (!device.value || !system.value) return error(T.choose);
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { error(T.bad); form.elements.email.focus(); return; }
+        btn.disabled = true; btn.textContent = T.sending;
         try {
-          const r = await fetch(WAITLIST_URL, {
+          const r = await fetch(REQUEST_URL, {
             method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, list, lang: UK || JA ? LANG : "en", source, website: form.website.value }),
+            body: JSON.stringify({ list: "mobile", device: device.value, system: system.value, email, lang: LANG, source, website: form.elements.website.value }),
           });
           const data = await r.json().catch(() => ({}));
           if (r.ok && data.ok) {
-            set(T.joined);
-            if (window.umami) umami.track(T.event, { source });
-            dlg.showThanks();
-          } else { msg.textContent = data.error === "email" ? T.bad : T.fail; msg.classList.add("err"); }
-        } catch { msg.textContent = T.fail; msg.classList.add("err"); }
-        btn.disabled = false; btn.textContent = label;
+            if (window.umami) umami.track("request-mobile", { device: device.value, system: system.value, source });
+            thanks.textContent = email ? T.thanksMail : T.thanks;
+            form.hidden = true; thanks.hidden = false;
+          } else error(data.error === "email" ? T.bad : T.fail);
+        } catch { error(T.fail); }
+        btn.disabled = false; btn.textContent = T.button;
       });
-      return dlg;
     };
-
-    const open = (list, src) => {
-      source = src || "";
-      const dlg = dialogs[list] ||= build(list);
-      const joined = get(LISTS[list].joined);
-      if (joined) dlg.showThanks();
+    document.querySelectorAll("[data-mobile-ask]").forEach(b => b.addEventListener("click", () => {
+      source = b.dataset.mobileAsk;
+      if (!dlg) build();
+      dlg.fresh();
       document.querySelector(".menu-btn[aria-expanded='true']")?.click();   // close the cloud menu
       dlg.showModal();
-      if (!joined && WAITLIST_URL) setTimeout(() => dlg.input.focus(), 50);
-    };
-
-    // the Mac release waitlist: the buttons are links to #get, so they still work without this script
-    document.querySelectorAll("[data-mac-wait]").forEach(b => b.addEventListener("click", e => {
-      e.preventDefault();
-      open("mac", b.dataset.waitSrc);
     }));
   }
 

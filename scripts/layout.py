@@ -46,7 +46,7 @@ T = {
                      "#village": "Build", "#holidays": "Holidays"},
         "pages": {"index.html": "Home", "guide.html": "Guide", "questions.html": "FAQ", "support.html": "Support"},
         "get": "Get for Mac", "on_page": "On this page", "pages_label": "Pages", "menu": "Menu", "main": "Main",
-        "home_label": "WoollyDesk home", "switch": "УКР", "switch_label": "Українською", "lang": "Language", "get_win": "Get for Windows",
+        "home_label": "WoollyDesk home", "switch": "УКР", "switch_label": "Українською", "lang": "Language", "get_win": "Get for Windows", "ask": "Want it on a phone or tablet?",
         "about": "A cozy sheep farm that lives on your Mac or Windows desktop, behind every window.",
         "learn": "Learn", "help": "Help", "legal": "Legal", "shop": "The shop", "settings": "Settings",
         "privacy": "Privacy policy", "copy": "© 2026 WoollyDesk. All rights reserved.",
@@ -58,7 +58,7 @@ T = {
                      "#village": "Будівлі", "#holidays": "Свята"},
         "pages": {"index.html": "Головна", "guide.html": "Посібник", "questions.html": "Питання", "support.html": "Підтримка"},
         "get": "Завантажити для Mac", "on_page": "На цій сторінці", "pages_label": "Сторінки", "menu": "Меню", "main": "Головне меню",
-        "home_label": "WoollyDesk, головна", "switch": "EN", "switch_label": "English", "lang": "Мова", "get_win": "Завантажити для Windows",
+        "home_label": "WoollyDesk, головна", "switch": "EN", "switch_label": "English", "lang": "Мова", "get_win": "Завантажити для Windows", "ask": "Хочете на телефон чи планшет?",
         "about": "Затишна ферма з вівцями, яка живе на робочому столі вашого Mac або ПК з Windows, за всіма вікнами.",
         "learn": "Дізнатися", "help": "Допомога", "legal": "Правове", "shop": "Магазин", "settings": "Налаштування",
         "privacy": "Політика конфіденційності", "copy": "© 2026 WoollyDesk. Усі права захищено.",
@@ -70,7 +70,7 @@ T = {
                      "#village": "建物", "#holidays": "ホリデー"},
         "pages": {"index.html": "ホーム", "guide.html": "ガイド", "questions.html": "よくある質問", "support.html": "サポート"},
         "get": "Mac 版を入手", "on_page": "このページ", "pages_label": "ページ", "menu": "メニュー", "main": "メインメニュー",
-        "home_label": "WoollyDesk ホーム", "switch": "JA", "switch_label": "日本語", "lang": "言語", "get_win": "Windows 版を入手",
+        "home_label": "WoollyDesk ホーム", "switch": "JA", "switch_label": "日本語", "lang": "言語", "get_win": "Windows 版を入手", "ask": "スマホ・タブレット版をリクエスト",
         "about": "Mac と Windows のデスクトップ、すべてのウインドウの後ろで暮らす、のんびりした羊の農場。",
         "learn": "使いかた", "help": "ヘルプ", "legal": "法的情報", "shop": "ショップ", "settings": "設定",
         "privacy": "プライバシーポリシー", "copy": "© 2026 WoollyDesk. 無断転載・複製を禁じます。",
@@ -82,7 +82,7 @@ T = {
                      "#village": "건물", "#holidays": "홀리데이"},
         "pages": {"index.html": "홈", "guide.html": "가이드", "questions.html": "자주 묻는 질문", "support.html": "문의하기"},
         "get": "Mac용 받기", "on_page": "이 페이지에서", "pages_label": "페이지", "menu": "메뉴", "main": "주 메뉴",
-        "home_label": "WoollyDesk 홈", "switch": "KO", "switch_label": "한국어", "lang": "언어", "get_win": "Windows용 받기",
+        "home_label": "WoollyDesk 홈", "switch": "KO", "switch_label": "한국어", "lang": "언어", "get_win": "Windows용 받기", "ask": "휴대폰·태블릿 버전 요청하기",
         "about": "Mac과 Windows 데스크탑, 모든 윈도우 뒤에서 살아가는 포근한 양 농장.",
         "learn": "알아보기", "help": "도움말", "legal": "법적 고지", "shop": "상점", "settings": "설정",
         "privacy": "개인정보 처리방침", "copy": "© 2026 WoollyDesk. 모든 권리 보유.",
@@ -95,7 +95,7 @@ T = {
                      "#village": "建造", "#holidays": "節慶"},
         "pages": {"index.html": "首頁", "guide.html": "指南", "questions.html": "常見問題", "support.html": "支援"},
         "get": "下載 Mac 版", "on_page": "本頁內容", "pages_label": "頁面", "menu": "選單", "main": "主選單",
-        "home_label": "WoollyDesk 首頁", "switch": "繁中", "switch_label": "繁體中文", "lang": "語言", "get_win": "下載 Windows 版",
+        "home_label": "WoollyDesk 首頁", "switch": "繁中", "switch_label": "繁體中文", "lang": "語言", "get_win": "下載 Windows 版", "ask": "想要手機或平板版？告訴我們",
         "about": "一座溫馨的綿羊農場，就住在你的 Mac 或 Windows 桌面上、所有視窗的後方。",
         "learn": "認識農場", "help": "協助", "legal": "法律資訊", "shop": "商店", "settings": "設定",
         "privacy": "隱私權政策", "copy": "© 2026 WoollyDesk。保留所有權利。",
@@ -132,6 +132,9 @@ def lang_items(page: str, lang: str, cls: str) -> str:
 
 
 WIN_ICON = ('<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.2 8.6 3.3v6.2H2Zm7.6-1 8.4-1.2v7.5H9.6ZM2 10.5h6.6v6.2L2 15.8Zm7.6 0H18V18l-8.4-1.2Z" fill="currentColor"/></svg>')
+
+# a tablet and a phone: the request for other platforms (site.js opens its form)
+ASK_ICON = ('<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M3 1h10a2 2 0 0 1 2 2v2.2h-2V3.6H3v11h7V18H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm11.6 6h5.8A1.6 1.6 0 0 1 22 8.6v8.8a1.6 1.6 0 0 1-1.6 1.6h-5.8a1.6 1.6 0 0 1-1.6-1.6V8.6A1.6 1.6 0 0 1 14.6 7Zm.4 2v7h5V9Z" fill="currentColor" fill-rule="evenodd"/></svg>')
 
 CLOUD = ('<svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="9" cy="8" r="4.6" fill="#F6CF6A" stroke="#3A2F2A" stroke-width="1.8"/>'
          '<path d="M8 20.5h15a4.3 4.3 0 0 0 .4-8.6 6 6 0 0 0-11.5 1.2A3.7 3.7 0 0 0 8 20.5Z" fill="#FBF8F1" stroke="#3A2F2A" stroke-width="1.8"/></svg>')
@@ -239,6 +242,7 @@ def header(page: str, lang: str = "en") -> str:
     {"".join(sheet)}
     <a class="btn sheet-cta" href="{STORE_URL}" target="_blank" rel="noopener" data-umami-event="mac-store-open-menu">{t["get"]}</a>
     <a class="btn sheet-cta win-btn" href="{WIN_STORE_URL}" target="_blank" rel="noopener" data-umami-event="windows-store-open-menu">{WIN_ICON}{t["get_win"]}</a>
+    <button class="ask-link sheet-ask" type="button" data-mobile-ask="menu">{ASK_ICON}<span>{t["ask"]}</span></button>
   </nav>
 </header>{sale_sign(page, lang)}
 <!--/HEADER-->"""
